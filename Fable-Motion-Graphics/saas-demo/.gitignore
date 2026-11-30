@@ -1,0 +1,6 @@
+.hyperframes/
+snaps/
+check.json
+renders/*.log
+renders/work-*/
+renders/.*hf-transaction*/

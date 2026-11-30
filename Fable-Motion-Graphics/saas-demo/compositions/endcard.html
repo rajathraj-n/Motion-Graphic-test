@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ground);
+      font-family: var(--font);
+      color: var(--ink);
+    }
+    .ec-field {
+      position: absolute;
+      border-radius: 50%;
+    }
+    #ec-field-a {
+      width: 1650px;
+      height: 1140px;
+      left: -460px;
+      top: -500px;
+      background: radial-gradient(closest-side, rgba(47, 107, 255, 0.26) 0%, rgba(47, 107, 255, 0.143) 45%, rgba(47, 107, 255, 0) 100%);
+    }
+    #ec-field-b {
+      width: 1350px;
+      height: 1050px;
+      right: -460px;
+      bottom: -520px;
+      background: radial-gradient(closest-side, rgba(20, 184, 166, 0.22) 0%, rgba(20, 184, 166, 0.121) 45%, rgba(20, 184, 166, 0) 100%);
+    }
+    #ec-mark {
+      position: absolute;
+      left: 612px;
+      top: 300px;
+      width: 170px;
+      height: 170px;
+    }
+    #ec-word {
+      position: absolute;
+      left: 812px;
+      top: 302px;
+      font-weight: 800;
+      font-size: 150px;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+      padding-right: 20px;
+    }
+    #ec-tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 528px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 52px;
+      letter-spacing: -0.025em;
+    }
+    #ec-tag span {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+    #ec-tag .hl {
+      color: var(--brand);
+    }
+    #ec-cta {
+      position: absolute;
+      left: 780px;
+      top: 668px;
+      width: 360px;
+      height: 88px;
+      border-radius: 22px;
+      background: var(--brand);
+      color: #fff;
+      font: 700 32px/88px var(--font);
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(47, 107, 255, 0.32);
+      white-space: nowrap;
+    }
+    #ec-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 61px;
+      transform-origin: 6px 4px;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"cta","type":"string","label":"Call to action","default":"Book a demo"}]'>
+    <div data-layout-ignore>
+      <div class="ec-field" id="ec-field-a"></div>
+      <div class="ec-field" id="ec-field-b"></div>
+    </div>
+    <svg id="ec-mark" viewBox="0 0 200 200">
+      <path id="ec-arc" d="M 48 152 A 74 74 0 1 1 152 152" fill="none" stroke="#2F6BFF" stroke-width="24"
+        stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+      <circle id="ec-dot" cx="100" cy="100" r="0" fill="#2F6BFF" />
+    </svg>
+    <div id="ec-word">Arcline</div>
+    <div id="ec-tag"><span>See</span><span>the</span><span class="hl">signal.</span><span>Act</span><span>first.</span></div>
+    <div id="ec-cta"><span data-var-text="cta">Book a demo</span> →</div>
+    <svg id="ec-cursor" viewBox="0 0 44 56">
+      <path d="M5 3 L5 44 L15 34 L22 51 L29 48 L22 32 L37 32 Z" fill="#0E1726" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the mark is drawn, the dot drops in, then the name wipes out from behind it
+      tl.fromTo("#ec-mark", { rotation: -50, scale: 0.8, transformOrigin: "50% 50%" }, { rotation: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.05);
+      tl.fromTo("#ec-arc", { attr: { "stroke-dashoffset": 1.1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power3.out" }, 0.05);
+      tl.fromTo("#ec-dot", { attr: { r: 0 } }, { attr: { r: 24 }, duration: 0.45, ease: "back.out(2.4)" }, 0.35);
+      tl.fromTo("#ec-word", { clipPath: "inset(0% 100% 0% 0%)", x: -60 },
+        { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.6, ease: "expo.out" }, 0.55);
+      tl.fromTo("#ec-tag span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.075 }, 1.05);
+      tl.fromTo("#ec-cta", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.5)" }, 1.55);
+      // the cursor arrives and presses the call to action; then everything holds
+      tl.fromTo("#ec-cursor", { x: 1500, y: 1120 }, { x: 1104, y: 730, duration: 0.6, ease: "power3.out" }, 1.95);
+      tl.to("#ec-cursor", { scale: 0.84, duration: 0.07, ease: "power2.in" }, 2.56);
+      tl.to("#ec-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 2.63);
+      tl.to("#ec-cta", { scale: 0.96, backgroundColor: "#1F55E0", duration: 0.07, ease: "power2.in" }, 2.56);
+      tl.to("#ec-cta", { scale: 1, duration: 0.25, ease: "expo.out" }, 2.63);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

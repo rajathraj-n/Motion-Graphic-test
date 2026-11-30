@@ -1,0 +1,776 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ground);
+      font-family: var(--font);
+      color: var(--ink);
+    }
+    .pd-field {
+      position: absolute;
+      border-radius: 50%;
+    }
+    #pd-field-a {
+      width: 1650px;
+      height: 1200px;
+      left: -460px;
+      top: -500px;
+      background: radial-gradient(closest-side, rgba(47, 107, 255, 0.3) 0%, rgba(47, 107, 255, 0.165) 45%, rgba(47, 107, 255, 0) 100%);
+    }
+    #pd-field-b {
+      width: 1350px;
+      height: 1050px;
+      right: -460px;
+      bottom: -520px;
+      background: radial-gradient(closest-side, rgba(20, 184, 166, 0.24) 0%, rgba(20, 184, 166, 0.132) 45%, rgba(20, 184, 166, 0) 100%);
+    }
+    #pd-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 2400px;
+      perspective-origin: 50% 45%;
+    }
+    #pd-cam {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 960px 540px;
+    }
+    #pd-app {
+      position: absolute;
+      left: 100px;
+      top: 70px;
+      width: 1720px;
+      height: 940px;
+      transform-style: preserve-3d;
+      transform-origin: 50% 100%;
+    }
+    .glass {
+      position: absolute;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.6));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(14, 23, 38, 0.06), 0 24px 60px rgba(14, 23, 38, 0.12);
+      overflow: hidden;
+    }
+    #pd-base {
+      left: 0;
+      top: 0;
+      width: 1720px;
+      height: 940px;
+      border-radius: 30px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.32));
+      box-shadow: 0 0 0 1px rgba(14, 23, 38, 0.07), 0 50px 120px rgba(14, 23, 38, 0.18);
+    }
+    #pd-side {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 92px;
+      height: 940px;
+      border-right: 1px solid rgba(14, 23, 38, 0.06);
+    }
+    #pd-logo {
+      position: absolute;
+      left: 18px;
+      top: 30px;
+      width: 56px;
+      height: 56px;
+    }
+    .pd-ico {
+      position: absolute;
+      left: 30px;
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: #7A8599;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #pd-ico-1 {
+      stroke: var(--brand);
+    }
+    #pd-ico-active {
+      position: absolute;
+      left: 18px;
+      top: 150px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(47, 107, 255, 0.12);
+    }
+    #pd-top {
+      position: absolute;
+      left: 120px;
+      top: 26px;
+      width: 1570px;
+      height: 64px;
+    }
+    #pd-title {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    #pd-title span {
+      display: inline-block;
+      margin-right: 0.22em;
+    }
+    .pd-chip {
+      position: absolute;
+      top: 8px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(14, 23, 38, 0.08);
+      font: 600 19px/46px var(--font);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    #pd-search {
+      left: 1010px;
+      width: 330px;
+    }
+    #pd-date {
+      left: 1356px;
+      width: 214px;
+      color: var(--ink);
+    }
+    .pd-kpi {
+      top: 110px;
+      width: 380px;
+      height: 152px;
+      padding: 22px 26px;
+    }
+    .pd-kpi .k {
+      font: 600 20px var(--font);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pd-kpi .v {
+      margin-top: 8px;
+      font: 800 52px var(--font);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pd-kpi .d {
+      position: absolute;
+      right: 24px;
+      top: 22px;
+      font: 700 19px var(--font);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pd-up {
+      color: #059669;
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .pd-down {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.16);
+    }
+    .pd-panel-h {
+      position: absolute;
+      left: 30px;
+      top: 26px;
+      font: 700 26px var(--font);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    .pd-panel-s {
+      position: absolute;
+      left: 30px;
+      top: 62px;
+      font: 500 19px var(--font);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    #pd-main {
+      left: 120px;
+      top: 284px;
+      width: 1060px;
+      height: 630px;
+    }
+    #pd-chart {
+      position: absolute;
+      left: 30px;
+      top: 120px;
+      width: 1000px;
+      height: 480px;
+      overflow: visible;
+    }
+    .pd-grid {
+      stroke: rgba(14, 23, 38, 0.07);
+      stroke-width: 1.5;
+    }
+    .pd-legend {
+      position: absolute;
+      top: 30px;
+      font: 600 19px var(--font);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pd-legend i {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      margin-right: 8px;
+      vertical-align: -1px;
+    }
+    #pd-bars {
+      left: 1200px;
+      top: 284px;
+      width: 490px;
+      height: 300px;
+    }
+    #pd-barwrap {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 104px;
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .pd-bar {
+      flex: 1;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #5b8cff, #2f6bff);
+      transform-origin: 50% 100%;
+    }
+    #pd-bar-legal {
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+    }
+    #pd-barlabels {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 262px;
+      display: flex;
+      gap: 16px;
+      font: 600 15px var(--font);
+      color: var(--muted);
+    }
+    #pd-barlabels span {
+      flex: 1;
+      text-align: center;
+    }
+    #pd-ring {
+      left: 1200px;
+      top: 604px;
+      width: 490px;
+      height: 310px;
+    }
+    #pd-ringsvg {
+      position: absolute;
+      left: 34px;
+      top: 92px;
+      width: 190px;
+      height: 190px;
+    }
+    #pd-ringval {
+      position: absolute;
+      left: 34px;
+      top: 92px;
+      width: 190px;
+      height: 190px;
+      text-align: center;
+      font: 800 50px/190px var(--font);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    #pd-ringnote {
+      position: absolute;
+      left: 250px;
+      top: 120px;
+      width: 210px;
+      font: 600 21px/1.35 var(--font);
+      color: var(--muted);
+    }
+    #pd-ringnote b {
+      display: block;
+      font: 800 34px var(--font);
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+    #pd-tip {
+      position: absolute;
+      left: 976px;
+      top: 650px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font: 700 22px var(--font);
+      white-space: nowrap;
+      box-shadow: 0 14px 30px rgba(14, 23, 38, 0.25);
+      font-variant-numeric: tabular-nums;
+    }
+    #pd-insight {
+      left: 1020px;
+      top: 236px;
+      width: 640px;
+      height: 476px;
+      padding: 30px 32px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, #ffffff, #f7f9fd);
+      box-shadow: 0 0 0 1px rgba(47, 107, 255, 0.18), 0 40px 90px rgba(14, 23, 38, 0.22);
+      transform-origin: 0% 100%;
+    }
+    #pd-ins-tag {
+      font: 700 19px var(--font);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #pd-spark {
+      width: 26px;
+      height: 26px;
+    }
+    #pd-ins-title {
+      margin-top: 14px;
+      font: 800 34px/1.12 var(--font);
+      letter-spacing: -0.025em;
+    }
+    #pd-ins-sub {
+      margin-top: 8px;
+      font: 600 21px var(--font);
+      color: var(--muted);
+    }
+    .pd-deal {
+      position: relative;
+      margin-top: 12px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(14, 23, 38, 0.04);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font: 600 20px var(--font);
+      font-variant-numeric: tabular-nums;
+    }
+    .pd-deal:first-of-type {
+      margin-top: 18px;
+    }
+    .pd-deal .nm {
+      flex: 1;
+      white-space: nowrap;
+    }
+    .pd-deal .amt {
+      width: 100px;
+      text-align: right;
+      margin-right: 18px;
+    }
+    .pd-deal .st {
+      position: relative;
+      width: 200px;
+      height: 30px;
+      font: 700 18px/30px var(--font);
+    }
+    .pd-deal .st span {
+      position: absolute;
+      left: 34px;
+      top: 0;
+      white-space: nowrap;
+    }
+    .pd-deal .st .a {
+      color: #b45309;
+    }
+    .pd-deal .st .b {
+      color: #059669;
+    }
+    .pd-deal .st svg {
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #pd-btn {
+      position: absolute;
+      left: 32px;
+      bottom: 28px;
+      height: 58px;
+      width: 300px;
+      border-radius: 16px;
+      background: var(--brand);
+      color: #fff;
+      font: 700 22px/58px var(--font);
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(47, 107, 255, 0.35);
+    }
+    #pd-btn span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+    }
+    #pd-chipdone {
+      position: absolute;
+      left: 976px;
+      top: 650px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #047857;
+      font: 700 22px var(--font);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #pd-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 44px;
+      height: 56px;
+      transform-origin: 6px 4px;
+    }
+    #pd-flood {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%),
+        radial-gradient(90% 80% at 90% 100%, rgba(10, 15, 28, 0.28), rgba(10, 15, 28, 0) 60%), var(--brand);
+    }
+    #pd-carry {
+      position: absolute;
+      left: 118px;
+      top: 100px;
+      width: 56px;
+      height: 56px;
+    }
+    #pd-type {
+      position: absolute;
+      left: 120px;
+      top: 330px;
+      font-weight: 800;
+      font-size: 116px;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    #pd-type span {
+      display: block;
+    }
+    #pd-t3 {
+      color: var(--brand);
+    }
+  </style>
+  <div id="root" data-composition-id="product" data-width="1920" data-height="1080">
+    <div data-layout-ignore>
+      <div class="pd-field" id="pd-field-a"></div>
+      <div class="pd-field" id="pd-field-b"></div>
+    </div>
+    <div id="pd-flood"></div>
+    <div id="pd-stage" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+      <div id="pd-cam">
+        <div id="pd-app">
+          <div class="glass" id="pd-base">
+            <div id="pd-side"></div>
+          </div>
+          <div id="pd-sidelayer" style="position:absolute;left:0;top:0;width:92px;height:940px">
+            <svg id="pd-logo" viewBox="0 0 200 200">
+              <path d="M 48 152 A 74 74 0 1 1 152 152" fill="none" stroke="#2F6BFF" stroke-width="26" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="26" fill="#2F6BFF" />
+            </svg>
+            <div id="pd-ico-active"></div>
+            <svg class="pd-ico" id="pd-ico-1" style="top:162px" viewBox="0 0 32 32"><path pathLength="1" d="M5 26 V14 M12 26 V8 M19 26 V17 M26 26 V5" /></svg>
+            <svg class="pd-ico" id="pd-ico-2" style="top:240px" viewBox="0 0 32 32"><path pathLength="1" d="M16 4 a12 12 0 1 0 12 12 H16 Z" /></svg>
+            <svg class="pd-ico" id="pd-ico-3" style="top:318px" viewBox="0 0 32 32"><path pathLength="1" d="M8 22 V14 a8 8 0 0 1 16 0 V22 L27 25 H5 Z M13 28 h6" /></svg>
+            <svg class="pd-ico" id="pd-ico-4" style="top:396px" viewBox="0 0 32 32"><path pathLength="1" d="M11 15 a5 5 0 1 0 0.01 0 M3 28 c1-6 15-6 16 0 M22 12 a4 4 0 1 0 0.01 0 M21 19 c4 0 8 2 8 7" /></svg>
+            <svg class="pd-ico" id="pd-ico-5" style="top:474px" viewBox="0 0 32 32"><path pathLength="1" d="M16 11 a5 5 0 1 0 0.01 0 M16 3 v4 M16 25 v4 M3 16 h4 M25 16 h4 M7 7 l3 3 M22 22 l3 3 M7 25 l3-3 M22 10 l3-3" /></svg>
+          </div>
+          <div id="pd-top">
+            <div id="pd-title"><span>Revenue</span><span>overview</span></div>
+            <div class="pd-chip" id="pd-search" data-layout-ignore>⌕&nbsp; Search accounts, deals…</div>
+            <div class="pd-chip" id="pd-date" data-layout-ignore>Q4 · Last 30 days</div>
+          </div>
+
+          <div class="glass pd-kpi" id="pd-k1" style="left:120px">
+            <div class="k">Revenue (30d)</div><div class="v" id="pd-v1">$4.82M</div><div class="d pd-down">−8.2%</div>
+          </div>
+          <div class="glass pd-kpi" id="pd-k2" style="left:517px">
+            <div class="k">Open pipeline</div><div class="v" id="pd-v2">$12.4M</div><div class="d pd-up">+4.1%</div>
+          </div>
+          <div class="glass pd-kpi" id="pd-k3" style="left:914px">
+            <div class="k">Net retention</div><div class="v" id="pd-v3">118%</div><div class="d pd-up">+2.0</div>
+          </div>
+          <div class="glass pd-kpi" id="pd-k4" style="left:1311px">
+            <div class="k">Q4 forecast</div><div class="v" id="pd-v4">$4.97M</div><div class="d pd-up" id="pd-d4">on plan</div>
+          </div>
+
+          <div class="glass" id="pd-main">
+            <div class="pd-panel-h">Revenue by region</div>
+            <div class="pd-panel-s">Daily, last 30 days · forecast to quarter end</div>
+            <div class="pd-legend" style="left:640px"><i style="background:#C3CBD8"></i>NA</div>
+            <div class="pd-legend" style="left:730px"><i style="background:#9EDFD6"></i>APAC</div>
+            <div class="pd-legend" style="left:850px"><i style="background:#F59E0B"></i>EMEA</div>
+            <svg id="pd-chart" viewBox="0 0 1000 480">
+              <defs>
+                <linearGradient id="pd-emea-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F59E0B" stop-opacity="0.2" />
+                  <stop offset="1" stop-color="#F59E0B" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="pd-area-clip"><rect id="pd-area-rect" x="0" y="0" width="0" height="480" /></clipPath>
+                <clipPath id="pd-band-clip"><rect id="pd-band-rect" x="790" y="0" width="0" height="480" /></clipPath>
+              </defs>
+              <line class="pd-grid" x1="0" y1="80" x2="1000" y2="80" />
+              <line class="pd-grid" x1="0" y1="200" x2="1000" y2="200" />
+              <line class="pd-grid" x1="0" y1="320" x2="1000" y2="320" />
+              <line class="pd-grid" x1="0" y1="440" x2="1000" y2="440" />
+              <line id="pd-today" x1="800" y1="40" x2="800" y2="460" stroke="rgba(14,23,38,.18)" stroke-width="2" stroke-dasharray="6 8" />
+              <g clip-path="url(#pd-area-clip)"><path id="pd-emea-area" fill="url(#pd-emea-grad)" d="" /></g>
+              <path id="pd-na" fill="none" stroke="#C3CBD8" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" d="" />
+              <path id="pd-apac" fill="none" stroke="#9EDFD6" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" d="" />
+              <path id="pd-emea" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" d="" />
+              <g clip-path="url(#pd-band-clip)">
+                <path id="pd-band" fill="rgba(20,184,166,.16)" d="M 800 360 C 860 330, 930 250, 1000 200 L 1000 250 C 930 290, 860 360, 800 360 Z" />
+                <path id="pd-band-top" fill="rgba(20,184,166,.16)" d="M 800 360 C 860 300, 930 210, 1000 150 L 1000 200 C 930 250, 860 330, 800 360 Z" />
+                <path id="pd-fc" fill="none" stroke="#14B8A6" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.02 0.018" pathLength="1" d="M 800 360 C 860 320, 930 232, 1000 196" />
+              </g>
+              <circle id="pd-dip-ring" cx="800" cy="360" r="14" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0" />
+              <circle id="pd-dip" cx="800" cy="360" r="0" fill="#F59E0B" stroke="#fff" stroke-width="4" />
+              <circle id="pd-fc-dot" cx="1000" cy="196" r="0" fill="#14B8A6" stroke="#fff" stroke-width="4" />
+            </svg>
+            <div id="pd-fc-label" style="position:absolute;left:812px;top:150px;font:700 20px var(--font);color:#0F766E;white-space:nowrap">EMEA back on plan</div>
+          </div>
+
+          <div class="glass" id="pd-bars">
+            <div class="pd-panel-h">Pipeline by stage</div>
+            <div class="pd-panel-s">Days in stage, median</div>
+            <div id="pd-barwrap">
+              <div class="pd-bar" style="height:38%"></div>
+              <div class="pd-bar" style="height:52%"></div>
+              <div class="pd-bar" style="height:46%"></div>
+              <div class="pd-bar" style="height:60%"></div>
+              <div class="pd-bar" id="pd-bar-legal" style="height:100%"></div>
+              <div class="pd-bar" style="height:30%"></div>
+            </div>
+            <div id="pd-barlabels" data-layout-ignore><span>Lead</span><span>Qual.</span><span>Demo</span><span>Prop.</span><span style="color:#B45309">Legal</span><span>Won</span></div>
+          </div>
+
+          <div class="glass" id="pd-ring">
+            <div class="pd-panel-h">Forecast confidence</div>
+            <svg id="pd-ringsvg" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(14,23,38,.07)" stroke-width="22" />
+              <circle id="pd-ringarc" cx="100" cy="100" r="82" fill="none" stroke="#2F6BFF" stroke-width="22" stroke-linecap="round"
+                pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" transform="rotate(-90 100 100)" />
+            </svg>
+            <div id="pd-ringval">81%</div>
+            <div id="pd-ringnote">Q4 commit<b id="pd-commit">$4.97M</b></div>
+          </div>
+
+          <div id="pd-tip">EMEA −8.2% · wk/wk</div>
+          <div id="pd-chipdone">✓ 3 deals routed · $412K</div>
+
+          <div class="glass" id="pd-insight">
+            <div id="pd-ins-tag">
+              <svg id="pd-spark" viewBox="0 0 26 26"><path d="M13 1 L15.5 10.5 L25 13 L15.5 15.5 L13 25 L10.5 15.5 L1 13 L10.5 10.5 Z" fill="#2F6BFF" /></svg>
+              Root cause found
+            </div>
+            <div id="pd-ins-title">3 EMEA deals stuck in Legal</div>
+            <div id="pd-ins-sub">$412K slipping out of this quarter</div>
+            <div class="pd-deal" id="pd-deal-1"><span class="nm">Nordhaven GmbH</span><span class="amt">$186K</span>
+              <span class="st"><svg viewBox="0 0 24 24" class="clk" stroke="#B45309"><circle cx="12" cy="12" r="10" /><path class="hand" d="M12 12 V6" /></svg>
+                <svg viewBox="0 0 24 24" class="chk" stroke="#059669"><path pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" d="M4 12.5 l5 5 L20 6" /></svg>
+                <span class="a">Legal · 11 days</span><span class="b">Deal Desk · today</span></span></div>
+            <div class="pd-deal" id="pd-deal-2"><span class="nm">Brightwell plc</span><span class="amt">$142K</span>
+              <span class="st"><svg viewBox="0 0 24 24" class="clk" stroke="#B45309"><circle cx="12" cy="12" r="10" /><path class="hand" d="M12 12 V6" /></svg>
+                <svg viewBox="0 0 24 24" class="chk" stroke="#059669"><path pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" d="M4 12.5 l5 5 L20 6" /></svg>
+                <span class="a">Legal · 9 days</span><span class="b">Deal Desk · today</span></span></div>
+            <div class="pd-deal" id="pd-deal-3"><span class="nm">Calder Systems</span><span class="amt">$84K</span>
+              <span class="st"><svg viewBox="0 0 24 24" class="clk" stroke="#B45309"><circle cx="12" cy="12" r="10" /><path class="hand" d="M12 12 V6" /></svg>
+                <svg viewBox="0 0 24 24" class="chk" stroke="#059669"><path pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" d="M4 12.5 l5 5 L20 6" /></svg>
+                <span class="a">Legal · 10 days</span><span class="b">Deal Desk · today</span></span></div>
+            <div id="pd-btn"><span id="pd-btn-a">Route to Deal Desk</span><span id="pd-btn-b">✓ Routed</span></div>
+          </div>
+
+          <svg id="pd-cursor" viewBox="0 0 44 56">
+            <path d="M5 3 L5 44 L15 34 L22 51 L29 48 L22 32 L37 32 Z" fill="#0E1726" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="pd-type">
+      <span id="pd-t1">Found.</span>
+      <span id="pd-t2">Fixed.</span>
+      <span id="pd-t3">Forecast.</span>
+    </div>
+
+    <svg id="pd-carry" viewBox="0 0 200 200">
+      <path id="pd-carry-arc" d="M 48 152 A 74 74 0 1 1 152 152" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" />
+      <circle id="pd-carry-dot" cx="100" cy="100" r="24" fill="#fff" />
+    </svg>
+  </div>
+  <script>
+    (function () {
+      // ---------- chart data (deterministic) ----------
+      function smooth(p) {
+        let d = `M ${p[0][0]} ${p[0][1]}`;
+        for (let i = 0; i < p.length - 1; i++) {
+          const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+          d += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6}, ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6}, ${p2[0]} ${p2[1]}`;
+        }
+        return d;
+      }
+      const series = (base, slope, amp, ph) => Array.from({ length: 21 }, (_, i) =>
+        [i * 40, base - i * slope + Math.sin(i * 1.3 + ph) * amp + Math.sin(i * 0.55 + ph * 2) * amp * 0.6]);
+      const na = series(150, 1.6, 9, 0.4), apac = series(330, 0.9, 8, 1.7), emea = series(250, 1.2, 8, 2.6);
+      emea[19][1] = 250; emea[20] = [800, 360];
+      document.querySelector("#pd-na").setAttribute("d", smooth(na));
+      document.querySelector("#pd-apac").setAttribute("d", smooth(apac));
+      const emeaD = smooth(emea);
+      document.querySelector("#pd-emea").setAttribute("d", emeaD);
+      document.querySelector("#pd-emea-area").setAttribute("d", emeaD + " L 800 480 L 0 480 Z");
+
+      const tl = gsap.timeline({ paused: true });
+      const count = (sel, from, to, fmt, at, dur) => {
+        const o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power3.out",
+          onUpdate: () => { document.querySelector(sel).textContent = fmt(o.v); } }, at);
+      };
+      const money = (v) => "$" + v.toFixed(2) + "M";
+
+      // ---------- 0.0  the dashboard tilts in out of the blue ----------
+      tl.fromTo("#pd-app", { rotationX: 62, y: 420, z: -500, opacity: 0 },
+        { rotationX: 0, y: 0, z: 0, opacity: 1, duration: 1.05, ease: "expo.out" }, 0.0);
+      tl.fromTo("#pd-flood", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 0.35);
+      tl.fromTo("#pd-carry-arc", { stroke: "#FFFFFF" }, { stroke: "#2F6BFF", duration: 0.45, ease: "power2.inOut" }, 0.15);
+      tl.fromTo("#pd-carry-dot", { fill: "#FFFFFF" }, { fill: "#2F6BFF", duration: 0.45, ease: "power2.inOut" }, 0.15);
+      tl.fromTo("#pd-carry", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none" }, 0.95);
+      tl.fromTo("#pd-logo", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.9);
+
+      // sidebar icons draw themselves
+      tl.fromTo(".pd-ico path", { attr: { "stroke-dasharray": "1 1.2", "stroke-dashoffset": 1.1 } },
+        { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out", stagger: 0.07 }, 0.55);
+      tl.fromTo("#pd-ico-active", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.6);
+      tl.fromTo("#pd-title span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.08, ease: "power2.out" }, 0.55);
+      tl.fromTo(".pd-chip", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.06, ease: "expo.out" }, 0.7);
+
+      // KPI tiles land one after another, numbers count
+      tl.fromTo(".pd-kpi", { opacity: 0, y: 26, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out", stagger: 0.09 }, 0.62);
+      count("#pd-v1", 3.1, 4.82, money, 0.7, 1.2);
+      count("#pd-v2", 8.0, 12.4, (v) => "$" + v.toFixed(1) + "M", 0.8, 1.2);
+      count("#pd-v3", 90, 118, (v) => Math.round(v) + "%", 0.9, 1.2);
+      count("#pd-v4", 3.2, 4.97, money, 1.0, 1.2);
+      tl.fromTo(".pd-kpi .d", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.09 }, 1.55);
+
+      // panels, then the chart in reading order: frame, other series, the one that matters
+      tl.fromTo(["#pd-main", "#pd-bars", "#pd-ring"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.08 }, 0.72);
+      tl.fromTo(".pd-legend", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.06 }, 1.1);
+      tl.fromTo(["#pd-na", "#pd-apac"], { attr: { "stroke-dashoffset": 1.1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut", stagger: 0.1 }, 1.0);
+      tl.fromTo("#pd-emea", { attr: { "stroke-dashoffset": 1.1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.2, ease: "power2.inOut" }, 1.15);
+      tl.fromTo("#pd-area-rect", { attr: { width: 0 } }, { attr: { width: 800 }, duration: 1.2, ease: "power2.inOut" }, 1.15);
+      tl.fromTo("#pd-today", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+      tl.fromTo("#pd-dip", { attr: { r: 0 } }, { attr: { r: 12 }, duration: 0.45, ease: "back.out(2.2)" }, 2.3);
+      tl.fromTo(".pd-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out", stagger: 0.07 }, 1.05);
+      tl.fromTo("#pd-barlabels", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.3);
+      tl.fromTo("#pd-ringarc", { attr: { "stroke-dashoffset": 110 } }, { attr: { "stroke-dashoffset": 19 }, duration: 1.2, ease: "power3.out" }, 1.2);
+      count("#pd-ringval", 0, 81, (v) => Math.round(v) + "%", 1.2, 1.2);
+      tl.fromTo("#pd-ringnote", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.5);
+
+      // hidden until their beat
+      tl.set(["#pd-tip", "#pd-insight", "#pd-chipdone", "#pd-fc-label"], { opacity: 0 }, 0);
+      tl.set("#pd-fc", { opacity: 0 }, 0);
+      tl.set(".pd-deal .b, .pd-deal .chk", { opacity: 0 }, 0);
+      tl.set("#pd-btn-b", { opacity: 0 }, 0);
+      tl.set("#pd-type span", { opacity: 0 }, 0);
+
+      // ---------- 2.6  the cursor goes to the dip and clicks it ----------
+      // app-local: dip at (950, 764); the cursor's tip sits at its (6, 4)
+      tl.fromTo("#pd-cursor", { x: 1780, y: 1040, scale: 1 }, { x: 944, y: 760, duration: 0.62, ease: "power3.out" }, 2.65);
+      tl.to("#pd-cursor", { scale: 0.82, duration: 0.07, ease: "power2.in" }, 3.28);
+      tl.to("#pd-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 3.35);
+      tl.fromTo("#pd-tip", { opacity: 0, y: 10, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "expo.out" }, 3.32);
+
+      // punch-in: focus frame point (1180, 600) at 1.6x; the cursor counter-scales so it keeps its size
+      tl.fromTo("#pd-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.6, x: -352, y: -96, duration: 0.55, ease: "power2.inOut" }, 3.38);
+      tl.to("#pd-cursor", { scale: 0.625, duration: 0.55, ease: "power2.inOut" }, 3.5);
+
+      // ---------- 3.95  the tooltip opens into the insight panel ----------
+      tl.to("#pd-tip", { opacity: 0, duration: 0.15 }, 4.0);
+      tl.fromTo("#pd-insight", { opacity: 0, scaleX: 0.3, scaleY: 0.12, x: -40, y: 420, filter: "blur(12px)" },
+        { opacity: 1, scaleX: 1, scaleY: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 3.98);
+      tl.fromTo("#pd-spark", { rotation: -90, scale: 0, transformOrigin: "50% 50%" }, { rotation: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, 4.25);
+      tl.fromTo("#pd-ins-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 4.3);
+      tl.fromTo("#pd-ins-sub", { opacity: 0, color: "#C5CCD8" }, { opacity: 1, color: "#5B6678", duration: 0.3 }, 4.5);
+      tl.fromTo(".pd-deal", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", stagger: 0.08 }, 4.6);
+      tl.fromTo("#pd-btn", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 4.9);
+      // stalled clocks keep ticking while the viewer reads
+      tl.fromTo(".pd-deal .hand", { rotation: 0, svgOrigin: "12 12" }, { rotation: 720, svgOrigin: "12 12", duration: 2.2, ease: "none" }, 4.6);
+      tl.fromTo("#pd-bar-legal", { filter: "brightness(1)" }, { filter: "brightness(1.15)", duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.6);
+
+      // ---------- 6.0  click "Route to Deal Desk" ----------
+      // button centre app-local: insight (1020,236) + (32+150, 476-28-29) = (1202, 655)
+      tl.to("#pd-cursor", { x: 1196, y: 651, duration: 0.5, ease: "power3.inOut" }, 6.0);
+      tl.to("#pd-cursor", { scale: 0.52, duration: 0.07, ease: "power2.in" }, 6.58);
+      tl.to("#pd-cursor", { scale: 0.625, duration: 0.14, ease: "power2.out" }, 6.65);
+      tl.to("#pd-btn", { scale: 0.95, duration: 0.07, ease: "power2.in" }, 6.58);
+      tl.to("#pd-btn", { scale: 1, backgroundColor: "#10B981", boxShadow: "0 12px 26px rgba(16,185,129,.35)", duration: 0.3, ease: "expo.out" }, 6.65);
+      tl.to("#pd-btn-a", { opacity: 0, filter: "blur(6px)", duration: 0.13 }, 6.62);
+      tl.fromTo("#pd-btn-b", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 6.7);
+      [1, 2, 3].forEach((n, i) => {
+        const at = 6.85 + i * 0.12;
+        tl.to(`#pd-deal-${n} .clk, #pd-deal-${n} .a`, { opacity: 0, duration: 0.15 }, at);
+        tl.to(`#pd-deal-${n} .chk, #pd-deal-${n} .b`, { opacity: 1, duration: 0.15 }, at);
+        tl.fromTo(`#pd-deal-${n} .chk path`, { attr: { "stroke-dashoffset": 1.1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power2.out" }, at);
+        tl.to(`#pd-deal-${n}`, { backgroundColor: "rgba(16,185,129,.1)", duration: 0.3 }, at);
+      });
+      tl.to("#pd-cursor", { x: 1500, y: 1060, opacity: 0, duration: 0.5, ease: "power3.in" }, 7.4);
+
+      // ---------- 7.55  the result returns to the chart; pull back ----------
+      tl.to("#pd-insight", { scaleX: 0.36, scaleY: 0.1, x: -44, y: 414, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 8.0);
+      tl.fromTo("#pd-chipdone", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 8.33);
+      tl.to("#pd-cam", { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" }, 8.15);
+
+      // ---------- 8.3  the forecast recovers ----------
+      tl.set("#pd-fc", { opacity: 1 }, 8.75);
+      tl.fromTo("#pd-band-rect", { attr: { width: 0 } }, { attr: { width: 225 }, duration: 1.0, ease: "power2.inOut" }, 8.75);
+      tl.fromTo("#pd-fc-dot", { attr: { r: 0 } }, { attr: { r: 11 }, duration: 0.4, ease: "back.out(2.2)" }, 9.65);
+      tl.fromTo("#pd-fc-label", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 9.7);
+      tl.to("#pd-ringarc", { attr: { "stroke-dashoffset": 6 }, duration: 1.0, ease: "power3.out" }, 9.0);
+      count("#pd-ringval", 81, 94, (v) => Math.round(v) + "%", 9.0, 1.0);
+      count("#pd-v4", 4.97, 5.31, money, 9.1, 1.0);
+      count("#pd-commit", 4.97, 5.31, money, 9.1, 1.0);
+      count("#pd-d4", 0, 1, (v) => (v < 0.5 ? "on plan" : "+6.8%"), 9.6, 0.05);
+
+      // ---------- 10.2  the camera starts to orbit; 12.4 (22.0 s, on the beat) the layers explode ----------
+      tl.to("#pd-cam", { rotationY: -24, rotationX: 10, scale: 0.64, x: 385, y: 10, duration: 1.85, ease: "power2.inOut" }, 10.5);
+      const L = [["#pd-base", 0], ["#pd-sidelayer", 110], ["#pd-top", 170], ["#pd-k1", 300], ["#pd-k2", 330], ["#pd-k3", 360], ["#pd-k4", 390],
+        ["#pd-main", 450], ["#pd-chipdone", 640], ["#pd-bars", 560], ["#pd-ring", 680]];
+      L.forEach(([sel, z], i) => {
+        tl.fromTo(sel, { z: 0 }, { z: z, duration: 0.9, ease: "expo.out" }, 12.4 + i * 0.015);
+      });
+      tl.fromTo("#pd-t1", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 12.45);
+      tl.fromTo("#pd-t2", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 13.0);
+      tl.fromTo("#pd-t3", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 13.55);
+
+      // ---------- 15.4  zoom through the layers into the end card ----------
+      tl.to("#pd-type", { opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 15.35);
+      L.slice().reverse().forEach(([sel, z], i) => {
+        tl.to(sel, { z: 1900 + z, opacity: 0, duration: 0.6, ease: "power3.in" }, 15.4 + i * 0.012);
+      });
+      window.__timelines["product"] = tl;
+    })();
+  </script>
+</template>

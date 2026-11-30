@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--brand);
+      font-family: var(--font);
+    }
+    #reveal-shade {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%),
+        radial-gradient(90% 80% at 90% 100%, rgba(10, 15, 28, 0.28), rgba(10, 15, 28, 0) 60%);
+    }
+    #reveal-mark {
+      position: absolute;
+      left: 560px;
+      top: 380px;
+      width: 200px;
+      height: 200px;
+    }
+    #reveal-word {
+      position: absolute;
+      left: 800px;
+      top: 388px;
+      font-weight: 800;
+      font-size: 168px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    #reveal-word span {
+      display: inline-block;
+    }
+    #reveal-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 660px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 44px;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+    #reveal-sub span {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="reveal-shade"></div>
+    <svg id="reveal-mark" viewBox="0 0 200 200">
+      <path id="reveal-arc" d="M 48 152 A 74 74 0 1 1 152 152" fill="none" stroke="#fff" stroke-width="24"
+        stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+      <circle id="reveal-dot" cx="100" cy="100" r="0" fill="#fff" />
+    </svg>
+    <div id="reveal-word"><span>A</span><span>r</span><span>c</span><span>l</span><span>i</span><span>n</span><span>e</span></div>
+    <div id="reveal-sub"><span>Every</span><span>signal.</span><span>One</span><span>workspace.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#reveal-shade", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+      // The mark draws itself, then the dot lands in its centre
+      tl.fromTo("#reveal-arc", { attr: { "stroke-dashoffset": 1.1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.55, ease: "power3.out" }, 0.05);
+      tl.fromTo("#reveal-mark", { rotation: -40, scale: 0.86, transformOrigin: "50% 50%" },
+        { rotation: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.05);
+      tl.fromTo("#reveal-dot", { attr: { r: 0 } }, { attr: { r: 24 }, duration: 0.45, ease: "back.out(2.2)" }, 0.22);
+      // Name per letter, then the line per word from muted to white
+      tl.fromTo("#reveal-word span", { opacity: 0, filter: "blur(8px)", x: -14 },
+        { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.3, ease: "expo.out", stagger: 0.045 }, 0.3);
+      tl.fromTo("#reveal-sub span", { opacity: 0, color: "#8FB0FF" },
+        { opacity: 1, color: "#FFFFFF", duration: 0.22, ease: "power1.out", stagger: 0.08 }, 0.72);
+
+      // Carry the mark into the dashboard's sidebar slot (146, 128 at 0.28 scale); the words leave
+      tl.to(["#reveal-word", "#reveal-sub"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 1.92);
+      tl.to("#reveal-mark", { x: 146 - 660, y: 128 - 480, scale: 0.28, duration: 0.5, ease: "power3.inOut" }, 1.9);
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>
