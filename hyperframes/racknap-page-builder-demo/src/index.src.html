@@ -8,7 +8,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <style>
 /* ============================================================
-   RackNap Easy — Drag-and-drop page builder · 37.5 s 2.5D product film
+   RackNap Easy — Drag-and-drop page builder · 39.5 s 2.5D product film
    Authored in a 1920×1080 logical space, rendered at 3840×2160 (#world zoom 2).
    The product UI is live HTML (vector-sharp at 4K), not screenshots.
    ============================================================ */
@@ -383,7 +383,7 @@ html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="3840" data-height="2160" data-fps="60">
+<div id="root" data-composition-id="main" data-start="0" data-duration="39.5" data-width="3840" data-height="2160" data-fps="60">
 <div id="world">
   <div id="bg">
     <div class="base"></div>
@@ -596,7 +596,7 @@ html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-
 </div>
 
 <!-- ===================== sound design (120 BPM) ===================== -->
-<audio id="a-music" class="clip" data-start="0" data-duration="37.5" data-track-index="10" data-volume="0.9" src="assets/audio/music.wav"></audio>
+<audio id="a-music" class="clip" data-start="0" data-duration="39.5" data-track-index="10" data-volume="0.9" src="assets/audio/music.wav"></audio>
 <audio id="a-whoosh1" class="clip" data-start="2.55" data-duration="0.8" data-track-index="11" data-volume="0.5" src="assets/audio/whoosh.wav"></audio>
 <audio id="a-whoosh2" class="clip" data-start="7.7" data-duration="0.8" data-track-index="11" data-volume="0.35" src="assets/audio/whoosh.wav"></audio>
 <audio id="a-whoosh3" class="clip" data-start="19.15" data-duration="0.8" data-track-index="11" data-volume="0.35" src="assets/audio/whoosh.wav"></audio>
@@ -630,7 +630,7 @@ html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-
 <audio id="a-type2" class="clip" data-start="21.25" data-duration="1.0" data-track-index="15" data-volume="0.55" src="assets/audio/typing-heading.wav"></audio>
 <audio id="a-type3" class="clip" data-start="23.7" data-duration="0.6" data-track-index="15" data-volume="0.55" src="assets/audio/typing-button.wav"></audio>
 <audio id="a-chime" class="clip" data-start="29.75" data-duration="1.8" data-track-index="16" data-volume="0.62" src="assets/audio/publish-chime.wav"></audio>
-<audio id="a-logo" class="clip" data-start="35.0" data-duration="2.5" data-track-index="17" data-volume="0.7" data-fade-out="0.3" src="assets/audio/sonic-logo.wav"></audio>
+<audio id="a-logo" class="clip" data-start="37.0" data-duration="2.0" data-track-index="17" data-volume="0.7" data-fade-out="0.3" src="assets/audio/sonic-logo.wav"></audio>
 </div>
 
 <script>
@@ -694,7 +694,7 @@ navyVars($('#hero-b')); navyVars($('#hero-l'));
    ============================================================ */
 const tl = gsap.timeline({ paused: true });
 const APP = { scale: 0.8, y: 60 };
-const DUR = 37.5;
+const DUR = 39.5;
 
 gsap.set('#app', { scale: APP.scale, y: APP.y, rotationY: -4, rotationX: 4, z: 0 });
 gsap.set('#app .lay', { opacity: 0 });
@@ -711,9 +711,9 @@ gsap.set('#crumb-pb', { opacity: 0 });
 gsap.set('#live', { scale: 0.97 });
 
 /* render-tree windows: layers exist only while they are used */
-const WINDOWS = [['#doc', 0, 3.0], ['#hero1', 0, 2.9], ['#app', 2.8, 34.65], ['#listv', 0, 8.2], ['#addm', 0, 8.0], ['#live', 30.5, DUR], ['#hero6', 34.05, 35.15], ['#endcard', 34.95, DUR], ['#endglow', 34.95, DUR], ['#endline', 35.1, DUR]];
+const WINDOWS = [['#doc', 0, 3.0], ['#hero1', 0, 2.9], ['#app', 2.8, 34.65], ['#listv', 0, 8.2], ['#addm', 0, 8.0], ['#live', 30.5, DUR], ['#hero6', 34.05, 37.15], ['#endcard', 36.95, DUR], ['#endglow', 36.95, DUR], ['#endline', 37.1, DUR]];
 WINDOWS.forEach(([sel, a, b]) => { gsap.set(sel, { display: 'none' }); tl.set(sel, { display: 'block' }, a); if (b < DUR) tl.set(sel, { display: 'none' }, b); });
-tl.set('#doc', { display: 'block' }, 33.95); tl.set('#doc', { display: 'none' }, 35.25);
+tl.set('#doc', { display: 'block' }, 33.95); tl.set('#doc', { display: 'none' }, 37.25);
 gsap.set('#doc, #hero1, #listv, #addm', { display: 'block' });
 
 /* ambient life (whole film) */
@@ -853,10 +853,10 @@ cap('#cap5', 24.9, 27.75, '#cap5-hl');
 cap('#cap6', 28.15, 30.3, '#cap6-hl');
 cap('#cap7', 30.75, 33.45, '#cap7-hl');
 
-/* ============ SCENE 09 · 33.6–37.5 · published page floats, logo ============ */
+/* ============ SCENE 09 · 33.6–39.5 · published page floats, logo ============ */
 tl.to('#app', { z: -700, opacity: 0, duration: 0.4, ease: 'power2.in' }, 33.73);   // gone before the page sheet arrives: no overlap
 tl.to('#cam', { x: 0, y: 0, scale: 1, rotationY: 0, duration: 0.9, ease: 'power3.inOut' }, 33.7);
-tl.to('#cam', { rotationY: 4, z: 40, duration: 2.6, ease: 'sine.inOut' }, 34.45);
+tl.to('#cam', { rotationY: 4, z: 40, duration: 4.6, ease: 'sine.inOut' }, 34.45);
 tl.set('#pg-a', { opacity: 0 }, 33.95); tl.set('#pg-b', { opacity: 1 }, 33.95);
 tl.set('#doc .paper-in, #doc .gloss', { opacity: 1 }, 33.95);
 tl.set('#doc .paper', { boxShadow: '0 40px 90px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.25)' }, 33.95);
@@ -874,14 +874,15 @@ tl.fromTo('#hero6 .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter:
 tl.to('#eff span', { color: '#F06023', duration: 0.25, stagger: 0.03, ease: 'power1.out' }, 34.45);
 tl.fromTo('#eff span', { y: 0 }, { y: -6, duration: 0.18, stagger: 0.03, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 34.45);
 tl.to('#eff', { textShadow: '0 0 26px rgba(240,96,35,0.35)', duration: 0.4 }, 34.65);
-tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.4, ease: 'power2.inOut' }, 34.83);
-tl.to('#hero6 .h1 .w', { opacity: 0, y: -24, duration: 0.36, stagger: 0.05, ease: 'power2.in' }, 34.75);
-tl.to('#endglow', { opacity: 1, duration: 0.6 }, 34.97);
-tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out' }, 35.0);
-tl.fromTo('#endline .w', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 35.13);
-tl.fromTo('#sweep', { x: 0 }, { x: 1120, duration: 0.75, ease: 'power2.inOut' }, 35.45);
-tl.to('#endcard', { scale: 1.03, duration: 2.0, ease: 'sine.out' }, 35.55);
-tl.set({}, {}, DUR);   // exact 37.500 s
+tl.to('#doc', { rotationY: -4, y: -12, duration: 2.0, ease: 'sine.inOut' }, 34.9);   // held 2 s longer so the line can be read
+tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.4, ease: 'power2.inOut' }, 36.83);
+tl.to('#hero6 .h1 .w', { opacity: 0, y: -24, duration: 0.36, stagger: 0.05, ease: 'power2.in' }, 36.75);
+tl.to('#endglow', { opacity: 1, duration: 0.6 }, 36.97);
+tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out' }, 37.0);
+tl.fromTo('#endline .w', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 37.13);
+tl.fromTo('#sweep', { x: 0 }, { x: 1120, duration: 0.75, ease: 'power2.inOut' }, 37.45);
+tl.to('#endcard', { scale: 1.03, duration: 2.0, ease: 'sine.out' }, 37.55);
+tl.set({}, {}, DUR);   // exact 39.500 s
 
 /* ============================================================
    BUILDER STATE — a pure function of time (seek-safe, no hidden state).

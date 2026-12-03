@@ -1,6 +1,6 @@
-# RackNap Easy · Drag-and-drop page builder: 37.5 s 2.5D product film (HyperFrames)
+# RackNap Easy · Drag-and-drop page builder: 39.5 s 2.5D product film (HyperFrames)
 
-This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 37.5 s** with a synced
+This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 39.5 s** with a synced
 soundtrack, in three stage themes with identical motion:
 
 | Version | File |
@@ -21,7 +21,7 @@ It uses the same stage, type, cursor and end card as the invoice-download film.
 | 06 | 24.6–28.2 s | Tablet → mobile → desktop preview. Caption "Perfect on **every screen.**" |
 | 07 | 27.7–30.4 s | Publish → **Publish now**. Badge turns *Published*, the menu link appears, a toast confirms. Caption "Live in **one click.**" |
 | 08 | 30.5–33.6 s | **View page →** opens the live storefront at contoso.racknap.com, which scrolls down to the plans. Caption "Ready for **customers.**" |
-| 09 | 33.6–37.5 s | The finished page floats as a layered sheet, "Pages made **effortless.**", then the centred RackNap Easy logo with the line beneath (held 2.4 s). |
+| 09 | 33.6–39.5 s | The finished page floats as a layered sheet beside "Pages made **effortless.**" (held about 2.7 s so it can be read), then the centred RackNap Easy logo with the line beneath (held 2.4 s). |
 
 ## Fixes carried over from the invoice film
 
