@@ -176,8 +176,8 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 .ul{position:relative;display:inline-block}
 .ul i{position:absolute;left:2px;right:2px;bottom:-6px;height:6px;border-radius:4px;background:var(--brand);transform-origin:0 50%;box-shadow:0 4px 14px rgba(240,96,35,.45)}
 
-#hero6{position:absolute;left:132px;top:396px;width:820px;opacity:1}
-#hero6 .h1{margin-top:22px}
+#hero6{position:absolute;left:132px;top:430px;width:820px;opacity:1}
+#hero6 .h1{margin-top:0}
 .eff{display:inline-block}
 .eff span{display:inline-block}
 
@@ -199,14 +199,18 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 #dialog .acts #dlg-save{background:#0b57d0;color:#fff;border-color:#0b57d0}
 
 /* ---------- end card ---------- */
-#endcard{position:absolute;left:1050px;top:415px;width:640px;height:250px;opacity:0;transform-origin:50% 50%}
+#endcard{position:absolute;left:640px;top:352px;width:640px;height:250px;opacity:0;transform-origin:50% 50%}
 #endcard .logo{position:absolute;left:20px;top:10px;width:600px;height:229px}
 #endcard img{position:absolute;inset:0;width:100%;height:100%}
 /* light sweep clipped to the logo's own shape (letters + orange frame) */
 #endcard .gleam{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("assets/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat;mask:url("assets/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat}
 #sweep{position:absolute;top:-80px;left:-260px;width:160px;height:400px;transform:rotate(18deg);
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,220,.95) 50%,rgba(255,255,255,0))}
-#endglow{position:absolute;left:970px;top:310px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
+/* closing lock-up: logo centred, line centred beneath it, one optical block */
+#endline{position:absolute;left:0;top:642px;width:1920px;text-align:center;font:700 60px/1 var(--font-display);color:var(--white);letter-spacing:-.02em}
+#endline .w{display:inline-block;opacity:0}
+#endline .o{color:var(--brand)}
+#endglow{position:absolute;left:560px;top:247px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
 
 /* ---------- cursor + interaction FX ---------- */
 #fx{position:absolute;inset:0;pointer-events:none}
@@ -343,9 +347,10 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
   </div>
 
   <div id="hero6">
-    <div class="eyebrow" id="h6-eyebrow">INV-2026-423.pdf · Saved</div>
     <div class="h1"><span class="w">Billing</span> <span class="w">made</span><br><span class="w eff" id="eff"><span>e</span><span>f</span><span>f</span><span>o</span><span>r</span><span>t</span><span>l</span><span>e</span><span>s</span><span>s</span><span>.</span></span></div>
   </div>
+
+  <div id="endline"><span class="w">Billing</span> <span class="w">made</span> <span class="w o">effortless.</span></div>
 
   <!-- ===================== browser "Save as PDF" workflow ===================== -->
   <div id="scrim"></div>
@@ -435,7 +440,7 @@ gsap.set('#doc', { x: 420, y: -20, z: -520, rotationY: -16, rotationX: 7, opacit
 gsap.set('#doc .back1', { z: 0, x: 0, y: 0 }); gsap.set('#doc .back2', { z: 0, x: 0, y: 0 });
 gsap.set('#chip-item, #chip-total, #chip-status', { z: 0, opacity: 0 });
 gsap.set('#hero1 .eyebrow, #hero1 .h1 .w', { opacity: 0, y: 34 });
-gsap.set('#hero6 .eyebrow, #hero6 .h1 .w', { opacity: 0, y: 34 });
+gsap.set('#hero6 .h1 .w', { opacity: 0, y: 34 });
 gsap.set('.cap .w', { opacity: 0, y: 14 });
 gsap.set('#cam', { x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: 0 });
 
@@ -446,7 +451,7 @@ const WINDOWS = [
   ['#scr-dash', 0, 4.7], ['#scr-list', 4.4, 7.5], ['#scr-detail', 7.25, 15],
   ['#rowc', 5.0, 8.95], ['#plate', 6.95, 7.8],
   ['#fl-bill', 7.85, 9.9], ['#fl-items', 7.85, 9.9], ['#fl-total', 7.85, 10.6], ['#fl-print', 9.75, 12.1],
-  ['#doc', 0, 2.45], ['#dialog', 10.9, 12.5, 'grid'], ['#endcard', 13.75, 15], ['#endglow', 13.75, 15], ['#hero1', 0, 2.4], ['#hero6', 12.7, 15],
+  ['#doc', 0, 2.45], ['#dialog', 10.9, 12.5, 'grid'], ['#endcard', 13.75, 15], ['#endglow', 13.75, 15], ['#hero1', 0, 2.4], ['#hero6', 12.7, 14.1], ['#endline', 13.95, 15],
 ];
 WINDOWS.forEach(([sel, a, b, disp = 'block']) => {
   gsap.set(sel, { display: 'none' });
@@ -643,14 +648,15 @@ tl.fromTo('#doc .gloss', { x: -260 }, { x: 260, duration: 1.2, ease: 'power2.inO
 tl.to('#cam', { rotationY: 4, z: 40, duration: 2.6, ease: 'sine.inOut' }, 12.4);
 tl.to('#doc', { rotationY: -3, duration: 1.4, ease: 'sine.inOut' }, 13.2);
 // headline
-tl.to('#h6-eyebrow', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 12.8);
 tl.fromTo('#hero6 .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, stagger: 0.09, ease: 'power3.out' }, 12.86);
 tl.to('#eff span', { color: '#F06023', duration: 0.25, stagger: 0.03, ease: 'power1.out' }, 13.22);
 tl.fromTo('#eff span', { y: 0 }, { y: -6, duration: 0.18, stagger: 0.03, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 13.22);
 tl.to('#eff', { textShadow: '0 0 26px rgba(240,96,35,0.35)', duration: 0.4 }, 13.4);
 // close on the official logo with a glossy light sweep
 tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.42, ease: 'power2.inOut' }, 13.6);
+tl.to('#hero6 .h1 .w', { opacity: 0, y: -24, duration: 0.36, stagger: 0.05, ease: 'power2.in' }, 13.58);
 tl.to('#endglow', { opacity: 1, duration: 0.6 }, 13.8);
+tl.fromTo('#endline .w', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 14.12);
 tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' }, 13.98);
 tl.fromTo('#sweep', { x: 0 }, { x: 1120, duration: 0.7, ease: 'power2.inOut' }, 14.3);
 tl.to('#endcard', { scale: 1.02, duration: 0.62, ease: 'sine.out' }, 14.38);
