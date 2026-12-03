@@ -200,11 +200,12 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 
 /* ---------- end card ---------- */
 #endcard{position:absolute;left:1050px;top:415px;width:640px;height:250px;opacity:0;transform-origin:50% 50%}
-#endcard .plate2{position:absolute;inset:0;border-radius:34px;background:linear-gradient(160deg,#ffffff,#f6f3f2);box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.6),0 0 120px rgba(240,96,35,.18);overflow:hidden}
-#endcard img{position:absolute;left:84px;top:36px;width:472px;height:auto}
-#sweep{position:absolute;top:-60px;left:-300px;width:220px;height:380px;transform:rotate(18deg);
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 50%,rgba(255,255,255,0));mix-blend-mode:overlay}
-#endcard .shine{position:absolute;inset:0;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%);opacity:.5;pointer-events:none}
+#endcard .logo{position:absolute;left:20px;top:10px;width:600px;height:229px}
+#endcard img{position:absolute;inset:0;width:100%;height:100%}
+/* light sweep clipped to the logo's own shape (letters + orange frame) */
+#endcard .gleam{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("assets/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat;mask:url("assets/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat}
+#sweep{position:absolute;top:-80px;left:-260px;width:160px;height:400px;transform:rotate(18deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,220,.95) 50%,rgba(255,255,255,0))}
 #endglow{position:absolute;left:970px;top:310px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
 
 /* ---------- cursor + interaction FX ---------- */
@@ -388,7 +389,7 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 
   <!-- ===================== end card ===================== -->
   <div id="endglow"></div>
-  <div id="endcard"><div class="plate2"><img src="assets/racknap-easy-logo.png" alt="RackNap Easy"><div class="shine"></div><div id="sweep"></div></div></div>
+  <div id="endcard"><div class="logo"><img src="assets/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="sweep"></div></div></div></div>
 
   <!-- ===================== cursor + FX (screen space, synced to the 3D UI) ===================== -->
   <div id="fx">
@@ -648,10 +649,10 @@ tl.to('#eff span', { color: '#F06023', duration: 0.25, stagger: 0.03, ease: 'pow
 tl.fromTo('#eff span', { y: 0 }, { y: -6, duration: 0.18, stagger: 0.03, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 13.22);
 tl.to('#eff', { textShadow: '0 0 26px rgba(240,96,35,0.35)', duration: 0.4 }, 13.4);
 // close on the official logo with a glossy light sweep
-tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.5, ease: 'power2.inOut' }, 13.7);
+tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.42, ease: 'power2.inOut' }, 13.6);
 tl.to('#endglow', { opacity: 1, duration: 0.6 }, 13.8);
-tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' }, 13.88);
-tl.fromTo('#sweep', { x: 0 }, { x: 1250, duration: 0.6, ease: 'power2.inOut' }, 14.38);
+tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' }, 13.98);
+tl.fromTo('#sweep', { x: 0 }, { x: 1120, duration: 0.7, ease: 'power2.inOut' }, 14.3);
 tl.to('#endcard', { scale: 1.02, duration: 0.62, ease: 'sine.out' }, 14.38);
 tl.set({}, {}, 15);   // exact 15.000 s
 
