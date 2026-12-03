@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RackNap Easy Demo</title>
+<style>
+:root{--brand:#F06023;--ink:#202b3b}
+html,body{margin:0;height:100%;background:#0b0f16;overflow:hidden;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#f7f8fa}
+#camera{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+#app{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;display:block;background:#f7f8fa}
+#worldfx,#screenfx,#browserfx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#spot{position:absolute;border-radius:10px;opacity:0}
+
+/* ---------- Cursor ---------- */
+.cursor{position:absolute;left:0;top:0;width:34px;height:40px;transform-origin:0 0;will-change:transform}
+.cursor svg{display:block;overflow:visible}
+#cursor svg{filter:drop-shadow(0 1.5px 1.5px rgba(10,14,22,.32)) drop-shadow(0 var(--sh,6px) var(--sb,10px) rgba(10,14,22,var(--so,.22)))}
+.ghost{opacity:0;filter:blur(1.4px)}
+#ripples{position:absolute;inset:0;overflow:visible}
+#hoverglow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,rgba(240,96,35,.20),rgba(240,96,35,.07) 55%,rgba(240,96,35,0));}
+
+/* ---------- Browser print dialog (system UI) ---------- */
+#scrim{position:absolute;inset:0;background:rgba(17,22,30,.55);opacity:0}
+#print{position:absolute;left:50%;top:50%;width:1180px;height:760px;margin:-380px 0 0 -590px;background:#fff;border-radius:14px;
+  box-shadow:0 30px 80px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 400px;overflow:hidden;opacity:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f1f1f}
+#print .preview{background:#5f6368;display:grid;place-items:center;overflow:hidden}
+#print .page{width:440px;height:570px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.4);padding:30px 32px;box-sizing:border-box;font-family:Inter,ui-sans-serif,sans-serif;color:#202b3b;font-size:8px;line-height:1.45}
+#print .page img{height:30px;display:block;margin:0 auto 14px}
+#print .page h4{margin:0 0 8px;font-size:11px}
+#print .pg-row{display:flex;justify-content:space-between;border-top:1px solid #eceef2;padding:4px 0}
+#print .pg-row b{font-weight:600}
+#print .pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:12px}
+#print .pg-items{margin-top:12px;border-top:1px solid #dfe3e9}
+#print .pg-items div{display:grid;grid-template-columns:20px 1fr 50px 40px 50px;padding:4px 0;border-bottom:1px solid #eceef2}
+#print .pg-items .h{color:#6b7585;font-weight:600}
+#print .pg-total{margin:10px 0 0 auto;width:150px}
+#print .side{display:flex;flex-direction:column;padding:26px 28px 22px;border-left:1px solid #e3e3e3}
+#print .side h3{margin:0 0 4px;font-size:22px;font-weight:500;display:flex;justify-content:space-between}
+#print .side h3 span{font-size:13px;color:#5f6368;font-weight:400;align-self:center}
+#print .opt{display:grid;grid-template-columns:120px 1fr;align-items:center;margin-top:22px;font-size:14px;color:#3c4043}
+#print .sel{border:1px solid #dadce0;border-radius:8px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;color:#1f1f1f;background:#fff}
+#print .sel svg{width:14px;height:14px}
+#print .more{margin-top:24px;font-size:14px;color:#3c4043;display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:16px}
+#print .actions{margin-top:auto;display:flex;justify-content:flex-end;gap:10px}
+#print .actions div{padding:10px 22px;border-radius:20px;font-size:14px;font-weight:500;border:1px solid #dadce0;color:#0b57d0;background:#fff}
+#print .actions .save{background:#0b57d0;color:#fff;border-color:#0b57d0}
+#download{position:absolute;right:28px;top:84px;width:360px;background:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;opacity:0;
+  box-shadow:0 18px 50px rgba(15,22,34,.22),0 2px 6px rgba(15,22,34,.1);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f1f1f}
+#download .ic{width:38px;height:38px;border-radius:9px;background:#fff0ea;display:grid;place-items:center;color:#F06023;flex-shrink:0}
+#download b{display:block;font-size:14px;font-weight:600}
+#download span{font-size:12px;color:#5f6368}
+#download .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#177557;display:grid;place-items:center}
+
+/* ---------- Start overlay (live playback) ---------- */
+#start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(11,15,22,.72);z-index:10;cursor:pointer;color:#fff;font:600 18px/1.4 Inter,system-ui,sans-serif;text-align:center}
+#start .btn{width:84px;height:84px;border-radius:50%;background:#F06023;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 40px rgba(240,96,35,.45)}
+#start small{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:6px}
+body.render #start{display:none}
+#controls{position:fixed;right:14px;bottom:12px;z-index:9;display:flex;gap:8px;opacity:.0;transition:opacity .2s}
+body:hover #controls{opacity:.9}
+body.render #controls{display:none}
+#controls button{font:500 12px system-ui;background:#1b2230;color:#fff;border:1px solid #2c3546;border-radius:6px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera">
+    <iframe id="app" title="RackNap Easy workspace" tabindex="-1"></iframe>
+    <div id="worldfx"><div id="spot"></div></div>
+  </div>
+  <div id="browserfx">
+    <div id="scrim"></div>
+    <div id="print" aria-hidden="true">
+      <div class="preview"><div class="page" id="pdfpage"></div></div>
+      <div class="side">
+        <h3>Print <span>1 sheet of paper</span></h3>
+        <div class="opt"><span>Destination</span><div class="sel" id="destSel"><span style="display:flex;gap:8px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><path d="M6 2h9l5 5v15H6z M14 2v6h6"/></svg>Save as PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></div></div>
+        <div class="opt"><span>Pages</span><div class="sel"><span>All</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></div></div>
+        <div class="opt"><span>Layout</span><div class="sel"><span>Portrait</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></div></div>
+        <div class="opt"><span>Color</span><div class="sel"><span>Color</span><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></div></div>
+        <div class="more"><span>More settings</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></div>
+        <div class="actions"><div id="cancelBtn">Cancel</div><div class="save" id="saveBtn">Save</div></div>
+      </div>
+    </div>
+    <div id="download"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M12 11v6 m-3-3 3 3 3-3"/></svg></div>
+      <div><b id="dlName">INV-2026-423.pdf</b><span>Saved to Downloads · 48 KB</span></div>
+      <div class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+  </div>
+  <div id="screenfx">
+    <div id="hoverglow"></div>
+    <svg id="ripples" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+    <div class="cursor ghost" id="ghost2"></div>
+    <div class="cursor ghost" id="ghost1"></div>
+    <div class="cursor" id="cursor"></div>
+  </div>
+</div>
+<div id="start"><div><div class="btn"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>Play product demo<small>15 seconds · sound on</small></div></div>
+<div id="controls"><button id="replay">Replay</button><button id="mute">Sound: on</button></div>
+
+<script>
+/* Dashboard markup is injected by build.js */
+const DASHBOARD_HTML = __DASHBOARD_JSON__;
+</script>
+<script>
+(() => {
+'use strict';
+const W = 1920, H = 1080, FPS = 60, DURATION = 15;
+const RENDER = /[?&]render\b/.test(location.search);
+if (RENDER) document.body.classList.add('render');
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), camera = $('#camera'), iframe = $('#app');
+
+/* ================= math helpers ================= */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const easeInOutCubic = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const easeInOutQuint = t => { t = clamp(t); return t < .5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2; };
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutQuart = t => 1 - Math.pow(1 - clamp(t), 4);
+const win = (t, a, b) => clamp((t - a) / (b - a));
+// fade in over [a,b], hold, fade out over [c,d]
+const env = (t, a, b, c, d) => smooth(win(t, a, b)) * (1 - smooth(win(t, c, d)));
+/* Damped spring step response (zeta<1 => tiny controlled overshoot).
+   Normalised so the motion is essentially settled at u=1. Starts with zero
+   velocity -> natural acceleration, then deceleration + gentle settle. */
+function spring(u, zeta = 0.86) {
+  u = clamp(u);
+  const w = 7.2, wd = w * Math.sqrt(1 - zeta * zeta);
+  const s = u * 1.0;
+  const e = Math.exp(-zeta * w * s);
+  const v = 1 - e * (Math.cos(wd * s) + (zeta * w / wd) * Math.sin(wd * s));
+  // blend the residual to exactly 1 at u=1
+  const end = 1 - Math.exp(-zeta * w) * (Math.cos(wd) + (zeta * w / wd) * Math.sin(wd));
+  return v + (1 - end) * smooth(u);
+}
+// Ease used for the travel along the bezier: slow start, confident middle, soft landing.
+const travel = u => { u = clamp(u); const a = easeInOutCubic(u); return lerp(a, spring(u), 0.55); };
+function bez(p0, p1, p2, p3, t) {
+  const m = 1 - t;
+  return { x: m*m*m*p0.x + 3*m*m*t*p1.x + 3*m*t*t*p2.x + t*t*t*p3.x,
+           y: m*m*m*p0.y + 3*m*m*t*p1.y + 3*m*t*t*p2.y + t*t*t*p3.y };
+}
+
+/* ================= stage fit ================= */
+let stageS = 1, stageX = 0, stageY = 0;
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  stageS = s; stageX = (innerWidth - W * s) / 2; stageY = (innerHeight - H * s) / 2;
+  stage.style.transform = `translate(${(innerWidth - W * s) / 2}px,${(innerHeight - H * s) / 2}px) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+/* ================= the app iframe ================= */
+let doc = null, appWin = null;
+const DEMO_CSS = `
+  *,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}
+  html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none}
+  body{cursor:none!important} *{cursor:none!important}
+  .demo-lift{position:relative;z-index:5;will-change:transform}
+  #toast{display:none!important}
+  *:focus,*:focus-visible{outline:none!important}
+`;
+function loadApp() {
+  return new Promise(res => {
+    try { localStorage.removeItem('racknapeasy-us-v1'); localStorage.removeItem('racknapeasy-compact-nav'); } catch (e) {}
+    iframe.onload = () => {
+      doc = iframe.contentDocument; appWin = iframe.contentWindow;
+      const st = doc.createElement('style'); st.textContent = DEMO_CSS; doc.head.appendChild(st);
+      appWin.print = () => {}; // the browser print workflow is staged by the demo itself
+      // let images decode before we start
+      Promise.all([...doc.images].map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(() => res());
+    };
+    iframe.srcdoc = DASHBOARD_HTML;
+  });
+}
+
+/* ================= targets ================= */
+// A target resolves to a live point + rect, in a given coordinate space.
+// world  = inside the iframe (moves with camera & scroll)
+// screen = browser/system UI above the camera
+const T = {
+  q(sel) { return () => doc && doc.querySelector(sel); },
+  dom(sel) { return () => document.querySelector(sel); },
+};
+function rectOf(target) {
+  const el = target.el();
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  if (target.space === 'screen') // page px -> stage px
+    return { x: (r.left - stageX) / stageS, y: (r.top - stageY) / stageS, w: r.width / stageS, h: r.height / stageS, el };
+  return { x: r.left, y: r.top, w: r.width, h: r.height, el };
+}
+function targetPoint(target) {
+  const r = rectOf(target);
+  if (!r) return null;
+  const ax = target.ax ?? 0.5, ay = target.ay ?? 0.5;
+  const p = { x: r.x + r.w * ax + (target.dx || 0), y: r.y + r.h * ay + (target.dy || 0) };
+  return target.space === 'world' ? project(p) : p;
+}
+
+/* ================= camera ================= */
+// keyframes: t, zoom, focus (world coords). Interpolated with easeInOutQuint per segment.
+const CAM = [
+  { t: 0.00, z: 1.075, x: 1000, y: 500 },
+  { t: 1.70, z: 1.00, x: 960, y: 540 },
+  { t: 3.30, z: 1.00, x: 960, y: 540 },
+  { t: 3.80, z: 1.04, x: 900, y: 480, e: 'cubic' },
+  { t: 4.45, z: 1.06, x: 860, y: 430 },
+  { t: 5.70, z: 1.50, x: 820, y: 380 },              // push-in on the selected invoice row
+  { t: 6.55, z: 1.00, x: 960, y: 540 },
+  { t: 7.55, z: 1.00, x: 960, y: 540 },
+  { t: 8.90, z: 2.30, x: 1712, y: 945, free: true }, // cinematic close-up on Print / save PDF
+  { t: 9.75, z: 2.38, x: 1718, y: 950, free: true, e: 'cubic' },
+  { t: 10.55, z: 1.00, x: 960, y: 540 },
+  { t: 13.70, z: 1.00, x: 960, y: 540 },
+  { t: 15.00, z: 1.03, x: 1120, y: 420, e: 'cubic' },
+];
+let cam = { z: 1, x: 960, y: 540 };
+// keep the frame inside the page unless a shot is explicitly framed 'free'
+function clampKey(k) {
+  if (k.free) return k;
+  const hw = W / (2 * k.z), hh = H / (2 * k.z);
+  return { x: clamp(k.x, hw, W - hw), y: clamp(k.y, hh, H - hh) };
+}
+function camAt(t) {
+  let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1].t) i++;
+  const a = CAM[i], b = CAM[i + 1];
+  const u = win(t, a.t, b.t), e = (b.e === 'cubic' ? easeInOutCubic : easeInOutQuint)(u);
+  // interpolate zoom geometrically for perceptually even push-ins
+  const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), e));
+  const A = clampKey(a), B = clampKey(b);
+  return { z, x: lerp(A.x, B.x, e), y: lerp(A.y, B.y, e) };
+}
+const project = p => ({ x: (p.x - cam.x) * cam.z + W / 2, y: (p.y - cam.y) * cam.z + H / 2 });
+function applyCamera() {
+  camera.style.transform = `translate(${W / 2 - cam.x * cam.z}px,${H / 2 - cam.y * cam.z}px) scale(${cam.z})`;
+}
+
+/* ================= timeline ================= */
+// Cursor travel segments. Each segment glides from wherever the cursor is to a live target.
+const TG = {
+  billing:  { space: 'world', el: T.q('[data-module-toggle="Billing"]'), ax: 0.30, dx: 0 },
+  invoices: { space: 'world', el: T.q('.module-leaf[data-action="nav:invoices"]'), ax: 0.32 },
+  invRow:   { space: 'world', el: T.q('[data-action="detail:invoices:INV-2026-423"]'), ax: 0.42, ay: 0.55 },
+  print:    { space: 'world', el: T.q('[data-action="x-print"]'), ax: 0.46, ay: 0.56 },
+  dest:     { space: 'screen', el: T.dom('#destSel'), ax: 0.62 },
+  save:     { space: 'screen', el: T.dom('#saveBtn'), ax: 0.5, ay: 0.58 },
+  download: { space: 'screen', el: T.dom('#download'), ax: 0.36, ay: 0.62 },
+};
+const MOVES = [
+  { t0: 0.20, t1: 1.42, to: TG.billing, arc: -0.16 },
+  { t0: 1.98, t1: 2.70, to: TG.invoices, arc: 0.22 },
+  { t0: 3.10, t1: 4.42, to: TG.invRow, arc: -0.12 },
+  { t0: 6.65, t1: 8.55, to: TG.print, arc: 0.10 },
+  { t0: 10.35, t1: 11.25, to: TG.dest, arc: 0.14 },
+  { t0: 11.55, t1: 12.45, to: TG.save, arc: -0.10 },
+  { t0: 13.30, t1: 14.55, to: TG.download, arc: 0.12 },
+];
+const START_POS = { x: 1420, y: 760 };
+// Clicks: cursor press + double ring ripple + click sound + the real UI action.
+const CLICKS = [
+  { t: 1.62, target: TG.billing,  act: () => doc.querySelector('[data-module-toggle="Billing"]').click() },
+  { t: 2.86, target: TG.invoices, act: () => { doc.querySelector('.module-leaf[data-action="nav:invoices"]').click(); pageSwap(2.86); } },
+  { t: 5.78, target: TG.invRow,   act: () => { clearLift(); doc.querySelector('[data-action="detail:invoices:INV-2026-423"]').click(); appWin.scrollTo(0, 0); pageSwap(5.78); } },
+  { t: 9.30, target: TG.print,    act: () => { doc.querySelector('[data-action="x-print"]').click(); } },
+  { t: 12.62, target: TG.save,    act: () => {} },
+];
+// Hover windows: magnetic glow + gentle lift on the targeted component.
+const HOVERS = [
+  { a: 1.05, b: 1.95, target: TG.billing,  lift: 1.5 },
+  { a: 2.40, b: 3.05, target: TG.invoices, lift: 1.5 },
+  { a: 4.05, b: 5.92, target: TG.invRow,   lift: 1.0, glowScale: 1.2, noShadow: true },
+  { a: 8.05, b: 9.62, target: TG.print,    lift: 2.0 },
+  { a: 10.95, b: 11.70, target: TG.dest,   lift: 0, screen: true },
+  { a: 12.10, b: 12.85, target: TG.save,   lift: 1.5, noShadow: true },
+  { a: 14.05, b: 15.60, target: TG.download, lift: 0 },
+];
+const SCROLL = { t0: 6.55, t1: 7.85 };         // invoice details: reveal the Print / save PDF action
+const SELECT = { a: 4.40, b: 4.95, c: 5.82, d: 6.25 }; // invoice row elevation + background dimming
+const DIALOG = { a: 9.62, b: 10.20, c: 12.78, d: 13.15 };
+const TOAST = { a: 13.05, b: 13.55 };
+
+/* ================= cursor rendering ================= */
+const CURSOR_SVG = `
+<svg width="34" height="40" viewBox="0 0 34 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cfill" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FF8C55"/><stop offset=".42" stop-color="#F06023"/><stop offset="1" stop-color="#C9480F"/>
+    </linearGradient>
+    <linearGradient id="cshine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- extruded depth -->
+  <path d="M3.6 3.4 L3.6 29.2 L10.2 23.1 L14.7 33.2 L19.6 31.1 L15.2 21.2 L24.3 21.2 Z" transform="translate(1.1 1.5)" fill="#8E330B" stroke="#8E330B" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- body with thin white outline -->
+  <path d="M3.6 3.4 L3.6 29.2 L10.2 23.1 L14.7 33.2 L19.6 31.1 L15.2 21.2 L24.3 21.2 Z" fill="url(#cfill)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- bevel highlight -->
+  <path d="M5.3 7.3 L5.3 24.6 L9.6 20.6 M5.3 7.3 L18.6 19.6" fill="none" stroke="url(#cshine)" stroke-width="1.1" stroke-linecap="round"/>
+</svg>`;
+const HOT = { x: 3.6, y: 3.4 }; // arrow tip
+['#cursor', '#ghost1', '#ghost2'].forEach(s => $(s).innerHTML = CURSOR_SVG);
+const cursorEl = $('#cursor'), ghosts = [$('#ghost1'), $('#ghost2')];
+const glowEl = $('#hoverglow');
+const ripplesEl = $('#ripples');
+
+/* ================= state ================= */
+let cursor = { ...START_POS };          // screen coords (current frame)
+let rest = { space: 'screen', p: { ...START_POS } }; // where the cursor rests between moves
+let prevCursor = { ...START_POS }, prevVel = { x: 0, y: 0 };
+let fired = new Set(), swapAt = -1;
+const ripples = []; // {t, target}
+let lifted = new Map(); // element -> current lift params
+
+function pageSwap(t) { swapAt = t; }
+function clearLift() { lifted.forEach((_, el) => { el.style.transform = ''; el.style.boxShadow = ''; el.style.background = ''; el.classList.remove('demo-lift'); }); lifted.clear(); }
+
+// Anchor helpers: a point remembered in a space so it stays glued to the UI under camera motion.
+function anchorFromTarget(target) {
+  const r = rectOf(target); if (!r) return null;
+  const ax = target.ax ?? 0.5, ay = target.ay ?? 0.5;
+  const local = { x: r.x + r.w * ax + (target.dx || 0), y: r.y + r.h * ay + (target.dy || 0) };
+  return { space: target.space, p: local, target };
+}
+const restPoint = () => rest.space === 'world' ? project(rest.p) : rest.p;
+
+/* Cursor position for time t (screen coords). */
+function cursorAt(t) {
+  let active = null, last = null;
+  for (const m of MOVES) { if (t >= m.t0 && t <= m.t1) active = m; if (t > m.t1) last = m; }
+  if (!active) {
+    // resting: stay glued to the last target (follows camera + scroll); if the UI
+    // under it navigated away, stay pinned to the same spot of the page.
+    if (last) {
+      const p = targetPoint(last.to);
+      if (p) { rest = { space: last.to.space, p: last.to.space === 'world' ? unproject(p) : p }; return p; }
+    }
+    return restPoint();
+  }
+  if (!active.from) active.from = { space: rest.space, p: { ...rest.p } };
+  const S = active.from.space === 'world' ? project(active.from.p) : active.from.p;
+  const E = targetPoint(active.to) || S;
+  const u = win(t, active.t0, active.t1);
+  const k = travel(u);
+  const dx = E.x - S.x, dy = E.y - S.y, len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len, arc = (active.arc || 0) * len;
+  const c1 = { x: S.x + dx * 0.28 + nx * arc, y: S.y + dy * 0.28 + ny * arc };
+  const c2 = { x: S.x + dx * 0.78 + nx * arc * 0.45, y: S.y + dy * 0.78 + ny * arc * 0.45 };
+  let p;
+  if (k <= 1) p = bez(S, c1, c2, E, k);
+  else { p = { x: E.x + (dx / len) * (k - 1) * Math.min(len, 600), y: E.y + (dy / len) * (k - 1) * Math.min(len, 600) }; }
+  // magnetic attraction: as the cursor nears an interactive target it is drawn in
+  const d = Math.hypot(E.x - p.x, E.y - p.y);
+  const m = (1 - smooth(clamp(d / 90))) * 0.42 * smooth(win(u, 0.55, 0.9));
+  return { x: lerp(p.x, E.x, m), y: lerp(p.y, E.y, m) };
+}
+const unproject = p => ({ x: (p.x - W / 2) / cam.z + cam.x, y: (p.y - H / 2) / cam.z + cam.y });
+
+/* ================= audio ================= */
+const SR = 48000;
+// Subtle digital click: short high tick + soft body, ~45 ms.
+function clickSample(i) {
+  const t = i / SR;
+  const tick = Math.sin(2 * Math.PI * 3150 * t) * Math.exp(-t * 260) * 0.42;
+  const body = Math.sin(2 * Math.PI * 1180 * t + 2.2 * Math.exp(-t * 90)) * Math.exp(-t * 110) * 0.5;
+  const sub = Math.sin(2 * Math.PI * 420 * t) * Math.exp(-t * 70) * 0.16;
+  const atk = Math.min(1, t / 0.0008);
+  return (tick + body + sub) * atk * 0.55;
+}
+const CLICK_LEN = Math.round(SR * 0.06);
+function renderTrack() { // full 15 s track, used for the MP4 render
+  const n = Math.round(SR * DURATION), out = new Float32Array(n);
+  for (const c of CLICKS) { const o = Math.round((c.t + 0.012) * SR); for (let i = 0; i < CLICK_LEN && o + i < n; i++) out[o + i] += clickSample(i); }
+  return out;
+}
+let actx = null, clickBuf = null, muted = false;
+function ensureAudio() {
+  if (actx) return;
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR });
+    clickBuf = actx.createBuffer(1, CLICK_LEN, SR); const d = clickBuf.getChannelData(0);
+    for (let i = 0; i < CLICK_LEN; i++) d[i] = clickSample(i);
+  } catch (e) { actx = null; }
+}
+function playClick() {
+  if (!actx || muted || RENDER) return;
+  const s = actx.createBufferSource(); s.buffer = clickBuf; const g = actx.createGain(); g.gain.value = 0.9;
+  s.connect(g).connect(actx.destination); s.start();
+}
+
+/* ================= per-frame update ================= */
+function hoverAmount(t, h) { return env(t, h.a, h.a + 0.28, h.b - 0.22, h.b); }
+
+function update(t, dt) {
+  // ---- discrete UI actions (fire once, in order) ----
+  for (let i = 0; i < CLICKS.length; i++) {
+    const c = CLICKS[i];
+    if (!fired.has('c' + i) && t >= c.t + 0.07) { fired.add('c' + i); c.act(); }
+    if (!fired.has('s' + i) && t >= c.t) { fired.add('s' + i); playClick(); const a = anchorFromTarget(c.target); ripples.push({ t: c.t, a: a ? { space: a.space, p: a.p } : { space: 'screen', p: { ...cursor } } }); }
+  }
+
+  // ---- camera ----
+  cam = camAt(t); applyCamera();
+
+  // ---- scroll on the invoice details screen ----
+  if (t >= SCROLL.t0 && appWin) {
+    const max = Math.max(0, doc.documentElement.scrollHeight - H);
+    appWin.scrollTo(0, Math.round(max * easeInOutCubic(win(t, SCROLL.t0, SCROLL.t1)) * 100) / 100);
+  }
+
+  // ---- page entrance (after navigation): soft rise + fade of the content area ----
+  if (swapAt >= 0 && doc) {
+    const main = doc.querySelector('#main') || doc.querySelector('main');
+    if (main) {
+      const u = easeOutQuart(win(t, swapAt + 0.07, swapAt + 0.52));
+      main.style.transform = u < 1 ? `translateY(${(1 - u) * 14}px)` : '';
+      main.style.opacity = u < 1 ? String(0.25 + 0.75 * u) : '';
+    }
+  }
+
+  // ---- invoice selection: row elevation + background dimming ----
+  const sel = env(t, SELECT.a, SELECT.b, SELECT.c, SELECT.d);
+  const spot = $('#spot');
+  const link = doc && doc.querySelector('[data-action="detail:invoices:INV-2026-423"]');
+  const row = link && link.closest('tr');
+  if (row && t < SELECT.d + 0.05 && t >= SELECT.a - 0.05) {
+    row.classList.add('demo-lift');
+    row.style.transform = `translateY(${-3 * sel}px) scale(${1 + 0.012 * sel})`;
+    row.style.background = sel > 0.001 ? '#fff' : '';
+    row.style.boxShadow = sel > 0.001 ? `0 ${10 * sel}px ${28 * sel}px rgba(20,30,48,${0.16 * sel}), 0 0 0 1px rgba(240,96,35,${0.35 * sel})` : '';
+    lifted.set(row, 1);
+    const r = row.getBoundingClientRect();
+    spot.style.left = r.left + 'px'; spot.style.top = r.top + 'px'; spot.style.width = r.width + 'px'; spot.style.height = r.height + 'px';
+    spot.style.opacity = sel > 0.001 ? 1 : 0;
+    spot.style.boxShadow = `0 0 0 4000px rgba(14,20,32,${0.42 * sel})`;
+  } else if (sel > 0.001 && t > SELECT.c) {
+    // row navigated away: hole closes, the new screen is revealed from the dim
+    spot.style.width = spot.style.height = '0px'; spot.style.opacity = 1;
+    spot.style.boxShadow = `0 0 0 4000px rgba(14,20,32,${0.42 * sel})`;
+  } else spot.style.opacity = 0;
+
+  // ---- hover: magnetic glow + gentle lift ----
+  let glow = null;
+  for (const h of HOVERS) {
+    const k = hoverAmount(t, h);
+    const r = rectOf(h.target);
+    if (!r) continue;
+    const el = r.el;
+    if (k > 0.001) {
+      if (h.lift) {
+        el.classList.add('demo-lift');
+        el.style.transform = `translateY(${-h.lift * k}px)`;
+        if (!h.noShadow) el.style.boxShadow = `0 ${2 + 6 * k}px ${6 + 14 * k}px rgba(240,96,35,${0.16 * k}), 0 0 0 ${k > 0.01 ? 1 : 0}px rgba(240,96,35,${0.18 * k})`;
+        lifted.set(el, 1);
+      }
+      if (!glow || k > glow.k) glow = { k, h, r };
+    } else if (lifted.has(el) && el !== row) {
+      el.style.transform = ''; el.style.boxShadow = ''; el.classList.remove('demo-lift'); lifted.delete(el);
+    }
+  }
+  if (glow) {
+    const r = glow.r, c = glow.h.target.space === 'world'
+      ? project({ x: r.x + r.w / 2, y: r.y + r.h / 2 }) : { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+    const z = glow.h.target.space === 'world' ? cam.z : 1;
+    const size = Math.max(r.w, r.h) * z * 1.35 * (glow.h.glowScale || 1) + 40;
+    glowEl.style.width = glowEl.style.height = size + 'px';
+    glowEl.style.transform = `translate(${c.x - size / 2}px,${c.y - size / 2}px)`;
+    glowEl.style.opacity = (0.85 * glow.k).toFixed(3);
+  } else glowEl.style.opacity = 0;
+
+  // ---- browser print dialog ----
+  const dlg = env(t, DIALOG.a, DIALOG.b, DIALOG.c, DIALOG.d);
+  const dIn = easeOutCubic(win(t, DIALOG.a, DIALOG.b));
+  $('#scrim').style.opacity = (dlg).toFixed(3);
+  const pr = $('#print');
+  // the dialog panel becomes opaque quickly (no see-through crossfade); scale/rise carries the motion
+  pr.style.opacity = (smooth(win(t, DIALOG.a, DIALOG.a + 0.2)) * (1 - smooth(win(t, DIALOG.c, DIALOG.d)))).toFixed(3);
+  pr.style.transform = t < DIALOG.c ? `translateY(${(1 - dIn) * 18}px) scale(${0.965 + 0.035 * dIn})` : `scale(${1 - 0.02 * smooth(win(t, DIALOG.c, DIALOG.d))})`;
+  // save-button press feedback inside the dialog
+  const sb = $('#saveBtn'), pressS = env(t, 12.62, 12.66, 12.70, 12.86);
+  sb.style.background = pressS > 0 ? `rgb(${lerp(11, 8, pressS)},${lerp(87, 66, pressS)},${lerp(208, 160, pressS)})` : '';
+
+  // ---- download confirmation ----
+  const dl = smooth(win(t, TOAST.a, TOAST.b));
+  const tdl = $('#download');
+  tdl.style.opacity = dl.toFixed(3);
+  tdl.style.transform = `translateY(${(1 - easeOutCubic(win(t, TOAST.a, TOAST.b))) * -14}px)`;
+
+  // ---- cursor ----
+  const p = cursorAt(t);
+  cursor = p;
+  // press: 100% -> 85% -> 100%
+  let press = 0;
+  for (const c of CLICKS) { const u = (t - c.t) / 0.2; if (u >= 0 && u <= 1) press = Math.max(press, u < 0.35 ? easeOutCubic(u / 0.35) : 1 - easeInOutCubic((u - 0.35) / 0.65)); }
+  const zoomScale = 1.12 * (1 + (cam.z - 1) * 0.22);
+  const scale = (1 - 0.15 * press) * zoomScale;
+  const visible = smooth(win(t, 0.0, 0.25));
+  const tr = (x, y, s) => `translate(${x - HOT.x * s}px,${y - HOT.y * s}px) scale(${s})`;
+  cursorEl.style.transform = tr(p.x, p.y, scale);
+  cursorEl.style.opacity = visible;
+  // shadow tightens when pressed (cursor dips toward the surface)
+  cursorEl.style.setProperty('--sh', (6 - 3.5 * press) + 'px');
+  cursorEl.style.setProperty('--sb', (10 - 5 * press) + 'px');
+  cursorEl.style.setProperty('--so', (0.22 + 0.06 * press).toFixed(3));
+
+  // directional motion blur: two faint ghosts trailing along velocity
+  const vx = (p.x - prevCursor.x) / Math.max(dt, 1e-3), vy = (p.y - prevCursor.y) / Math.max(dt, 1e-3);
+  const sv = { x: lerp(prevVel.x, vx, 0.5), y: lerp(prevVel.y, vy, 0.5) };
+  const speed = Math.hypot(sv.x, sv.y); // px/s
+  const blur = clamp((speed - 450) / 2600);
+  ghosts.forEach((g, i) => {
+    const back = (i + 1) * 0.0075; // seconds of trail
+    g.style.transform = tr(p.x - sv.x * back, p.y - sv.y * back, scale);
+    g.style.opacity = (blur * (i ? 0.13 : 0.24) * visible).toFixed(3);
+  });
+  prevCursor = p; prevVel = sv;
+
+  // ---- click ripples: expanding double ring ----
+  let svg = '';
+  for (const r of ripples) {
+    const age = t - r.t; if (age < 0 || age > 0.75) continue;
+    const c = r.a.space === 'world' ? project(r.a.p) : r.a.p;
+    const s = zoomScale;
+    for (let k = 0; k < 2; k++) {
+      const u = clamp((age - k * 0.085) / (0.55 + k * 0.08)); if (u <= 0) continue;
+      const e = easeOutCubic(u);
+      const rad = (7 + (k ? 40 : 28) * e) * s;
+      const op = (k ? 0.5 : 0.75) * (1 - smooth(u));
+      svg += `<circle cx="${c.x.toFixed(2)}" cy="${c.y.toFixed(2)}" r="${rad.toFixed(2)}" fill="none" stroke="#F06023" stroke-opacity="${op.toFixed(3)}" stroke-width="${((k ? 1.6 : 2.2) * (1 - 0.5 * e) * s).toFixed(2)}"/>`;
+    }
+    const core = 1 - smooth(clamp(age / 0.22));
+    if (core > 0) svg += `<circle cx="${c.x.toFixed(2)}" cy="${c.y.toFixed(2)}" r="${(10 * s * (0.6 + 0.4 * easeOutCubic(age / 0.22))).toFixed(2)}" fill="#F06023" fill-opacity="${(0.16 * core).toFixed(3)}"/>`;
+  }
+  ripplesEl.innerHTML = svg;
+}
+
+/* ================= PDF preview content (from the real invoice) ================= */
+function buildPdfPreview() {
+  const logo = doc.querySelector('.sheet-brand')?.src || doc.querySelector('.brand')?.src || '';
+  const rows = [['Company', 'Racknap Easy US'], ['Invoice number', 'INV-2026-423'], ['Invoice date', '11/19/2026'], ['Due date', '11/26/2026'], ['Status', 'Unpaid']];
+  const bill = [['Company name', 'Pacific Crest IT'], ['Name', 'Cameron Reed'], ['Address', '230 Market Street, Suite 102, Seattle, WA 98101'], ['Account ID', 'CUS-131641']];
+  const r = a => a.map(([k, v]) => `<div class="pg-row"><span>${k}</span><b>${v}</b></div>`).join('');
+  $('#pdfpage').innerHTML = `${logo ? `<img src="${logo}" alt="">` : ''}<h4>Invoice</h4><div class="pg-grid"><div>${r(rows)}</div><div>${r([['Invoice type', 'Fresh'], ['Seller EIN', 'XX-XXX0123'], ['Reference', '—'], ['Paid date', '—']])}</div></div>
+    <h4>Bill to</h4>${r(bill)}
+    <div class="pg-items"><div class="h"><span>No.</span><span>Item / service</span><span>Cycle</span><span>Qty</span><span>Amount</span></div><div><span>1</span><span>M365 Business Basic</span><span>Monthly</span><span>1</span><span>$32.00</span></div></div>
+    <div class="pg-total">${r([['Subtotal', '$32.00'], ['Sales tax (8%)', '$2.56'], ['Total', '$34.56']])}</div>`;
+}
+
+/* ================= drivers ================= */
+let started = false, t0 = 0, lastT = 0;
+function resetState() {
+  fired = new Set(); swapAt = -1; ripples.length = 0; lifted.clear();
+  cursor = { ...START_POS }; prevCursor = { ...START_POS }; prevVel = { x: 0, y: 0 };
+  rest = { space: 'screen', p: { ...START_POS } };
+  MOVES.forEach(m => delete m.from);
+}
+async function prepare() { resetState(); await loadApp(); buildPdfPreview(); update(0, 1 / FPS); }
+
+function loop(now) {
+  const t = Math.min(DURATION, (now - t0) / 1000);
+  // fixed-step simulation so live playback matches the rendered video
+  while (lastT + 1 / FPS <= t + 1e-9) { lastT += 1 / FPS; update(lastT, 1 / FPS); }
+  if (t < DURATION) requestAnimationFrame(loop);
+}
+async function play() {
+  ensureAudio(); if (actx && actx.state === 'suspended') actx.resume();
+  await prepare(); lastT = 0; t0 = performance.now(); requestAnimationFrame(loop);
+}
+
+// Render API (used by render.js): deterministic frame stepping.
+window.__demo = {
+  FPS, DURATION, SR,
+  async prepare() { await prepare(); lastT = 0; return true; },
+  frame(i) { const t = i / FPS; update(t, 1 / FPS); lastT = t; return true; }, // call sequentially
+  audio() { const a = renderTrack(); const b = new Int16Array(a.length); for (let i = 0; i < a.length; i++) b[i] = Math.max(-1, Math.min(1, a[i])) * 32767; let s = ''; const u8 = new Uint8Array(b.buffer); for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); },
+};
+
+if (RENDER) { window.__ready = prepare().then(() => true); }
+else {
+  prepare();
+  $('#start').addEventListener('click', () => { $('#start').style.display = 'none'; play(); });
+  $('#replay').addEventListener('click', play);
+  $('#mute').addEventListener('click', e => { muted = !muted; e.target.textContent = 'Sound: ' + (muted ? 'off' : 'on'); });
+}
+})();
+</script>
+</body>
+</html>
