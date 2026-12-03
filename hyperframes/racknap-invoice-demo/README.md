@@ -1,0 +1,45 @@
+# RackNap Easy · Invoice Download: 15 s 2.5D product film (HyperFrames)
+
+This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 15 s** with a synced
+soundtrack. All UI, data and navigation come from the uploaded `RacknapEasy-Dashboard.html` (`../../demo/dashboard.html`).
+
+| Scene | Time | What happens |
+|---|---|---|
+| 01 | 0–2 s | A layered invoice document over a charcoal gradient with orange ambient light. Headline "Invoice downloads. **Simplified.**" with an orange mask highlight. |
+| 02 | 2–4.5 s | The document morphs into the real dashboard. The navigation rail lifts in Z. The cursor clicks Billing, then Invoices, which gets an orange stroke draw, magnification and glow. Caption "Access your **invoices.**" |
+| 03 | 4.5–7 s | Invoice List. The other rows blur and dim while INV-2026-423 moves forward in Z. An orange bar appears behind the invoice number, then a click with a double ripple. Caption "Find the **right invoice.**" |
+| 04 | 7–9.5 s | Shared-element transition from the row to Invoice Details. Bill to, Invoice items and Total float as 2.5D layers with orange highlights. The Total is magnified. Caption "Every detail. One place." |
+| 05 | 9.5–12.5 s | Camera push-in on the real **Print / save PDF** button, which lifts with an orange edge light. Magnetic hover and a click, then the browser Print dialog with Destination "Save as PDF" and the Save click. Caption "Save as **PDF.**" |
+| 06 | 12.5–15 s | The saved invoice becomes a floating layered PDF with a stroke-drawn checkmark and a controlled camera rotation. "Billing made **effortless.**" Ends on the RackNap Easy logo with a glossy light sweep. |
+
+## Files
+
+| Path | Role |
+|---|---|
+| `src/index.src.html` | **The editable source.** Contains the layout, CSS, GSAP timeline (scene by scene, commented), cursor engine and audio clips. |
+| `index.html` | Generated from the source by `npm run build`. Do not edit by hand. |
+| `assets/ui/*.png`, `ui/plates.json` | Real product UI plates, split into header, rail, main, row, cards and button, captured at 2–4× density. |
+| `ui/doc-paper.html` | The invoice paper used in Scenes 01 and 06 and in the print preview. All figures match INV-2026-423. |
+| `assets/audio/*.wav` | Original 120 BPM soundtrack and SFX (clicks, whooshes, PDF chime, sonic logo). |
+| `assets/fonts/` | Montserrat (variable, OFL) and Inter (the product UI face). |
+| `tools/` | `build.cjs`, `capture-plates.cjs` and `make-audio.cjs`. |
+
+## Editing
+
+```bash
+npm run build                 # after editing src/index.src.html
+npx hyperframes preview       # scrub the timeline in HyperFrames Studio
+npm run check                 # lint, layout, motion and contrast checks
+npx hyperframes snapshot --at 3.5,8.9,10.6
+npx hyperframes render -q delivery -o renders/racknap-invoice-demo-4k.mp4
+```
+
+* **Timing and motion:** every beat is a `tl.*(…, <seconds>)` line under the `SCENE 0X` banners in `src/index.src.html`.
+* **Cursor path:**
+  * `MOVES` lists each move as [start, end, from, to, arc].
+  * `CLICKS` and `HOVERS` set the click and hover times.
+  * Targets are `#hot-*` hotspots measured live, so the cursor stays locked to the UI through every camera move.
+* **Copy:** headline and caption text are plain HTML (`#hero1`, `#cap2`–`#cap5`, `#hero6`).
+* **Colours and type:** set by the `:root` tokens `--brand` (#F06023), `--charcoal` (#211E1E), `--white` and `--font-display` (Montserrat).
+* **Product UI changed?** Re-capture the plates with `npm run capture`, then `npm run build`.
+* **Audio:** edit `tools/make-audio.cjs`, then run `npm run audio`. Clip start times are on the `<audio class="clip">` tags.

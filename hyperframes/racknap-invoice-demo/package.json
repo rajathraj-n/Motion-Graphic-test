@@ -1,0 +1,14 @@
+{
+  "name": "racknap-invoice-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "capture": "node tools/capture-plates.cjs ../../demo/dashboard.html",
+    "audio": "node tools/make-audio.cjs",
+    "dev": "npx --yes hyperframes@0.10.10 preview",
+    "check": "npx --yes hyperframes@0.10.10 check",
+    "render": "npx --yes hyperframes@0.10.10 render",
+    "publish": "npx --yes hyperframes@0.10.10 publish"
+  }
+}

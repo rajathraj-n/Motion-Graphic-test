@@ -1,0 +1,185 @@
+{
+ "header-dashboard": {
+  "x": 0,
+  "y": 0,
+  "width": 1920,
+  "height": 66
+ },
+ "rail-dashboard": {
+  "x": 0,
+  "y": 66,
+  "width": 252,
+  "height": 1014
+ },
+ "main-dashboard": {
+  "x": 252,
+  "y": 66,
+  "width": 1668,
+  "height": 1014
+ },
+ "billing": {
+  "x": 12,
+  "y": 314,
+  "width": 227,
+  "height": 44
+ },
+ "rail-billing": {
+  "x": 0,
+  "y": 66,
+  "width": 252,
+  "height": 1014
+ },
+ "invoicesNav": {
+  "x": 52,
+  "y": 398,
+  "width": 187,
+  "height": 33
+ },
+ "header-invoices": {
+  "x": 0,
+  "y": 0,
+  "width": 1920,
+  "height": 66
+ },
+ "rail-invoices": {
+  "x": 0,
+  "y": 66,
+  "width": 252,
+  "height": 1014
+ },
+ "main-invoices": {
+  "x": 252,
+  "y": 66,
+  "width": 1668,
+  "height": 1014
+ },
+ "header-detail": {
+  "x": 0,
+  "y": 0,
+  "width": 1920,
+  "height": 66
+ },
+ "rail-detail": {
+  "x": 0,
+  "y": 66,
+  "width": 252,
+  "height": 1014
+ },
+ "main-detail": {
+  "x": 252,
+  "y": 66,
+  "width": 1668,
+  "height": 1416
+ },
+ "docHeight": 1482,
+ "rowLink": {
+  "x": 413.69,
+  "y": 353.5,
+  "width": 92.11,
+  "height": 16
+ },
+ "row": {
+  "x": 295,
+  "y": 335.5,
+  "width": 1582,
+  "height": 65
+ },
+ "row-selected": {
+  "x": 295,
+  "y": 335.5,
+  "width": 1582,
+  "height": 65
+ },
+ "nav-invoices": {
+  "x": 46,
+  "y": 394,
+  "width": 199,
+  "height": 41
+ },
+ "panels": [
+  {
+   "x": 294,
+   "y": 166,
+   "width": 1584,
+   "height": 388.97
+  },
+  {
+   "x": 294,
+   "y": 570.97,
+   "width": 1584,
+   "height": 264
+  },
+  {
+   "x": 294,
+   "y": 850.97,
+   "width": 1584,
+   "height": 340.5
+  },
+  {
+   "x": 294,
+   "y": 1207.47,
+   "width": 1584,
+   "height": 139
+  }
+ ],
+ "card-bill": {
+  "x": 294,
+  "y": 570.97,
+  "width": 1584,
+  "height": 264
+ },
+ "card-bill-hl": {
+  "x": 294,
+  "y": 570.97,
+  "width": 1584,
+  "height": 264
+ },
+ "card-items": {
+  "x": 294,
+  "y": 850.97,
+  "width": 1584,
+  "height": 340.5
+ },
+ "card-items-hl": {
+  "x": 294,
+  "y": 850.97,
+  "width": 1584,
+  "height": 340.5
+ },
+ "card-total": {
+  "x": 1493,
+  "y": 1006.47,
+  "width": 378,
+  "height": 180
+ },
+ "card-total-hl": {
+  "x": 1493,
+  "y": 1006.47,
+  "width": 378,
+  "height": 180
+ },
+ "totalValue": {
+  "x": 1654.19,
+  "y": 1142.47,
+  "width": 202.81,
+  "height": 20
+ },
+ "back": {
+  "x": 1572.78,
+  "y": 1374.97,
+  "width": 136.94,
+  "height": 37
+ },
+ "print": {
+  "x": 1717.72,
+  "y": 1374.47,
+  "width": 160.28,
+  "height": 38
+ },
+ "btn-print": {
+  "x": 1715.72,
+  "y": 1372.47,
+  "width": 164.28,
+  "height": 42
+ }
+}
