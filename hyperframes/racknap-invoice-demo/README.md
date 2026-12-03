@@ -32,7 +32,20 @@ npx hyperframes preview       # scrub the timeline in HyperFrames Studio
 npm run check                 # lint, layout, motion and contrast checks
 npx hyperframes snapshot --at 3.5,8.9,10.6
 npx hyperframes render -q delivery -o renders/racknap-invoice-demo-4k.mp4
+python3 tools/scan-flicker.py renders/racknap-invoice-demo-4k.mp4   # frame-by-frame blink / pop QA
 ```
+
+**Render with deterministic capture.** Point HyperFrames at a `chrome-headless-shell` binary, so every
+frame is captured with HeadlessExperimental.beginFrame only after it is fully composited. Without it,
+HyperFrames falls back to screenshot capture, which is slower and less exact.
+
+```bash
+export PRODUCER_HEADLESS_SHELL_PATH=/path/to/chrome-headless-shell
+```
+
+**Layering rule (no z-fighting).** `#cam`, `#app`, `#doc` and `#floaters` each have their own `perspective`
+and are composited with `transform-style: flat`, in DOM order. Do not switch them back to `preserve-3d`.
+Overlapping or near-coplanar layers in a shared 3D context flicker and slice each other from frame to frame.
 
 * **Timing and motion:** every beat is a `tl.*(…, <seconds>)` line under the `SCENE 0X` banners in `src/index.src.html`.
 * **Cursor path:**

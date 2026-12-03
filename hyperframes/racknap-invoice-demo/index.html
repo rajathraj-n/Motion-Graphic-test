@@ -39,13 +39,15 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 
 /* ---------- 2.5D stage (≈40 mm virtual lens) ---------- */
 #viewport{position:absolute;inset:0;perspective:2300px;perspective-origin:50% 46%}
-#cam{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:960px 540px}
+/* Each group owns its perspective and is composited flat, in DOM order: no shared depth buffer,
+   so overlapping / near-coplanar layers can never z-fight or slice each other. */
+#cam{position:absolute;inset:0;transform-style:flat;transform-origin:960px 540px;perspective:2300px;perspective-origin:960px 497px}
 #grid{position:absolute;left:-240px;top:-160px;transform-origin:1200px 700px;width:2400px;height:1400px;opacity:.22;
   background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px);background-size:42px 42px;
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
 
 /* ---------- the product window ---------- */
-#app{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-style:preserve-3d;transform-origin:960px 540px}
+#app{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-style:flat;transform-origin:960px 540px;perspective:3200px;perspective-origin:960px 497px}
 .lay{position:absolute;left:0;top:0;width:1920px;height:1080px}
 .win-shadow{left:-80px;top:-20px;width:2080px;height:1240px;background:radial-gradient(50% 50% at 50% 52%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 62%,rgba(0,0,0,0) 100%)}
 .win-glow{left:-40px;top:-30px;width:2000px;height:1140px;border-radius:60px;background:radial-gradient(60% 60% at 70% 30%,rgba(240,96,35,.22),rgba(240,96,35,0) 70%)}
@@ -89,7 +91,7 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
   box-shadow:0 0 0 1.5px rgba(255,190,160,.95),0 0 18px rgba(240,96,35,.55),inset 0 1px 0 rgba(255,255,255,.5)}
 
 /* ---------- invoice document (Scenes 01 & 06, PDF preview) ---------- */
-#doc{position:absolute;left:680px;top:240px;width:560px;height:720px;transform-style:preserve-3d;transform-origin:50% 50%;opacity:0}
+#doc{position:absolute;left:680px;top:240px;width:560px;height:720px;transform-style:flat;perspective:2300px;transform-origin:50% 50%;opacity:0}
 #morph-wrap{position:absolute;left:-411px;top:-29px;width:1382px;height:778px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4));opacity:0}
 #morph{position:absolute;inset:0;background:#fff;clip-path:inset(29px 411px 29px 411px round 16px)}
 #doc .sheet{position:absolute;inset:0;border-radius:16px;background:#fff}
@@ -241,7 +243,7 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
         <div id="plate"><div class="pl"></div></div>
 
         <!-- floating 2.5D detail layers (Scenes 04–05); they scroll with the details page -->
-        <div class="lay" id="floaters" style="transform-style:preserve-3d;height:1482px">
+        <div class="lay" id="floaters" style="height:1482px;perspective:3200px;perspective-origin:960px 827px">
           <div class="fl" id="fl-bill"><div class="shade"></div><div class="clipbox"><img class="pl-img" src="assets/ui/card-bill.png" style="left:0px;top:0.0px;width:1584px;height:264px" alt=""><img class="pl-img hl" src="assets/ui/card-bill-hl.png" style="left:0px;top:0.0px;width:1584px;height:264px;opacity:0" alt=""></div></div>
           <div class="fl" id="fl-items"><div class="shade"></div><div class="clipbox"><img class="pl-img" src="assets/ui/card-items.png" style="left:0px;top:0.0px;width:1584px;height:340.5px" alt=""><img class="pl-img hl" src="assets/ui/card-items-hl.png" style="left:0px;top:0.0px;width:1584px;height:340.5px;opacity:0" alt=""></div></div>
           <div class="fl" id="fl-total"><div class="shade"></div><div class="plate"></div><div class="clipbox"><img class="pl-img" src="assets/ui/card-total.png" style="left:0px;top:0.0px;width:378px;height:180px" alt=""><img class="pl-img hl" src="assets/ui/card-total-hl.png" style="left:0px;top:0.0px;width:378px;height:180px;opacity:0" alt=""><i class="hot" id="hot-total" style="left:161.19000000000005px;top:136.0px;width:202.81px;height:20px"></i></div></div>
@@ -421,7 +423,7 @@ const WINDOWS = [
   ['#hdrA', 0, 4.7], ['#hdrC', 4.35, 7.5], ['#hdrD', 7.15, 15],
   ['#scr-dash', 0, 4.7], ['#scr-list', 4.4, 7.5], ['#scr-detail', 7.25, 15],
   ['#rowc', 5.0, 8.95], ['#plate', 6.95, 7.8],
-  ['#fl-bill', 7.85, 9.8], ['#fl-items', 7.85, 9.8], ['#fl-total', 7.85, 10.6], ['#fl-print', 9.75, 12.1],
+  ['#fl-bill', 7.85, 9.9], ['#fl-items', 7.85, 9.9], ['#fl-total', 7.85, 10.6], ['#fl-print', 9.75, 12.1],
   ['#doc', 0, 2.9], ['#dialog', 10.9, 12.5, 'grid'], ['#endcard', 13.75, 15], ['#endglow', 13.75, 15], ['#hero1', 0, 2.3], ['#hero6', 12.7, 15],
 ];
 WINDOWS.forEach(([sel, a, b, disp = 'block']) => {
@@ -461,13 +463,14 @@ tl.to('#hero1 .eyebrow, #hero1 .h1 .w, #simplified', { opacity: 0, y: -26, filte
 tl.to('#chip-item, #chip-status, #chip-total', { z: 0, opacity: 0, duration: 0.35, ease: 'power2.in' }, 1.85);
 tl.to('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0, duration: 0.4, ease: 'power2.in' }, 1.9);
 tl.set('#morph-wrap', { opacity: 1 }, 2.0);
-tl.set('#doc .paper', { opacity: 0 }, 2.0);
+tl.fromTo('#doc .paper', { opacity: 1 }, { opacity: 0, duration: 0.28, ease: 'power1.in', immediateRender: false }, 2.0);
 // shared element: the paper becomes the product window
 tl.to('#doc', { x: 0, y: 0, rotationY: -4, rotationX: 4, duration: 0.75, ease: 'power3.inOut' }, 2.0);
 tl.fromTo('#morph', { clipPath: 'inset(29px 411px 29px 411px round 16px)' }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: 0.75, ease: 'power3.inOut' }, 2.0);
 tl.to('#cam', { x: 0, scale: 1, duration: 0.75, ease: 'power3.inOut' }, 2.0);
 tl.to('#app .win-bg, #app .win-shadow, #app .win-glow', { opacity: 1, duration: 0.25 }, 2.3);
 tl.to('#lay-main, #lay-header, #lay-rail', { opacity: 1, duration: 0.4, ease: 'power1.out' }, 2.3);
+tl.to('#morph-wrap', { opacity: 0, duration: 0.42, ease: 'power1.inOut' }, 2.34);
 tl.set('#doc', { opacity: 0 }, 2.86);
 // controlled orbit while we settle into the product
 tl.to('#app', { rotationY: -2.5, rotationX: 3, duration: 2.2, ease: 'sine.inOut' }, 2.75);
@@ -539,8 +542,8 @@ tl.to('#app', { rotationY: 3, rotationX: 3, duration: 2.2, ease: 'sine.inOut' },
 // scroll to the billing information + items
 tl.to('#scr-detail .scroll, #floaters', { y: -330, duration: 0.75, ease: 'power3.inOut' }, 7.65);
 // separate into floating 2.5D layers
-tl.set('#fl-bill, #fl-items, #fl-total', { opacity: 1 }, 7.9);
-tl.set('#hole1, #hole2', { opacity: 1 }, 7.9);
+tl.fromTo('#fl-bill, #fl-items, #fl-total', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out', immediateRender: false }, 7.86);
+tl.fromTo('#hole1, #hole2', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out', immediateRender: false }, 7.86);
 tl.fromTo('#fl-bill', { z: 0, x: 0, transformOrigin: '50% 50%' }, { z: 55, x: -16, duration: 0.7, ease: 'power3.out' }, 8.0);
 tl.fromTo('#fl-items', { z: 0, x: 0, transformOrigin: '50% 50%' }, { z: 105, x: 10, duration: 0.7, ease: 'power3.out' }, 8.12);
 tl.fromTo('#fl-total', { z: 0, scale: 1, transformOrigin: '50% 50%' }, { z: 175, scale: 1.34, x: -40, y: -10, duration: 0.8, ease: 'power3.out' }, 8.3);
@@ -559,14 +562,14 @@ tl.to('#cap4', { opacity: 0, y: -10, duration: 0.3, ease: 'power2.in' }, 9.38);
 /* ============ SCENE 05 · 9.5–12.5 · Print / save PDF → browser Save as PDF ============ */
 tl.to('#fl-bill, #fl-items, #fl-total', { z: 0, x: 0, y: 0, scale: 1, duration: 0.45, ease: 'power3.inOut' }, 9.3);
 tl.to('#fl-bill .shade, #fl-items .shade, #fl-total .shade', { boxShadow: '0 30px 70px rgba(17,22,30,0)', duration: 0.45 }, 9.3);
-tl.set('#hole1, #hole2', { opacity: 0 }, 9.76);
-tl.set('#fl-bill, #fl-items, #fl-total', { opacity: 0 }, 9.77);
+tl.to('#hole1, #hole2', { opacity: 0, duration: 0.14 }, 9.72);
+tl.to('#fl-bill, #fl-items, #fl-total', { opacity: 0, duration: 0.14 }, 9.74);
 tl.to('#scr-detail .scroll, #floaters', { y: -402, duration: 0.65, ease: 'power3.inOut' }, 9.45);
 tl.to('#app', { rotationY: -2, rotationX: 4, duration: 1.0, ease: 'power2.inOut' }, 9.6);
 // cinematic push toward the actual Print / save PDF button
 tl.to('#cam', { x: -1230, y: -700, scale: 2.05, duration: 1.05, ease: 'power3.inOut' }, 9.5);
-tl.set('#fl-print', { opacity: 1 }, 9.8);
-tl.set('#holeP', { opacity: 1 }, 9.8);
+tl.fromTo('#fl-print', { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 9.76);
+tl.fromTo('#holeP', { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 9.76);
 tl.fromTo('#fl-print', { z: 0, transformOrigin: '50% 50%' }, { z: 55, duration: 0.6, ease: 'power3.out' }, 9.95);
 tl.to('#fl-print .shade', { boxShadow: '0 18px 36px rgba(17,22,30,0.28)', duration: 0.6 }, 9.95);
 tl.to('#fl-print .edge', { opacity: 1, duration: 0.5 }, 10.05);
