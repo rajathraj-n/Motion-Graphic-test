@@ -3,3 +3,5 @@ node_modules/
 renders/*.mp4
 !renders/racknap-invoice-demo-4k.mp4
 renders/work-*/
+racknap-invoice-demo/renders/work-*/
+racknap-invoice-demo/renders/.*hf-transaction*/
