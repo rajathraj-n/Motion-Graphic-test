@@ -30,10 +30,22 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 .abs{position:absolute;left:0;top:0}
 
 /* ---------- background: charcoal gradient + orange ambient light ---------- */
-#bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 60% 40%,#2c2727 0%,#211E1E 45%,#141212 100%)}
+#bg{position:absolute;inset:0;overflow:hidden;background:#141111}
+#bg .base{position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 72% 28%,#3a2a24 0%,rgba(58,42,36,0) 60%),
+  radial-gradient(80% 80% at 18% 92%,#2a1c17 0%,rgba(42,28,23,0) 62%),
+  linear-gradient(155deg,#262020 0%,#1b1717 46%,#0f0d0d 100%)}
+#amb3{width:1100px;height:520px;left:420px;top:-260px;background:radial-gradient(closest-side,rgba(255,170,120,.10),rgba(255,170,120,0))}
+.beam{position:absolute;width:520px;height:2600px;top:-760px;transform-origin:50% 50%;
+  background:linear-gradient(90deg,rgba(255,180,140,0) 0%,rgba(255,180,140,.045) 45%,rgba(255,200,170,.075) 50%,rgba(255,180,140,.045) 55%,rgba(255,180,140,0) 100%)}
+#beam1{left:1180px}
+#beam2{left:520px;width:300px;opacity:.7}
+#bgmark{position:absolute;left:1020px;top:-40px;width:1180px;height:1180px;overflow:visible;opacity:.9}
+#bgmark path{fill:none;vector-effect:non-scaling-stroke}
+#grain{position:absolute;inset:0;background:url("assets/grain.png") 0 0/256px 256px repeat;opacity:.045;mix-blend-mode:overlay}
 .amb{position:absolute;border-radius:50%}
-#amb1{width:900px;height:700px;left:980px;top:120px;background:radial-gradient(closest-side,rgba(240,96,35,.30),rgba(240,96,35,0))}
-#amb2{width:700px;height:600px;left:-160px;top:560px;background:radial-gradient(closest-side,rgba(240,96,35,.16),rgba(240,96,35,0))}
+#amb1{width:1000px;height:780px;left:960px;top:80px;background:radial-gradient(closest-side,rgba(240,96,35,.26),rgba(240,96,35,.08) 55%,rgba(240,96,35,0))}
+#amb2{width:820px;height:680px;left:-220px;top:520px;background:radial-gradient(closest-side,rgba(214,74,20,.20),rgba(214,74,20,0))}
 #vignette{position:absolute;inset:0;background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
 
 /* ---------- 2.5D stage (≈40 mm virtual lens) ---------- */
@@ -51,6 +63,7 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 .win-shadow{left:-80px;top:-20px;width:2080px;height:1240px;background:radial-gradient(50% 50% at 50% 52%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 62%,rgba(0,0,0,0) 100%)}
 .win-glow{left:-40px;top:-30px;width:2000px;height:1140px;border-radius:60px;background:radial-gradient(60% 60% at 70% 30%,rgba(240,96,35,.22),rgba(240,96,35,0) 70%)}
 .win-bg{border-radius:22px;background:#f7f8fa;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.win-cover{border-radius:22px;background:#fff}
 .win-gloss{border-radius:22px;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.16) 47%,rgba(255,255,255,0) 56%);mix-blend-mode:screen;opacity:0}
 #lay-main{clip-path:inset(66px 0 0 252px round 0 0 22px 0)}
 #lay-header{clip-path:inset(0 0 1014px 0 round 22px 22px 0 0)}
@@ -91,8 +104,6 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 
 /* ---------- invoice document (Scenes 01 & 06, PDF preview) ---------- */
 #doc{position:absolute;left:680px;top:240px;width:560px;height:720px;transform-style:flat;perspective:2300px;transform-origin:50% 50%;opacity:0}
-#morph-wrap{position:absolute;left:-411px;top:-29px;width:1382px;height:778px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4));opacity:0}
-#morph{position:absolute;inset:0;background:#fff;clip-path:inset(29px 411px 29px 411px round 16px)}
 #doc .sheet{position:absolute;inset:0;border-radius:16px;background:#fff}
 #doc .back1{background:#f2f0ef;opacity:.55}
 #doc .back2{background:#e7e3e1;opacity:.3}
@@ -189,7 +200,7 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 /* ---------- end card ---------- */
 #endcard{position:absolute;left:1050px;top:415px;width:640px;height:250px;opacity:0;transform-origin:50% 50%}
 #endcard .plate2{position:absolute;inset:0;border-radius:34px;background:linear-gradient(160deg,#ffffff,#f6f3f2);box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.6),0 0 120px rgba(240,96,35,.18);overflow:hidden}
-#endcard img{position:absolute;left:70px;top:38px;width:500px;height:auto}
+#endcard img{position:absolute;left:84px;top:36px;width:472px;height:auto}
 #sweep{position:absolute;top:-60px;left:-300px;width:220px;height:380px;transform:rotate(18deg);
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 50%,rgba(255,255,255,0));mix-blend-mode:overlay}
 #endcard .shine{position:absolute;inset:0;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%);opacity:.5;pointer-events:none}
@@ -209,7 +220,17 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="3840" data-height="2160" data-fps="60">
 <div id="world">
-  <div id="bg"><div class="amb" id="amb1"></div><div class="amb" id="amb2"></div></div>
+  <div id="bg">
+    <div class="base"></div>
+    <div class="amb" id="amb1"></div><div class="amb" id="amb2"></div><div class="amb" id="amb3"></div>
+    <div class="beam" id="beam1"></div><div class="beam" id="beam2"></div>
+    <!-- brand motif: the logo's rounded frame, as a huge hairline outline -->
+    <svg id="bgmark" viewBox="0 0 1000 1000">
+      <path d="M170 420 Q120 456 160 506 L420 830 Q470 890 540 852 L860 676 Q920 642 908 576 L862 300 Q850 232 784 226 L600 200 Q540 192 492 226 Z" stroke="rgba(240,96,35,.22)" stroke-width="1.6"/>
+      <path d="M210 432 Q170 462 204 504 L438 796 Q482 850 544 816 L830 658 Q884 628 874 570 L832 318 Q822 258 764 252 L600 230 Q546 222 504 254 Z" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+    </svg>
+    <div id="grain"></div>
+  </div>
 
   <!-- far background dot grid: kept outside the 3D camera (a masked layer inside preserve-3d clips the window); parallax driven in updateFx -->
   <div id="grid"></div>
@@ -260,13 +281,13 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
         </div>
 
         <div class="lay win-gloss"></div>
+        <div class="lay win-cover"></div>
       </div>
 
       <!-- ===================== layered invoice document ===================== -->
       <div id="doc" data-layout-allow-overlap>
         <div class="sheet back2"></div>
         <div class="sheet back1"></div>
-        <div id="morph-wrap"><div id="morph"></div></div>
         <div class="sheet paper"><div class="paper-in" data-layout-ignore><!-- @include ui/doc-paper.html --></div><div class="gloss"></div></div>
         <div class="chip" id="chip-item"><div><b>M365 Business Basic</b><small>Monthly · Qty 1 · SKU 0001</small></div><b>$32.00</b></div>
         <div class="chip" id="chip-status"><i></i>INV-2026-423 · Unpaid</div>
@@ -373,7 +394,7 @@ const WINDOWS = [
   ['#scr-dash', 0, 4.7], ['#scr-list', 4.4, 7.5], ['#scr-detail', 7.25, 15],
   ['#rowc', 5.0, 8.95], ['#plate', 6.95, 7.8],
   ['#fl-bill', 7.85, 9.9], ['#fl-items', 7.85, 9.9], ['#fl-total', 7.85, 10.6], ['#fl-print', 9.75, 12.1],
-  ['#doc', 0, 2.9], ['#dialog', 10.9, 12.5, 'grid'], ['#endcard', 13.75, 15], ['#endglow', 13.75, 15], ['#hero1', 0, 2.3], ['#hero6', 12.7, 15],
+  ['#doc', 0, 2.45], ['#dialog', 10.9, 12.5, 'grid'], ['#endcard', 13.75, 15], ['#endglow', 13.75, 15], ['#hero1', 0, 2.4], ['#hero6', 12.7, 15],
 ];
 WINDOWS.forEach(([sel, a, b, disp = 'block']) => {
   gsap.set(sel, { display: 'none' });
@@ -386,6 +407,10 @@ gsap.set('#doc, #hero1', { display: 'block' }); // visible on frame 0
 /* ---------- ambient life (whole film) ---------- */
 tl.fromTo('#amb1', { x: 0, y: 0 }, { x: -260, y: 90, duration: 15, ease: 'sine.inOut' }, 0);
 tl.fromTo('#amb2', { x: 0, y: 0 }, { x: 220, y: -60, duration: 15, ease: 'sine.inOut' }, 0);
+tl.fromTo('#amb3', { x: 0, opacity: 0.6 }, { x: 380, opacity: 1, duration: 15, ease: 'sine.inOut' }, 0);
+tl.fromTo('#beam1', { x: -120, rotation: 24 }, { x: 260, rotation: 21, duration: 15, ease: 'none' }, 0);
+tl.fromTo('#beam2', { x: -60, rotation: 24 }, { x: 180, rotation: 22, duration: 15, ease: 'none' }, 0);
+tl.fromTo('#bgmark', { rotation: -6, scale: 1, transformOrigin: '50% 50%' }, { rotation: 7, scale: 1.06, duration: 15, ease: 'none' }, 0);
 
 /* ============ SCENE 01 · 0.0–2.0 · layered invoice reveal ============ */
 tl.to('#doc', { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.05);
@@ -398,7 +423,7 @@ tl.to('#chip-total', { opacity: 1, z: 150, duration: 1.0, ease: 'power3.out' }, 
 tl.to('#doc .gloss', { opacity: 1, duration: 0.5 }, 0.6);
 tl.fromTo('#doc .gloss', { x: -260 }, { x: 260, duration: 1.6, ease: 'power2.inOut' }, 0.4);
 tl.to('#cam', { x: -24, scale: 1.035, duration: 2.1, ease: 'sine.inOut' }, 0);
-tl.to('#doc', { rotationY: -5, duration: 1.4, ease: 'sine.inOut' }, 0.6);
+tl.to('#doc', { rotationY: -5, duration: 1.2, ease: 'sine.inOut' }, 0.6);
 // headline
 tl.to('#h1-eyebrow', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.25);
 tl.fromTo('#hero1 .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 0.35);
@@ -408,19 +433,23 @@ tl.fromTo('#simplified', { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'back
 gsap.set('#simplified', { opacity: 1, y: 0 });
 
 /* ============ SCENE 02 · 2.0–4.5 · document → dashboard, Billing → Invoices ============ */
-tl.to('#hero1 .eyebrow, #hero1 .h1 .w, #simplified', { opacity: 0, y: -26, filter: 'blur(6px)', duration: 0.4, stagger: 0.04, ease: 'power2.in' }, 1.82);
-tl.to('#chip-item, #chip-status, #chip-total', { z: 0, opacity: 0, duration: 0.35, ease: 'power2.in' }, 1.85);
-tl.to('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0, duration: 0.4, ease: 'power2.in' }, 1.9);
-tl.set('#morph-wrap', { opacity: 1 }, 2.0);
-tl.fromTo('#doc .paper', { opacity: 1 }, { opacity: 0, duration: 0.28, ease: 'power1.in', immediateRender: false }, 2.0);
-// shared element: the paper becomes the product window
-tl.to('#doc', { x: 0, y: 0, rotationY: -4, rotationX: 4, duration: 0.75, ease: 'power3.inOut' }, 2.0);
-tl.fromTo('#morph', { clipPath: 'inset(29px 411px 29px 411px round 16px)' }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: 0.75, ease: 'power3.inOut' }, 2.0);
-tl.to('#cam', { x: 0, scale: 1, duration: 0.75, ease: 'power3.inOut' }, 2.0);
-tl.to('#app .win-bg, #app .win-shadow, #app .win-glow', { opacity: 1, duration: 0.25 }, 2.3);
-tl.to('#lay-main, #lay-header, #lay-rail', { opacity: 1, duration: 0.4, ease: 'power1.out' }, 2.3);
-tl.to('#morph-wrap', { opacity: 0, duration: 0.42, ease: 'power1.inOut' }, 2.34);
-tl.set('#doc', { opacity: 0 }, 2.86);
+// 1) headline lifts away, satellites fold back into the sheet
+tl.to('#hero1 .eyebrow, #hero1 .h1 .w, #simplified', { opacity: 0, y: -30, duration: 0.42, stagger: 0.04, ease: 'power2.in' }, 1.72);
+tl.to('#chip-item, #chip-status, #chip-total', { z: 0, opacity: 0, duration: 0.32, ease: 'power2.in' }, 1.76);
+tl.to('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0, duration: 0.36, ease: 'power2.in' }, 1.8);
+// 2) the sheet glides to centre stage, squared to the product window's angle
+tl.to('#doc', { x: 0, y: 0, z: 0, rotationY: -4, rotationX: 4, duration: 0.55, ease: 'power3.inOut' }, 1.82);
+tl.to('#cam', { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power2.inOut' }, 2.0);
+// 3) its print content dissolves to a clean white sheet
+tl.to('#doc .paper-in, #doc .gloss', { opacity: 0, duration: 0.24, ease: 'power1.in' }, 2.1);
+tl.to('#doc .paper', { boxShadow: '0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)', duration: 0.24 }, 2.1);
+// 4) the very same sheet IS the window: swap on an identical frame, then open it to full width
+tl.set('#app .win-bg, #lay-main, #lay-header, #lay-rail, #app .win-cover', { opacity: 1 }, 2.37);
+tl.set('#doc', { opacity: 0 }, 2.37);
+tl.fromTo('#app', { clipPath: 'inset(40px 571px 40px 571px round 22px)' }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: 0.62, ease: 'power2.inOut', immediateRender: false }, 2.37);
+tl.set('#app', { clipPath: 'none' }, 2.995);
+tl.to('#app .win-cover', { opacity: 0, duration: 0.38, ease: 'power1.inOut' }, 2.56);
+tl.fromTo('#app .win-shadow, #app .win-glow', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out', immediateRender: false }, 2.96);
 // controlled orbit while we settle into the product
 tl.to('#app', { rotationY: -2.5, rotationX: 3, duration: 2.2, ease: 'sine.inOut' }, 2.75);
 // navigation panel separates into the foreground
@@ -545,8 +574,8 @@ tl.to('#app', { z: -700, opacity: 0, duration: 0.6, ease: 'power2.in' }, 12.0);
 tl.to('#scrim', { opacity: 0, duration: 0.5 }, 12.25);
 // the saved page becomes the floating layered PDF document
 tl.set('#doc', { x: -194, y: -48, z: 0, rotationY: 0, rotationX: 0, scale: 0.8, opacity: 0 }, 12.2);
-tl.set('#morph-wrap', { opacity: 0 }, 12.2);
-tl.set('#doc .paper', { opacity: 1 }, 12.2);
+tl.set('#doc .paper', { opacity: 1, boxShadow: '0 40px 90px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.25)' }, 12.2);
+tl.set('#doc .paper-in, #doc .gloss', { opacity: 1 }, 12.2);
 tl.to('#doc', { opacity: 1, duration: 0.2 }, 12.24);
 tl.to('#dialog', { opacity: 0, duration: 0.18, ease: 'power1.in' }, 12.32);
 tl.to('#doc', { x: 400, y: -20, scale: 1, rotationY: -7, rotationX: 5, duration: 0.85, ease: 'power3.inOut' }, 12.38);
