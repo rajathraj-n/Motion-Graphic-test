@@ -1,8 +1,8 @@
 // Synthesises the film's original soundtrack + SFX (no third-party audio).
-//   assets/audio/music.wav       120 BPM electronic corporate bed, exactly 25 s, beats on scene cuts
+//   assets/audio/music.wav       120 BPM electronic corporate bed, exactly 37.5 s, beats on scene cuts
 //   assets/audio/pick.wav        soft lift tick when a block is grabbed
 //   assets/audio/drop.wav        soft thump when a block lands on the canvas
-//   assets/audio/typing.wav      1.0 s of soft key ticks (headline typed in the inspector)
+//   assets/audio/typing-*.wav    soft key ticks (page name, headline, button label)
 //   assets/audio/ui-click.wav    subtle digital UI click
 //   assets/audio/whoosh.wav      smooth digital whoosh (scene transitions)
 //   assets/audio/publish-chime.wav  page published confirmation chime
@@ -54,19 +54,20 @@ function reverb(inp, mix, size = 1) {
 const onePoleLP = (x, cutoff) => { const a = Math.exp(-TAU * cutoff / SR); let y = 0; for (let i = 0; i < x.length; i++) { y = x[i] * (1 - a) + y * a; x[i] = y; } return x; };
 
 /* =========================== MUSIC =========================== */
-const DUR = 25, N = SR * DUR, BEAT = 0.5;
+const DUR = 37.5, N = SR * DUR, BEAT = 0.5;
 const L = new Float32Array(N), R = new Float32Array(N), send = new Float32Array(N);
 const add = (i, l, r, s = 0) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; send[i] += s; } };
 // chords per 2 s bar (MIDI notes); key of A minor / C major
 const AM9 = [57, 60, 64, 67, 71], FM9 = [53, 57, 60, 64, 67], CM9 = [48, 55, 59, 62, 64], G69 = [55, 59, 62, 64, 69], DM9 = [50, 57, 60, 64, 65];
-// 2 s bars: Am9 Fmaj9 Cmaj9 G6/9 (x2.5), Dm9 tension (20-22), Cmaj9 resolve (22-25, logo lands at 23.0)
-const BARS = [AM9, FM9, CM9, G69, AM9, FM9, CM9, G69, AM9, FM9, DM9, CM9];
-const ROOT = [45, 41, 36, 43, 45, 41, 36, 43, 45, 41, 38, 36];
+// 2 s bars: Am9 Fmaj9 Cmaj9 G6/9 (x4), Dm9 tension (32-34), Cmaj9 resolve (34-37.5, logo lands at 35.0)
+const CYC = [AM9, FM9, CM9, G69], RCYC = [45, 41, 36, 43];
+const BARS = [...Array(16)].map((_, i) => CYC[i % 4]).concat([DM9, CM9, CM9]);
+const ROOT = [...Array(16)].map((_, i) => RCYC[i % 4]).concat([38, 36, 36]);
 const LASTBAR = BARS.length - 1;
 const bar = t => Math.min(LASTBAR, Math.floor(t / 2));
 // sidechain envelope from kicks
-const kickTimes = []; for (let t = 3; t < 21.51; t += BEAT) kickTimes.push(+t.toFixed(3));
-kickTimes.push(23.0);
+const kickTimes = []; for (let t = 3; t < 33.51; t += BEAT) kickTimes.push(+t.toFixed(3));
+kickTimes.push(35.0);
 const duck = new Float32Array(N).fill(1);
 for (const kt of kickTimes) { const o = Math.round(kt * SR); for (let i = 0; i < SR * 0.32; i++) if (o + i < N) duck[o + i] = Math.min(duck[o + i], 0.35 + 0.65 * Math.pow(i / (SR * 0.32), 0.7)); }
 
@@ -93,27 +94,27 @@ for (const kt of kickTimes) { const o = Math.round(kt * SR); for (let i = 0; i <
 // sub bass on roots (8th pulse from 2 s)
 for (let b = 1; b <= LASTBAR; b++) {
   for (let k = 0; k < 4; k++) {
-    const t0 = b * 2 + k * BEAT + 0.25; if (t0 < 3 || (t0 > 21.6 && t0 < 23)) continue; if (t0 > 24.3) break;
+    const t0 = b * 2 + k * BEAT + 0.25; if (t0 < 3 || (t0 > 33.6 && t0 < 35)) continue; if (t0 > 36.3) break;
     const f = midi(ROOT[b]);
     for (let i = 0; i < SR * 0.24; i++) { const t = i / SR; const env = Math.min(1, t / 0.006) * Math.exp(-t * 7); const s = (Math.sin(TAU * f * t) + 0.3 * Math.sin(TAU * f * 2 * t)) * env * 0.2; add(Math.round(t0 * SR) + i, s, s); }
   }
 }
 // kick
 for (const kt of kickTimes) {
-  const fin = kt === 23.0 ? 1.25 : 1;
+  const fin = kt === 35.0 ? 1.25 : 1;
   for (let i = 0; i < SR * 0.4; i++) { const t = i / SR; const f = 48 + 110 * Math.exp(-t * 32); const s = Math.sin(TAU * (48 * t + 110 * (1 - Math.exp(-t * 32)) / 32)) * Math.exp(-t * 9) * 0.55 * fin; add(Math.round(kt * SR) + i, s, s); }
 }
 // claps on 2 & 4
-for (let t = 3.5; t < 21.6; t += 1) {
+for (let t = 3.5; t < 33.6; t += 1) {
   for (let i = 0; i < SR * 0.25; i++) { const tt = i / SR; const e = (Math.exp(-tt * 40) + 0.6 * Math.exp(-Math.max(0, tt - 0.012) * 30) * (tt > 0.012)) * 0.12; const s = rnd() * e; add(Math.round(t * SR) + i, s * 0.9, s, s * 0.8); }
 }
 // hats: offbeat 8ths + soft 16ths
 {
   let hp = 0, prev = 0;
-  for (let t = 0.25; t < 24.2; t += 0.25) {
+  for (let t = 0.25; t < 36.2; t += 0.25) {
     const off = Math.abs((t % 0.5) - 0.25) < 1e-6;
-    if ((t < 3 || t > 21.7) && !off) continue;
-    if (t > 21.7 && t < 23) continue;
+    if ((t < 3 || t > 33.7) && !off) continue;
+    if (t > 33.7 && t < 35) continue;
     const v = off ? 0.07 : 0.028, pan = off ? 0.15 : -0.2;
     for (let i = 0; i < SR * 0.06; i++) { const x = rnd(); hp = 0.86 * (hp + x - prev); prev = x; const s = hp * Math.exp(-i / SR * 70) * v; add(Math.round(t * SR) + i, s * (1 - pan), s * (1 + pan)); }
   }
@@ -121,11 +122,11 @@ for (let t = 3.5; t < 21.6; t += 1) {
 // pluck arpeggio (16ths) from 2 s, with ping-pong echo
 {
   const arpL = new Float32Array(N), arpR = new Float32Array(N);
-  for (let t = 3; t < 21.75; t += 0.125) {
+  for (let t = 3; t < 33.75; t += 0.125) {
     const b = bar(t), notes = BARS[b], step = Math.round((t - 3) / 0.125);
     const pattern = [0, 2, 4, 3, 1, 4, 2, 3];
     const n = notes[pattern[step % 8]] + 12, f = midi(n), o = Math.round(t * SR);
-    const vel = (step % 4 === 0 ? 1 : 0.7) * (t > 20 ? 1.1 : 1);
+    const vel = (step % 4 === 0 ? 1 : 0.7) * (t > 32 ? 1.1 : (t > 19 ? 1.05 : 1));
     for (let i = 0; i < SR * 0.3; i++) { const tt = i / SR; const mod = Math.sin(TAU * f * 2 * tt) * 1.6 * Math.exp(-tt * 18); const s = Math.sin(TAU * f * tt + mod) * Math.exp(-tt * 13) * 0.05 * vel; if (o + i < N) { arpL[o + i] += s; arpR[o + i] += s; } }
   }
   const d = Math.round(0.375 * SR);
@@ -133,7 +134,7 @@ for (let t = 3.5; t < 21.6; t += 1) {
   for (let i = 0; i < N; i++) add(i, arpL[i] * (0.9 + 0.1 * duck[i]), arpR[i] * (0.9 + 0.1 * duck[i]), (arpL[i] + arpR[i]) * 0.25);
 }
 // soft riser into the finale (11.5 -> 12.5) and intro shimmer
-for (const [a, b, g] of [[21.0, 23.0, 0.06], [0, 2.9, 0.025]]) {
+for (const [a, b, g] of [[33.0, 35.0, 0.06], [0, 2.9, 0.025]]) {
   let lp = 0;
   for (let i = Math.round(a * SR); i < Math.round(b * SR); i++) { const u = (i / SR - a) / (b - a); const c = 0.02 + 0.25 * u * u; lp += (rnd() - lp) * c; const s = lp * g * u * 3; add(i, s, s * 0.9, s); }
 }
@@ -141,7 +142,7 @@ for (const [a, b, g] of [[21.0, 23.0, 0.06], [0, 2.9, 0.025]]) {
 {
   const [rl, rr] = reverb(send, 0.5, 1.1);
   for (let i = 0; i < N; i++) { L[i] += rl[i]; R[i] += rr[i]; }
-  for (let i = 0; i < N; i++) { const t = i / SR; const g = Math.min(1, t / 0.08) * (t > 24.1 ? Math.max(0, 1 - (t - 24.1) / 0.9) : 1); L[i] = Math.tanh(L[i] * g * 1.4) / 1.4; R[i] = Math.tanh(R[i] * g * 1.4) / 1.4; }
+  for (let i = 0; i < N; i++) { const t = i / SR; const g = Math.min(1, t / 0.08) * (t > 36.5 ? Math.max(0, 1 - (t - 36.5) / 1.0) : 1); L[i] = Math.tanh(L[i] * g * 1.4) / 1.4; R[i] = Math.tanh(R[i] * g * 1.4) / 1.4; }
   normalize(L, R, -3);
   writeWav('music.wav', L, R);
 }
@@ -196,11 +197,14 @@ sfx(0.12, (n, l, r) => {
 sfx(0.35, (n, l, r, s) => {
   for (let i = 0; i < n; i++) { const t = i / SR; const v = (Math.sin(TAU * (90 * t + 140 * (1 - Math.exp(-t * 40)) / 40)) * Math.exp(-t * 16) * 0.7 + Math.sin(TAU * 2100 * t) * Math.exp(-t * 300) * 0.25) * Math.min(1, t / 0.0015); l[i] = v; r[i] = v; s[i] = v * 0.3; }
 }, 'drop.wav', -6, 0.15);
-// typing: 32 soft key ticks over 1.0 s (matches the 32-character headline)
-sfx(1.1, (n, l, r) => {
-  for (let k = 0; k < 32; k++) {
-    const at = k * (1.0 / 32) + ((k * 7) % 5) * 0.002, o = Math.round(at * SR), f = 2400 + ((k * 13) % 7) * 120, g = 0.32 + ((k * 5) % 3) * 0.06, pan = ((k % 3) - 1) * 0.15;
+// typing: one soft key tick per character, spread over the typing time
+const typing = (chars, dur, file) => sfx(dur + 0.1, (n, l, r) => {
+  for (let k = 0; k < chars; k++) {
+    const at = k * (dur / chars) + ((k * 7) % 5) * 0.002, o = Math.round(at * SR), f = 2400 + ((k * 13) % 7) * 120, g = 0.32 + ((k * 5) % 3) * 0.06, pan = ((k % 3) - 1) * 0.15;
     for (let i = 0; i < SR * 0.03 && o + i < n; i++) { const t = i / SR; const v = (Math.sin(TAU * f * t) * Math.exp(-t * 420) + rnd() * 0.35 * Math.exp(-t * 600)) * g; l[o + i] += v * (1 - pan); r[o + i] += v * (1 + pan); }
   }
-}, 'typing.wav', -12);
+}, file, -12);
+typing(26, 0.9, 'typing-name.wav');      // "Microsoft 365 for Business"
+typing(32, 1.0, 'typing-heading.wav');   // "Microsoft 365, set up in minutes"
+typing(19, 0.6, 'typing-button.wav');    // "See plans & pricing"
 console.log('audio written to', OUT);
