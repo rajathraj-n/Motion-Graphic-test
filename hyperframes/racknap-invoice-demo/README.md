@@ -8,9 +8,27 @@ soundtrack. All UI, data and navigation come from the uploaded `RacknapEasy-Dash
 | 01 | 0–2 s | A layered invoice document over a charcoal gradient with orange ambient light. Headline "Invoice downloads. **Simplified.**" with an orange mask highlight. |
 | 02 | 2–4.5 s | The document morphs into the real dashboard. The navigation rail lifts in Z. The cursor clicks Billing, then Invoices, which gets an orange stroke draw, magnification and glow. Caption "Access your **invoices.**" |
 | 03 | 4.5–7 s | Invoice List. The other rows blur and dim while INV-2026-423 moves forward in Z. An orange bar appears behind the invoice number, then a click with a double ripple. Caption "Find the **right invoice.**" |
-| 04 | 7–9.5 s | Shared-element transition from the row to Invoice Details. Bill to, Invoice items and Total float as 2.5D layers with orange highlights. The Total is magnified. Caption "Every detail. One place." |
+| 04 | 7–9.5 s | Shared-element transition from the row to Invoice Details. Bill to, Invoice items and Total float as 2.5D layers, clipped inside the window so nothing overhangs its edges, with orange highlights. The Total is magnified. Caption "Every detail. One place." |
 | 05 | 9.5–12.5 s | Camera push-in on the real **Print / save PDF** button, which lifts with an orange edge light. Magnetic hover and a click, then the browser Print dialog with Destination "Save as PDF" and the Save click. Caption "Save as **PDF.**" |
 | 06 | 12.5–15 s | The saved invoice becomes a floating layered PDF with a stroke-drawn checkmark and a controlled camera rotation. "Billing made **effortless.**" Ends on the RackNap Easy logo with a glossy light sweep. |
+
+## Background themes
+
+The same animation renders on three backgrounds, chosen with the `theme` composition variable:
+
+| Theme | Look | File |
+|---|---|---|
+| `standard` (default) | Charcoal gradient with orange ambient light | `renders/racknap-invoice-demo-4k.mp4` |
+| `light` | Warm porcelain with soft orange glow, charcoal headlines and the dark-text logo | `renders/racknap-invoice-demo-4k-light.mp4` |
+| `dark` | Near-black with dimmer glow and a deeper vignette | `renders/racknap-invoice-demo-4k-dark.mp4` |
+
+```bash
+npx hyperframes render -q delivery --variables '{"theme":"light"}' -o renders/racknap-invoice-demo-4k-light.mp4
+npx hyperframes render -q delivery --variables '{"theme":"dark"}'  -o renders/racknap-invoice-demo-4k-dark.mp4
+```
+
+The theme overrides are the `html[data-theme="light"]` and `html[data-theme="dark"]` CSS blocks in `src/index.src.html`.
+In preview, add `?theme=light` or `?theme=dark` to the URL.
 
 ## Files
 
