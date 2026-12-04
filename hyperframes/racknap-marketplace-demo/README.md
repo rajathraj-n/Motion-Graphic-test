@@ -7,6 +7,8 @@ page-builder film.
 | Version | File |
 |---|---|
 | Standard (charcoal + orange) | `renders/racknap-marketplace-demo-4k.mp4` |
+| Light | `renders/racknap-marketplace-demo-4k-light.mp4` |
+| Dark | `renders/racknap-marketplace-demo-4k-dark.mp4` |
 
 | Scene | Time | What happens |
 |---|---|---|
