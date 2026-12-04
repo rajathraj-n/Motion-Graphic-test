@@ -1,0 +1,7 @@
+node_modules/
+.hyperframes/
+racknap-marketplace-demo/renders/work-*/
+racknap-marketplace-demo/renders/.*hf-transaction*/
+racknap-marketplace-demo/renders/log-*.txt
+racknap-marketplace-demo/renders/*.mp4
+!racknap-marketplace-demo/renders/racknap-marketplace-demo-4k.mp4
