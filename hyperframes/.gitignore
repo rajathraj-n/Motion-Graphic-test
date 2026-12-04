@@ -1,0 +1,12 @@
+node_modules/
+.hyperframes/
+renders/*.mp4
+renders/work-*/
+racknap-dashboard-metrics-demo/.hyperframes/
+racknap-dashboard-metrics-demo/renders/work-*/
+racknap-dashboard-metrics-demo/renders/.*hf-transaction*/
+racknap-dashboard-metrics-demo/renders/*.mp4
+!racknap-dashboard-metrics-demo/renders/racknap-dashboard-metrics-demo-4k.mp4
+!racknap-dashboard-metrics-demo/renders/racknap-dashboard-metrics-demo-4k-light.mp4
+!racknap-dashboard-metrics-demo/renders/racknap-dashboard-metrics-demo-4k-dark.mp4
+racknap-dashboard-metrics-demo/renders/log-*.txt
