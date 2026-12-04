@@ -1,6 +1,6 @@
-# RackNap Easy · Drag-and-drop page builder: 39.5 s 2.5D product film (HyperFrames)
+# RackNap Easy · Drag-and-drop page builder: 41.5 s 2.5D product film (HyperFrames)
 
-This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 39.5 s** with a synced
+This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 41.5 s** with a synced
 soundtrack, in three stage themes with identical motion:
 
 | Version | File |
@@ -13,15 +13,15 @@ It uses the same stage, type, cursor and end card as the invoice-download film.
 
 | Scene | Time | What happens |
 |---|---|---|
-| 01 | 0–2.9 s | A layered storefront page floats over the stage with block, status and "Publish in 1 click" chips. Headline "Build pages **without code.**" |
-| 02 | 2.2–8.1 s | The page becomes the RackNap window, opening on **CMS management → Storefront pages**. **Add page** → the page name is typed, the URL slug fills itself, *Landing page* + *Blank canvas* → **Create & open builder**. Caption "Create a page in **seconds.**" |
-| 03 | 7.7–15.0 s | The builder cross-fades in. **Hero banner**, **Plans & pricing** and **Feature grid** are dragged from the library onto the canvas. Caption "Drag. Drop. **Done.**" |
-| 04 | 15.0–19.0 s | The Feature grid is dragged above the pricing table, then a **Call to action** block is added at the bottom while the canvas auto-scrolls. Caption "Rearrange in **one move.**" |
-| 05 | 19.2–24.6 s | The hero heading is retyped, the navy background is picked and the button label becomes "See plans & pricing", all live on the canvas. Caption "Make it **yours.**" |
-| 06 | 24.6–28.2 s | Tablet → mobile → desktop preview. Caption "Perfect on **every screen.**" |
-| 07 | 27.7–30.4 s | Publish → **Publish now**. Badge turns *Published*, the menu link appears, a toast confirms. Caption "Live in **one click.**" |
-| 08 | 30.5–33.6 s | **View page →** opens the live storefront at contoso.racknap.com, which scrolls down to the plans. Caption "Ready for **customers.**" |
-| 09 | 33.6–39.5 s | The finished page floats as a layered sheet beside "Pages made **effortless.**" (held about 2.7 s so it can be read), then the centred RackNap Easy logo with the line beneath (held 2.4 s). |
+| 01 | 0–4.4 s | A layered storefront page floats over the stage with block, status and "Publish in 1 click" chips. Headline "Build pages **without code.**", played at a relaxed pace (the opening runs at half speed through a seek-safe time remap, `warp()` at the end of the script). |
+| 02 | 4.2–10.1 s | The page becomes the RackNap window, opening on **CMS management → Storefront pages**. **Add page** → the page name is typed, the URL slug fills itself, *Landing page* + *Blank canvas* → **Create & open builder**. Caption "Create a page in **seconds.**" |
+| 03 | 9.7–17.0 s | The builder cross-fades in. **Hero banner**, **Plans & pricing** and **Feature grid** are dragged from the library onto the canvas. Caption "Drag. Drop. **Done.**" |
+| 04 | 17.0–21.0 s | The Feature grid is dragged above the pricing table, then a **Call to action** block is added at the bottom while the canvas auto-scrolls. Caption "Rearrange in **one move.**" |
+| 05 | 21.2–26.6 s | The hero heading is retyped, the navy background is picked and the button label becomes "See plans & pricing", all live on the canvas. Caption "Make it **yours.**" |
+| 06 | 26.6–30.2 s | Tablet → mobile → desktop preview. Caption "Perfect on **every screen.**" |
+| 07 | 29.7–32.4 s | Publish → **Publish now**. Badge turns *Published*, the menu link appears, a toast confirms. Caption "Live in **one click.**" |
+| 08 | 32.5–35.6 s | **View page →** opens the live storefront at contoso.racknap.com, which scrolls down to the plans. Caption "Ready for **customers.**" |
+| 09 | 35.6–41.5 s | The finished page floats as a layered sheet beside "Pages made **effortless.**" (held about 2.7 s so it can be read), then the centred RackNap Easy logo with the line beneath (held 2.4 s). |
 
 ## Fixes carried over from the invoice film
 

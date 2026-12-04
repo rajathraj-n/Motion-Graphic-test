@@ -1,5 +1,5 @@
 // Synthesises the film's original soundtrack + SFX (no third-party audio).
-//   assets/audio/music.wav       120 BPM electronic corporate bed, exactly 39.5 s, beats on scene cuts
+//   assets/audio/music.wav       120 BPM electronic corporate bed, exactly 41.5 s, beats on scene cuts
 //   assets/audio/pick.wav        soft lift tick when a block is grabbed
 //   assets/audio/drop.wav        soft thump when a block lands on the canvas
 //   assets/audio/typing-*.wav    soft key ticks (page name, headline, button label)
@@ -54,20 +54,20 @@ function reverb(inp, mix, size = 1) {
 const onePoleLP = (x, cutoff) => { const a = Math.exp(-TAU * cutoff / SR); let y = 0; for (let i = 0; i < x.length; i++) { y = x[i] * (1 - a) + y * a; x[i] = y; } return x; };
 
 /* =========================== MUSIC =========================== */
-const DUR = 39.5, N = SR * DUR, BEAT = 0.5;
+const DUR = 41.5, N = SR * DUR, BEAT = 0.5;
 const L = new Float32Array(N), R = new Float32Array(N), send = new Float32Array(N);
 const add = (i, l, r, s = 0) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; send[i] += s; } };
 // chords per 2 s bar (MIDI notes); key of A minor / C major
 const AM9 = [57, 60, 64, 67, 71], FM9 = [53, 57, 60, 64, 67], CM9 = [48, 55, 59, 62, 64], G69 = [55, 59, 62, 64, 69], DM9 = [50, 57, 60, 64, 65];
-// 2 s bars: Am9 Fmaj9 Cmaj9 G6/9 (x4 + 1), Dm9 tension (34-36), Cmaj9 resolve (36-39.5, logo lands at 37.0)
+// 2 s bars: G6/9 intro bar (0-2), then Am9 Fmaj9 Cmaj9 G6/9 (x4 + 1), Dm9 tension (36-38), Cmaj9 resolve (38-41.5, logo lands at 39.0)
 const CYC = [AM9, FM9, CM9, G69], RCYC = [45, 41, 36, 43];
-const BARS = [...Array(17)].map((_, i) => CYC[i % 4]).concat([DM9, CM9, CM9]);
-const ROOT = [...Array(17)].map((_, i) => RCYC[i % 4]).concat([38, 36, 36]);
+const BARS = [G69].concat([...Array(17)].map((_, i) => CYC[i % 4]), [DM9, CM9, CM9]);
+const ROOT = [43].concat([...Array(17)].map((_, i) => RCYC[i % 4]), [38, 36, 36]);
 const LASTBAR = BARS.length - 1;
 const bar = t => Math.min(LASTBAR, Math.floor(t / 2));
 // sidechain envelope from kicks
-const kickTimes = []; for (let t = 3; t < 35.51; t += BEAT) kickTimes.push(+t.toFixed(3));
-kickTimes.push(37.0);
+const kickTimes = []; for (let t = 5; t < 37.51; t += BEAT) kickTimes.push(+t.toFixed(3));
+kickTimes.push(39.0);
 const duck = new Float32Array(N).fill(1);
 for (const kt of kickTimes) { const o = Math.round(kt * SR); for (let i = 0; i < SR * 0.32; i++) if (o + i < N) duck[o + i] = Math.min(duck[o + i], 0.35 + 0.65 * Math.pow(i / (SR * 0.32), 0.7)); }
 
@@ -88,33 +88,33 @@ for (const kt of kickTimes) { const o = Math.round(kt * SR); for (let i = 0; i <
     }
   }
   onePoleLP(pad[0], 1400); onePoleLP(pad[1], 1400); onePoleLP(pad[0], 2400); onePoleLP(pad[1], 2400);
-  const intro = i => { const t = i / SR; return t < 3 ? 0.55 + 0.45 * (t / 3) : 1; };
+  const intro = i => { const t = i / SR; return t < 5 ? 0.5 + 0.5 * (t / 5) : 1; };
   for (let i = 0; i < N; i++) { const g = duck[i] * intro(i); add(i, pad[0][i] * g, pad[1][i] * g, (pad[0][i] + pad[1][i]) * 0.3 * g); }
 }
 // sub bass on roots (8th pulse from 2 s)
 for (let b = 1; b <= LASTBAR; b++) {
   for (let k = 0; k < 4; k++) {
-    const t0 = b * 2 + k * BEAT + 0.25; if (t0 < 3 || (t0 > 35.6 && t0 < 37)) continue; if (t0 > 38.3) break;
+    const t0 = b * 2 + k * BEAT + 0.25; if (t0 < 5 || (t0 > 37.6 && t0 < 39)) continue; if (t0 > 40.3) break;
     const f = midi(ROOT[b]);
     for (let i = 0; i < SR * 0.24; i++) { const t = i / SR; const env = Math.min(1, t / 0.006) * Math.exp(-t * 7); const s = (Math.sin(TAU * f * t) + 0.3 * Math.sin(TAU * f * 2 * t)) * env * 0.2; add(Math.round(t0 * SR) + i, s, s); }
   }
 }
 // kick
 for (const kt of kickTimes) {
-  const fin = kt === 37.0 ? 1.25 : 1;
+  const fin = kt === 39.0 ? 1.25 : 1;
   for (let i = 0; i < SR * 0.4; i++) { const t = i / SR; const f = 48 + 110 * Math.exp(-t * 32); const s = Math.sin(TAU * (48 * t + 110 * (1 - Math.exp(-t * 32)) / 32)) * Math.exp(-t * 9) * 0.55 * fin; add(Math.round(kt * SR) + i, s, s); }
 }
 // claps on 2 & 4
-for (let t = 3.5; t < 35.6; t += 1) {
+for (let t = 5.5; t < 37.6; t += 1) {
   for (let i = 0; i < SR * 0.25; i++) { const tt = i / SR; const e = (Math.exp(-tt * 40) + 0.6 * Math.exp(-Math.max(0, tt - 0.012) * 30) * (tt > 0.012)) * 0.12; const s = rnd() * e; add(Math.round(t * SR) + i, s * 0.9, s, s * 0.8); }
 }
 // hats: offbeat 8ths + soft 16ths
 {
   let hp = 0, prev = 0;
-  for (let t = 0.25; t < 38.2; t += 0.25) {
+  for (let t = 0.25; t < 40.2; t += 0.25) {
     const off = Math.abs((t % 0.5) - 0.25) < 1e-6;
-    if ((t < 3 || t > 35.7) && !off) continue;
-    if (t > 35.7 && t < 37) continue;
+    if ((t < 5 || t > 37.7) && !off) continue;
+    if (t > 37.7 && t < 39) continue;
     const v = off ? 0.07 : 0.028, pan = off ? 0.15 : -0.2;
     for (let i = 0; i < SR * 0.06; i++) { const x = rnd(); hp = 0.86 * (hp + x - prev); prev = x; const s = hp * Math.exp(-i / SR * 70) * v; add(Math.round(t * SR) + i, s * (1 - pan), s * (1 + pan)); }
   }
@@ -122,11 +122,11 @@ for (let t = 3.5; t < 35.6; t += 1) {
 // pluck arpeggio (16ths) from 2 s, with ping-pong echo
 {
   const arpL = new Float32Array(N), arpR = new Float32Array(N);
-  for (let t = 3; t < 35.75; t += 0.125) {
-    const b = bar(t), notes = BARS[b], step = Math.round((t - 3) / 0.125);
+  for (let t = 5; t < 37.75; t += 0.125) {
+    const b = bar(t), notes = BARS[b], step = Math.round((t - 5) / 0.125);
     const pattern = [0, 2, 4, 3, 1, 4, 2, 3];
     const n = notes[pattern[step % 8]] + 12, f = midi(n), o = Math.round(t * SR);
-    const vel = (step % 4 === 0 ? 1 : 0.7) * (t > 32 ? 1.1 : (t > 19 ? 1.05 : 1));
+    const vel = (step % 4 === 0 ? 1 : 0.7) * (t > 34 ? 1.1 : (t > 21 ? 1.05 : 1));
     for (let i = 0; i < SR * 0.3; i++) { const tt = i / SR; const mod = Math.sin(TAU * f * 2 * tt) * 1.6 * Math.exp(-tt * 18); const s = Math.sin(TAU * f * tt + mod) * Math.exp(-tt * 13) * 0.05 * vel; if (o + i < N) { arpL[o + i] += s; arpR[o + i] += s; } }
   }
   const d = Math.round(0.375 * SR);
@@ -134,7 +134,7 @@ for (let t = 3.5; t < 35.6; t += 1) {
   for (let i = 0; i < N; i++) add(i, arpL[i] * (0.9 + 0.1 * duck[i]), arpR[i] * (0.9 + 0.1 * duck[i]), (arpL[i] + arpR[i]) * 0.25);
 }
 // soft riser into the finale (11.5 -> 12.5) and intro shimmer
-for (const [a, b, g] of [[35.0, 37.0, 0.06], [0, 2.9, 0.025]]) {
+for (const [a, b, g] of [[37.0, 39.0, 0.06], [0, 4.9, 0.025]]) {
   let lp = 0;
   for (let i = Math.round(a * SR); i < Math.round(b * SR); i++) { const u = (i / SR - a) / (b - a); const c = 0.02 + 0.25 * u * u; lp += (rnd() - lp) * c; const s = lp * g * u * 3; add(i, s, s * 0.9, s); }
 }
@@ -142,7 +142,7 @@ for (const [a, b, g] of [[35.0, 37.0, 0.06], [0, 2.9, 0.025]]) {
 {
   const [rl, rr] = reverb(send, 0.5, 1.1);
   for (let i = 0; i < N; i++) { L[i] += rl[i]; R[i] += rr[i]; }
-  for (let i = 0; i < N; i++) { const t = i / SR; const g = Math.min(1, t / 0.08) * (t > 38.5 ? Math.max(0, 1 - (t - 38.5) / 1.0) : 1); L[i] = Math.tanh(L[i] * g * 1.4) / 1.4; R[i] = Math.tanh(R[i] * g * 1.4) / 1.4; }
+  for (let i = 0; i < N; i++) { const t = i / SR; const g = Math.min(1, t / 0.08) * (t > 40.5 ? Math.max(0, 1 - (t - 40.5) / 1.0) : 1); L[i] = Math.tanh(L[i] * g * 1.4) / 1.4; R[i] = Math.tanh(R[i] * g * 1.4) / 1.4; }
   normalize(L, R, -3);
   writeWav('music.wav', L, R);
 }
