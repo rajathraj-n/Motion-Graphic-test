@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape-4k" data-theme="standard"
+  data-composition-variables='[{"id":"theme","type":"string","label":"Background theme (standard | light | dark)","default":"standard"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=3840, height=2160" />
+<title>RackNap Easy · Customer 360 profile</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+/* ============================================================
+   RackNap Easy — Customer 360 profile · 51 s 2.5D SaaS demo film
+   Authored in a 1920×1080 logical space, rendered at 3840×2160 (#world zoom 2).
+   The product UI is live HTML (vector-sharp at 4K), rebuilt from the
+   RacknapEasy-Dashboard.html prototype (customerScreen(), listPage(), dashboard()).
+   Same stage, type, cursor, captions and end card as the invoice-download film.
+   ============================================================ */
+@font-face{font-family:"Montserrat";src:url("assets/fonts/Montserrat-Variable.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Regular.otf");font-weight:400;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Medium.otf");font-weight:500;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-SemiBold.otf");font-weight:550 650;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-Bold.otf");font-weight:700 800;font-display:block}
+
+:root{
+  --brand:#F06023;      /* primary  */
+  --charcoal:#211E1E;   /* secondary */
+  --white:#FFFFFF;      /* supporting */
+  --font-display:"Montserrat",sans-serif;
+  --ink:#202b3b;--muted:#6b7585;--line:#e5e8ed;--tint:#fff0ea;--brand-ink:#9b370d;--green:#177557;--red:#b53d28;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
+#root{position:relative;width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
+#world{position:absolute;left:0;top:0;width:1920px;height:1080px;zoom:2;overflow:hidden;font-family:var(--font-display)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+
+/* ---------- background: charcoal gradient + orange ambient light (same stage as the invoice film) ---------- */
+#bg{position:absolute;inset:0;overflow:hidden;background:#141111}
+#bg .base{position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 72% 28%,#3a2a24 0%,rgba(58,42,36,0) 60%),
+  radial-gradient(80% 80% at 18% 92%,#2a1c17 0%,rgba(42,28,23,0) 62%),
+  linear-gradient(155deg,#262020 0%,#1b1717 46%,#0f0d0d 100%)}
+#amb3{width:1100px;height:520px;left:420px;top:-260px;background:radial-gradient(closest-side,rgba(255,170,120,.10),rgba(255,170,120,0))}
+.beam{position:absolute;width:520px;height:2600px;top:-760px;transform-origin:50% 50%;
+  background:linear-gradient(90deg,rgba(255,180,140,0) 0%,rgba(255,180,140,.045) 45%,rgba(255,200,170,.075) 50%,rgba(255,180,140,.045) 55%,rgba(255,180,140,0) 100%)}
+#beam1{left:1180px}
+#beam2{left:520px;width:300px;opacity:.7}
+#bgmark{position:absolute;left:1020px;top:-40px;width:1180px;height:1180px;overflow:visible;opacity:.9}
+#bgmark path{fill:none;vector-effect:non-scaling-stroke}
+#grain{position:absolute;inset:0;background:url("assets/grain.png") 0 0/256px 256px repeat;opacity:.045;mix-blend-mode:overlay}
+.amb{position:absolute;border-radius:50%}
+#amb1{width:1000px;height:780px;left:960px;top:80px;background:radial-gradient(closest-side,rgba(240,96,35,.26),rgba(240,96,35,.08) 55%,rgba(240,96,35,0))}
+#amb2{width:820px;height:680px;left:-220px;top:520px;background:radial-gradient(closest-side,rgba(214,74,20,.20),rgba(214,74,20,0))}
+#vignette{position:absolute;inset:0;background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#endcard img.on-light{display:none}
+html[data-theme="dark"] #bg{background:#0a0909}
+html[data-theme="dark"] #bg .base{background:radial-gradient(90% 70% at 70% 30%,#1f1714 0%,rgba(31,23,20,0) 62%),linear-gradient(160deg,#141111 0%,#0c0a0a 50%,#050404 100%)}
+html[data-theme="dark"] #amb1{opacity:.62}
+html[data-theme="dark"] #amb2{opacity:.55}
+html[data-theme="dark"] .beam{opacity:.45}
+html[data-theme="dark"] #bgmark{opacity:.55}
+html[data-theme="dark"] #vignette{background:radial-gradient(130% 105% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
+html[data-theme="light"],html[data-theme="light"] body,html[data-theme="light"] #root{background:#f4efeb}
+html[data-theme="light"] #bg{background:#f4efeb}
+html[data-theme="light"] #bg .base{background:radial-gradient(90% 70% at 74% 24%,#ffffff 0%,rgba(255,255,255,0) 60%),radial-gradient(80% 80% at 14% 96%,#eadfd7 0%,rgba(234,223,215,0) 62%),linear-gradient(155deg,#faf7f4 0%,#f1ebe6 50%,#e6ddd6 100%)}
+html[data-theme="light"] #amb1{background:radial-gradient(closest-side,rgba(240,96,35,.16),rgba(240,96,35,.05) 55%,rgba(240,96,35,0))}
+html[data-theme="light"] #amb2{background:radial-gradient(closest-side,rgba(240,96,35,.12),rgba(240,96,35,0))}
+html[data-theme="light"] #amb3{background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0))}
+html[data-theme="light"] .beam{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.35) 45%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 100%)}
+html[data-theme="light"] #bgmark path:first-child{stroke:rgba(240,96,35,.28)}
+html[data-theme="light"] #bgmark path:last-child{stroke:rgba(33,30,30,.06)}
+html[data-theme="light"] #grain{mix-blend-mode:multiply;opacity:.035}
+html[data-theme="light"] #vignette{background:radial-gradient(140% 110% at 50% 45%,rgba(60,40,30,0) 60%,rgba(60,40,30,.14) 100%)}
+html[data-theme="light"] .win-shadow{opacity:.45}
+html[data-theme="light"] .h1,html[data-theme="light"] #endline{color:var(--charcoal)}
+html[data-theme="light"] #endglow{background:radial-gradient(closest-side,rgba(240,96,35,.16),rgba(240,96,35,0))}
+html[data-theme="light"] #endcard img.on-dark{display:none}
+html[data-theme="light"] #endcard img.on-light{display:block}
+html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-easy-logo.png");mask-image:url("assets/racknap-easy-logo.png")}
+
+/* ---------- 2.5D stage ---------- */
+#viewport{position:absolute;inset:0;perspective:2300px;perspective-origin:50% 46%}
+/* RULE (blink fix from the invoice film): every group owns its perspective and is composited FLAT,
+   in DOM order. Never preserve-3d: shared depth buffers z-fight and slice layers frame to frame. */
+#cam{position:absolute;inset:0;transform-style:flat;transform-origin:960px 540px;perspective:2300px;perspective-origin:960px 497px}
+#grid{position:absolute;left:-240px;top:-160px;transform-origin:1200px 700px;width:2400px;height:1400px;opacity:.22;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px);background-size:42px 42px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%)}
+
+/* ---------- the product window ---------- */
+#app{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-style:flat;transform-origin:960px 540px;perspective:3200px;perspective-origin:960px 497px}
+.lay{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.win-shadow{left:-80px;top:-20px;width:2080px;height:1240px;background:radial-gradient(50% 50% at 50% 52%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 62%,rgba(0,0,0,0) 100%)}
+.win-glow{left:-40px;top:-30px;width:2000px;height:1140px;border-radius:60px;background:radial-gradient(60% 60% at 70% 30%,rgba(240,96,35,.22),rgba(240,96,35,0) 70%)}
+.win-bg{border-radius:22px;background:#f7f8fa;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.win-cover{border-radius:22px;background:#fff}
+.win-gloss{border-radius:22px;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.16) 47%,rgba(255,255,255,0) 56%);mix-blend-mode:screen;opacity:0}
+/* everything that lifts or slides (cards, dialog, toast, banner) stays clipped inside the window: no overhang */
+#ui-clip{clip-path:inset(0 round 22px)}
+#ui{position:absolute;inset:0;transform-style:flat;perspective:3200px;perspective-origin:1200px 560px;font-family:Inter,sans-serif;color:var(--ink);font-size:15px;background:#f7f8fa}
+.pnl{position:absolute}
+.scr{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-style:flat;perspective:3200px;perspective-origin:1200px 560px}
+
+/* header */
+#hdr{left:0;top:0;width:1920px;height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 26px 0 24px;gap:22px}
+#hdr .logo{height:38px;width:auto;display:block}
+#hdr .sep{width:1px;height:26px;background:var(--line)}
+.crumbs{position:relative;width:520px;height:20px;font-size:15px;color:var(--muted)}
+.crumbs > span{position:absolute;left:0;top:0;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.crumbs b{color:var(--ink);font-weight:550}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.search{width:270px;height:38px;border:1px solid #eef0f3;background:#f8f9fb;border-radius:9px;display:flex;align-items:center;gap:9px;padding:0 12px;color:#7d8592;font-size:14px}
+.search kbd{margin-left:auto;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font:11px Inter,sans-serif;color:#8a93a1}
+.chipb{height:38px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:9px;padding:0 12px;font-size:14px;font-weight:550;background:#fff;white-space:nowrap}
+.bell{width:38px;height:38px;display:grid;place-items:center;color:#465062}
+#org-chip{position:relative;width:206px}
+#org-chip .rt{position:relative;width:140px;height:20px}
+#org-chip .rt span{position:absolute;left:0;top:0;white-space:nowrap}
+#org-chip svg:last-child{margin-left:auto}
+.av{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.who b{display:block;font-size:14px;font-weight:700}
+.who small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+
+/* rail (two states, cross-faded) */
+.rail{left:0;top:64px;width:240px;height:1016px;background:#fff;border-right:1px solid var(--line);padding:16px 12px}
+.ni{display:flex;align-items:center;gap:13px;height:44px;padding:0 13px;border-radius:9px;color:#596273;font-size:15px;font-weight:500;white-space:nowrap;margin-bottom:3px}
+.ni.on{background:var(--tint);color:var(--brand-ink);font-weight:650}
+.ni .cv{margin-left:auto;width:14px;height:14px;color:#9aa1ad}
+.ns{display:flex;align-items:center;gap:12px;height:36px;padding:0 13px 0 34px;font-size:14px;color:#596273;border-radius:8px;position:relative}
+.ns.on{color:var(--brand-ink);font-weight:650;background:#fff7f4}
+.ns.on::before{content:"";position:absolute;left:20px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.subnav{margin:2px 0 6px 22px;border-left:1px solid var(--line);padding-left:0}
+
+/* page heading */
+.eb{font-size:11.5px;letter-spacing:1.6px;font-weight:700;color:var(--brand-ink)}
+.ph1{font-size:31px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.btn{height:42px;border-radius:9px;border:1px solid var(--line);padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:#fff;white-space:nowrap;color:var(--ink)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#25160f}
+.btn.ic{width:42px;padding:0;justify-content:center}
+.acts{position:absolute;display:flex;gap:10px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 3px rgba(20,37,59,.02)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;border-radius:6px;padding:0 9px;height:25px;width:max-content;background:#f0f2f5;color:#5c6574}
+.tag.green{background:#edf8f2;color:var(--green)}.tag.red{background:#fff0ed;color:var(--red)}.tag.amber{background:#fff6e6;color:#90600a}
+.mono{font:13px "JetBrains Mono",monospace;color:#566072}
+.mg{width:36px;height:36px;border-radius:50%;background:#f1f2f5;display:grid;place-items:center;font-size:12px;font-weight:700;color:#586277;flex-shrink:0}
+
+/* ===== customer list ===== */
+#lst-eb{left:272px;top:92px}
+#lst-h{left:272px;top:112px}
+#lst-acts{right:32px;top:98px}
+#lp{left:272px;top:168px;width:1616px;height:888px;overflow:hidden}
+.ltabs{display:flex;gap:26px;height:56px;padding:0 24px;border-bottom:1px solid var(--line);align-items:flex-end}
+.ltabs div{height:56px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:550;color:var(--muted);border-bottom:2px solid transparent}
+.ltabs div.on{color:var(--brand-ink);border-color:var(--brand)}
+.ltabs i{font-style:normal;font-size:11.5px;background:#f0f2f5;border-radius:5px;padding:1px 6px;color:#566072}
+.ltabs .on i{background:var(--tint);color:var(--brand-ink)}
+.ltool{display:flex;align-items:center;gap:12px;height:72px;padding:0 20px}
+#lsearch{position:relative;width:340px;height:42px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 13px;font-size:15px;background:#fff}
+#lsearch .fo{position:absolute;inset:-1px;border-radius:9px;border:1.5px solid var(--brand);box-shadow:0 0 0 4px rgba(240,96,35,.14);opacity:0}
+#lsearch svg{color:#8a93a1}
+#lsearch .tv{position:relative;flex:1;height:20px;white-space:nowrap}
+#lsearch .tv span{position:absolute;left:0;top:0}
+#ls-ph{color:#949ba7}
+.caret{display:inline-block;width:1.6px;height:19px;background:var(--ink);vertical-align:-4px;margin-left:1px}
+.selbox{height:42px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:14px;color:#465062}
+.ltool .r{margin-left:auto;display:flex;gap:10px}
+.lthd,.lrow{display:grid;grid-template-columns:46px 1.25fr 1.9fr 1fr .8fr .75fr 1.15fr;align-items:center;padding:0 22px;gap:10px}
+.lthd{height:44px;background:#fafbfc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;font-weight:550;color:#7a8492}
+.cb{width:17px;height:17px;border:1.5px solid #c9ced6;border-radius:4px;background:#fff}
+#lrows{position:absolute;left:0;right:0;top:172px}
+.lrow{position:relative;height:79px;border-bottom:1px solid #edf0f3;font-size:14.5px;background:#fff}
+.lrow .co b{display:block;font-weight:600;font-size:15px}
+.lrow .co small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.lrow .pc{display:flex;gap:11px;align-items:center}
+.lrow .pc b{display:block;font-weight:550}
+.lrow .pc small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.lrow .num{text-align:right;padding-right:28px;font-variant-numeric:tabular-nums}
+.lrow .mgr{display:flex;align-items:center;gap:10px}
+#lfoot{position:absolute;left:0;right:0;top:804px;height:84px;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 22px;font-size:14px;color:var(--muted)}
+#lfoot .tv{position:relative;width:240px;height:20px}
+#lfoot .tv span{position:absolute;left:0;top:0;white-space:nowrap}
+#lfoot .pg{margin-left:auto;display:flex;gap:8px;align-items:center}
+#lfoot .pg span{min-width:34px;height:34px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;color:var(--ink);font-size:13.5px}
+#lfoot .pg span.on{background:var(--tint);border-color:#f5bda6;color:var(--brand)}
+/* the row that is opened: lifts forward with an orange edge (shared-element focus) */
+#row0 .lift{position:absolute;inset:0;border-radius:10px;box-shadow:0 0 0 1.5px rgba(240,96,35,.6),0 22px 50px rgba(17,22,30,.18);opacity:0}
+#row0 .bar{position:absolute;left:66px;top:16px;width:158px;height:28px;border-radius:7px;background:var(--brand);transform-origin:0 50%;box-shadow:0 6px 16px rgba(240,96,35,.35)}
+#row0 .co b{position:relative;transition:none}
+
+/* ===== customer view (the 360 profile) ===== */
+#cv-h{left:272px;top:96px}
+#cv-acts{right:32px;top:96px}
+#cv-id{left:272px;top:156px;width:1616px;height:36px;display:flex;align-items:center;gap:11px;font-size:14.5px}
+#cv-id b{font-weight:650}
+#cv-id span:last-child{margin-left:auto;color:var(--muted)}
+#cv-id .mg{width:34px;height:34px}
+#sm{left:272px;top:208px;width:240px;padding:10px}
+.smi{position:relative;display:flex;align-items:center;gap:13px;height:50px;padding:0 14px;border-radius:9px;font-size:15.5px;font-weight:500;color:#38414f}
+.smi .n{margin-left:auto;font-size:13px;color:#566072;font-variant-numeric:tabular-nums}
+.smi > *:not(.hl){position:relative}
+.smi .hl{position:absolute;inset:0;border-radius:9px;background:var(--tint);box-shadow:inset 3px 0 0 var(--brand);opacity:0}
+.smi .tx{position:relative}
+.cvc{position:absolute;transform-origin:50% 50%}
+.cvc .ch{display:flex;align-items:center;height:60px;padding:0 22px;border-bottom:1px solid var(--line)}
+.cvc .ch h3{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.cvc .ch .lk{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#38414f}
+.cvc .ch .lk svg{width:15px;height:15px}
+.met{padding:20px 22px}
+.met .ic{color:var(--brand-ink);width:22px;height:22px}
+.met small{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+.met b{display:block;font-size:33px;font-weight:750;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.fr{position:relative;display:flex;align-items:center;min-height:46px;padding:0 22px;border-bottom:1px solid #f0f2f5;font-size:14.5px}
+.fr:last-child{border-bottom:0}
+.fr span{color:var(--muted)}
+.fr b{margin-left:auto;font-weight:600;text-align:right}
+.fr .hlv{position:absolute;inset:4px 10px;border-radius:8px;background:#fff7f4;box-shadow:inset 0 0 0 1.5px rgba(240,96,35,.5);opacity:0}
+.fr > span,.fr > b{position:relative}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+.fgrid .fr:nth-child(odd):not(.wide){border-right:1px solid #f0f2f5}
+.fgrid .fr.wide{grid-column:1/-1}
+.tb{width:100%}
+.tbh,.tbr{display:grid;align-items:center;padding:0 22px;gap:10px}
+.tbh{height:40px;background:#fafbfc;border-bottom:1px solid var(--line);font-size:13px;color:#7a8492;font-weight:550}
+.tbr{position:relative;height:56px;font-size:14.5px;border-bottom:1px solid #f0f2f5}
+.tbr:last-child{border-bottom:0}
+.tbr b{font-weight:650}
+.tbr .r{text-align:right;font-variant-numeric:tabular-nums}
+.tbr .hlv{position:absolute;inset:5px 10px;border-radius:8px;background:#fff7f4;box-shadow:inset 0 0 0 1.5px rgba(240,96,35,.5);opacity:0}
+.tbr > *:not(.hlv){position:relative}
+#c-bal{left:528px;top:208px;width:336px;height:136px}
+#c-unp{left:880px;top:208px;width:336px;height:136px}
+#c-am{left:1232px;top:208px;width:656px;height:200px}
+#c-cd{left:528px;top:360px;width:688px;height:300px}
+#c-inv{left:1232px;top:424px;width:656px;height:154px}
+#c-sub{left:1232px;top:594px;width:656px;height:154px}
+#c-led{left:528px;top:676px;width:688px;height:154px}
+#c-sub .tbh,#c-sub .tbr{grid-template-columns:2.1fr 1fr .8fr}
+#c-inv .tbh,#c-inv .tbr{grid-template-columns:1.2fr 1fr 1fr .9fr}
+#c-led .tbh,#c-led .tbr{grid-template-columns:1.3fr 1fr 1fr 1fr}
+/* the section tabs: one card per section, cross-faded */
+.secp{left:528px;top:208px;width:1360px;opacity:0}
+.secp .tbh,.secp .tbr{padding:0 26px}
+.secp .tbr{height:64px;font-size:15px}
+#s-sub .tbh,#s-sub .tbr{grid-template-columns:2.4fr 1fr 1fr 1fr .9fr 1fr}
+#s-inv .tbh,#s-inv .tbr{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}
+#s-ord .tbh,#s-ord .tbr{grid-template-columns:1.3fr 2.2fr 1fr 1fr 1fr}
+#s-led .tbh,#s-led .tbr{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}
+.secp .sfoot{display:flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);background:#fcfcfd}
+.secp .sfoot b{color:var(--ink);font-weight:650;margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* edit dialog */
+#scrim{left:0;top:0;width:1920px;height:1080px;background:rgba(23,34,56,.34);opacity:0}
+#dlg{left:640px;top:200px;width:640px;background:#fff;border-radius:16px;box-shadow:0 30px 90px rgba(20,37,59,.35);opacity:0;transform-origin:50% 50%}
+#dlg header{display:flex;align-items:flex-start;padding:22px 26px;border-bottom:1px solid var(--line)}
+#dlg h3{font-size:20px;font-weight:650;letter-spacing:-.01em}
+#dlg header p{font-size:13.5px;color:var(--muted);margin-top:5px}
+#dlg header .x{margin-left:auto;color:#465062}
+#dlg .mb{padding:20px 26px 6px}
+.k{display:block;font-size:14px;font-weight:600;color:#38414f;margin-bottom:8px}
+.inp{position:relative;border:1px solid #dce1e8;border-radius:9px;height:48px;display:flex;align-items:center;padding:0 14px;font-size:15.5px;background:#fff;margin-bottom:16px;white-space:nowrap}
+.inp .fo{position:absolute;inset:-1px;border-radius:9px;border:1.5px solid var(--brand);box-shadow:0 0 0 4px rgba(240,96,35,.14);opacity:0}
+.inp .tv{position:relative}
+#dlg footer{padding:16px 26px 22px;display:flex;justify-content:flex-end;gap:10px}
+
+/* toast */
+#toast{left:690px;top:84px;width:540px;height:54px;border-radius:12px;background:#243246;color:#fff;display:flex;align-items:center;gap:11px;padding:0 18px;font-size:15px;font-weight:550;opacity:0;box-shadow:0 16px 40px rgba(20,37,59,.3);white-space:nowrap}
+#toast svg{color:#7fe0b8}
+#toast span{margin-left:auto;color:#aab3c2;font-size:13.5px}
+
+/* ===== delegated customer workspace (dashboard in customer scope) ===== */
+#banner{left:240px;top:64px;width:1680px;height:52px;background:#fff7f4;border-bottom:1px solid #f5bda6;display:flex;align-items:center;padding:0 30px;font-size:15px;gap:6px}
+#banner b{font-weight:650}
+#banner .btn{margin-left:auto;height:36px;font-size:14px}
+#ws-h{left:272px;top:146px}
+#ws-acts{right:32px;top:140px}
+.kpi{position:absolute;top:212px;width:392px;height:156px;padding:19px 21px}
+.kpi .kh{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;color:#465062;font-weight:550}
+.kpi .kc{width:34px;height:34px;border-radius:8px;border:1px solid #f5bda6;color:var(--brand-ink);display:grid;place-items:center;background:#fff}
+.kpi .kc svg{width:16px;height:16px}
+.kpi .kv{display:block;margin-top:12px;font-size:36px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.kpi .kf{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+#w-rev{left:272px;top:386px;width:990px;height:298px}
+#w-ren{left:1278px;top:386px;width:610px;height:298px}
+#w-att{left:272px;top:700px;width:1616px;height:356px;overflow:hidden}
+.wbig{font-size:30px;font-weight:750;letter-spacing:-.02em;padding:16px 22px 0;font-variant-numeric:tabular-nums}
+.wnote{padding:40px 22px;color:var(--muted);font-size:15px}
+.rbar{display:grid;grid-template-columns:110px 1fr 30px;gap:14px;align-items:center;padding:0 22px;height:52px;font-size:14px;margin-top:18px}
+.rbar .tr{height:9px;border-radius:5px;background:#f1f2f5;overflow:hidden}
+.rbar .tr i{display:block;height:100%;border-radius:5px;background:var(--brand)}
+.rbar b{text-align:right}
+.tlink{display:block;padding:10px 22px;font-size:14px;font-weight:650;color:var(--brand-ink)}
+.atabs{display:flex;gap:26px;padding:0 22px;height:50px;align-items:flex-end;border-bottom:1px solid var(--line)}
+.atabs div{height:50px;display:flex;align-items:center;font-size:14.5px;font-weight:550;color:var(--muted);border-bottom:2px solid transparent}
+.atabs div.on{color:var(--brand-ink);border-color:var(--brand)}
+#w-att .tbh,#w-att .tbr{grid-template-columns:1fr 1.3fr 1.3fr 1fr 1fr}
+.sbtn{height:34px;border-radius:8px;border:1px solid var(--line);padding:0 12px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;background:#fff;width:max-content}
+.hot{position:absolute;display:block;pointer-events:none}
+
+/* ---------- layered customer profile sheet (Scenes 01 & 08) ---------- */
+#doc{position:absolute;left:680px;top:240px;width:560px;height:720px;transform-style:flat;perspective:2300px;transform-origin:50% 50%;opacity:0}
+#doc .sheet{position:absolute;inset:0;border-radius:16px;background:#fff}
+#doc .back1{background:#f2f0ef;opacity:.55}
+#doc .back2{background:#e7e3e1;opacity:.3}
+#doc .paper{box-shadow:0 40px 90px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.25);overflow:hidden}
+.pg{position:absolute;left:0;top:0;width:760px;height:977px;transform:scale(.7368);transform-origin:0 0;background:#f7f8fa;font-family:Inter,sans-serif;color:var(--ink)}
+#doc .gloss{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 60%);mix-blend-mode:soft-light;opacity:0}
+.md-h{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 26px}
+.md-h img{height:34px}
+.md-h span{margin-left:auto;font-size:13px;font-weight:600;color:#465062;background:#f1f2f5;border-radius:20px;padding:6px 12px}
+.md-b{padding:24px 26px}
+.md-id{display:flex;align-items:center;gap:14px}
+.md-id .mg{width:52px;height:52px;font-size:17px;background:var(--tint);color:var(--brand-ink)}
+.md-t{font-size:27px;font-weight:700;letter-spacing:-.02em}
+.md-s{font-size:14px;color:var(--muted);margin-top:4px}
+.md-k{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.md-k div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.md-k small{display:block;font-size:13.5px;font-weight:600;color:#465062}
+.md-k b{display:block;font-size:31px;font-weight:750;letter-spacing:-.02em;margin-top:9px;font-variant-numeric:tabular-nums}
+.md-p{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:14px;padding:14px 18px}
+.md-p h4{font-size:15px;font-weight:650;display:flex;justify-content:space-between;margin-bottom:4px}
+.md-p h4 span{font-size:13px;color:var(--muted);font-weight:500}
+.md-r{display:flex;align-items:center;gap:12px;height:44px;font-size:14px;border-bottom:1px solid var(--line)}
+.md-r:last-child{border-bottom:0}
+.md-r span{color:var(--muted)}
+.md-r b{margin-left:auto;font-weight:600}
+.md-r .tag{margin-left:auto}
+#doc .chip{position:absolute;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 22px 50px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.18);font-family:Inter,sans-serif;color:#202b3b;border:1px solid rgba(255,255,255,.8);opacity:0}
+#chip-kpi{left:-120px;top:300px;height:84px;padding:0 22px 0 14px;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;border:2px solid var(--brand)!important;white-space:nowrap}
+#chip-kpi .ic{width:46px;height:46px;border-radius:11px;background:var(--tint);color:var(--brand-ink);display:grid;place-items:center}
+#chip-kpi b{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;margin-top:2px}
+#chip-status{left:250px;top:-26px;height:46px;padding:0 18px;white-space:nowrap;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+#chip-status i{width:9px;height:9px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(240,96,35,.18)}
+#chip-360{left:340px;top:560px;width:270px;height:96px;padding:16px 22px;background:linear-gradient(140deg,#e2551a,#c9480f 55%,#a83a0b)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+#chip-360 span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-display)}
+#chip-360 b{display:block;font-size:36px;font-weight:700;font-family:var(--font-display);margin-top:2px}
+#chip-ws{left:-122px;top:250px;height:66px;padding:0 20px 0 14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;white-space:nowrap}
+#chip-ws .ic{width:40px;height:40px;border-radius:10px;background:#e6f4ee;color:var(--green);display:grid;place-items:center}
+#chip-ws small{display:block;font-size:12.5px;color:var(--green);font-weight:650}
+#check{position:absolute;left:470px;top:-48px;width:120px;height:120px;opacity:0}
+#check .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a52,#F06023 60%,#c9480f);box-shadow:0 20px 50px rgba(240,96,35,.45),0 0 0 6px rgba(255,255,255,.12)}
+#check svg{position:absolute;inset:0}
+
+/* ---------- typography ---------- */
+#hero1{position:absolute;left:132px;top:338px;width:780px}
+.eyebrow{font:600 17px/1 var(--font-display);letter-spacing:.24em;color:var(--brand);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--brand);display:block}
+.h1{font:700 86px/1.06 var(--font-display);color:var(--white);letter-spacing:-.025em;margin-top:26px}
+.h1 .w{display:inline-block}
+.mask{position:relative;display:inline-block;padding:2px 22px 10px;margin-left:-6px;margin-top:10px}
+.mask .blk{position:absolute;inset:0;border-radius:12px;background:linear-gradient(120deg,#ff7a3d,#F06023 60%,#e2551a);transform-origin:0 50%;box-shadow:0 18px 50px rgba(240,96,35,.35)}
+.mask .txt{position:relative;display:inline-block;clip-path:inset(0 100% 0 0)}
+/* captions sit bottom-left, away from every control the cursor uses */
+#captions{position:absolute;left:84px;top:906px}
+.cap{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;padding:20px 30px 22px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(40,35,35,.95),rgba(26,23,23,.95));box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.07)}
+.cap .k{display:block;font:600 13px/1 var(--font-display);letter-spacing:.22em;color:rgba(255,255,255,.66);margin-bottom:12px;text-transform:uppercase}
+.cap .t{font:700 44px/1.08 var(--font-display);color:#fff;letter-spacing:-.02em}
+.cap .w{display:inline-block}
+#hero6{position:absolute;left:132px;top:430px;width:820px}
+#hero6 .h1{margin-top:0}
+.eff{display:inline-block}
+.eff span{display:inline-block}
+
+/* ---------- end card: logo centred, line centred beneath, one optical block ---------- */
+#endcard{position:absolute;left:640px;top:352px;width:640px;height:250px;opacity:0;transform-origin:50% 50%}
+#endcard .logo{position:absolute;left:20px;top:10px;width:600px;height:229px}
+#endcard img{position:absolute;inset:0;width:100%;height:100%}
+#endcard .gleam{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("assets/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat;mask:url("assets/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat}
+#sweep{position:absolute;top:-80px;left:-260px;width:160px;height:400px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,220,.95) 50%,rgba(255,255,255,0))}
+#endline{position:absolute;left:0;top:642px;width:1920px;text-align:center;font:700 60px/1 var(--font-display);color:var(--white);letter-spacing:-.02em}
+#endline .w{display:inline-block;opacity:0}
+#endline .o{color:var(--brand)}
+#endglow{position:absolute;left:560px;top:247px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
+
+/* ---------- cursor + interaction FX (screen space, synced to the 3D UI) ---------- */
+#fx{position:absolute;inset:0;pointer-events:none}
+.cur{position:absolute;left:0;top:0;width:34px;height:40px;transform-origin:0 0;opacity:0}
+.cur svg{display:block;overflow:visible}
+#cursor svg{filter:drop-shadow(0 1.5px 1.5px rgba(10,8,8,.35)) drop-shadow(0 var(--sh,7px) var(--sb,12px) rgba(10,8,8,var(--so,.28)))}
+.ghost{filter:blur(1.5px)}
+.ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid var(--brand);opacity:0}
+.core{position:absolute;left:0;top:0;border-radius:50%;background:var(--brand);opacity:0}
+#hglow{position:absolute;left:0;top:0;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(240,96,35,.24),rgba(240,96,35,.08) 55%,rgba(240,96,35,0))}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="51" data-width="3840" data-height="2160" data-fps="60">
+<div id="world">
+  <div id="bg">
+    <div class="base"></div>
+    <div class="amb" id="amb1"></div><div class="amb" id="amb2"></div><div class="amb" id="amb3"></div>
+    <div class="beam" id="beam1"></div><div class="beam" id="beam2"></div>
+    <svg id="bgmark" viewBox="0 0 1000 1000">
+      <path d="M170 420 Q120 456 160 506 L420 830 Q470 890 540 852 L860 676 Q920 642 908 576 L862 300 Q850 232 784 226 L600 200 Q540 192 492 226 Z" stroke="rgba(240,96,35,.22)" stroke-width="1.6"/>
+      <path d="M210 432 Q170 462 204 504 L438 796 Q482 850 544 816 L830 658 Q884 628 874 570 L832 318 Q822 258 764 252 L600 230 Q546 222 504 254 Z" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+    </svg>
+    <div id="grain"></div>
+  </div>
+  <div id="grid"></div>
+  <div id="viewport">
+    <div id="cam">
+
+      <!-- ===================== RackNap Easy product window ===================== -->
+      <div id="app">
+        <div class="lay win-glow"></div>
+        <div class="lay win-shadow"></div>
+        <div class="lay win-bg"></div>
+        <div class="lay" id="ui-clip"><div id="ui">
+
+          <!-- ========== SCREEN A · Customer list ========== -->
+          <div class="scr" id="scr-list">
+            <div class="pnl eb" id="lst-eb">RELATIONSHIPS</div>
+            <div class="pnl ph1" id="lst-h">Customer List</div>
+            <div class="acts" id="lst-acts"><div class="btn"><svg class="i" data-i="download"></svg>Export</div><div class="btn pri"><svg class="i" data-i="plus"></svg>Add customer</div></div>
+            <div class="pnl card" id="lp">
+              <div class="ltabs"><div class="on">All <i>12</i></div><div>Active <i>11</i></div><div>Invited <i>1</i></div></div>
+              <div class="ltool">
+                <div id="lsearch"><span class="fo" id="ls-fo"></span><svg class="i" data-i="search"></svg><div class="tv"><span id="ls-ph">Search customer list…</span><span id="ls-tx"></span></div></div>
+                <div class="selbox"><svg class="i" data-i="filter" style="width:16px;height:16px"></svg>Filter by column<svg class="i" data-i="chev" style="width:14px;height:14px"></svg></div>
+                <div class="r"><div class="selbox"><svg class="i" data-i="cols" style="width:16px;height:16px"></svg>Columns</div><div class="selbox">Compact</div></div>
+              </div>
+              <div class="lthd"><span class="cb"></span><span>Company</span><span>Primary contact</span><span>Partner</span><span>Status</span><span style="text-align:right;padding-right:28px">Subscriptions</span><span>Account manager</span></div>
+              <div id="lrows"></div>
+              <div id="lfoot"><div class="tv"><span id="lf-a"><b style="color:var(--ink)">1–8</b> of 12 records</span><span id="lf-b" style="opacity:0"><b style="color:var(--ink)">1–1</b> of 1 record</span></div>
+                <div class="pg"><span>Rows per page&nbsp; 8</span><span>‹</span><span class="on">1</span><span id="pg2">2</span><span>›</span></div></div>
+            </div>
+          </div>
+
+          <!-- ========== SCREEN B · Customer View (360 profile) ========== -->
+          <div class="scr" id="scr-cust" style="opacity:0">
+            <div class="pnl ph1" id="cv-h">Customer View</div>
+            <div class="acts" id="cv-acts"><div class="btn"><svg class="i" data-i="back"></svg>Back</div><div class="btn pri" id="btn-ws"><svg class="i" data-i="user"></svg>Open customer workspace</div></div>
+            <div class="pnl" id="cv-id"><span class="mg">AT</span><b>Lakeshore Realty</b><span>Andrew Taylor · CUS-131639</span></div>
+            <div class="pnl card" id="sm"></div>
+
+            <!-- Overview: every card on one page -->
+            <div id="ov">
+              <div class="cvc card met" id="c-bal"><svg class="i ic" data-i="card"></svg><small>Current balance</small><b id="v-bal">$0.00</b></div>
+              <div class="cvc card met" id="c-unp"><svg class="i ic" data-i="file"></svg><small>Unpaid invoices</small><b id="v-unp">0</b></div>
+              <div class="cvc card" id="c-am"><div class="ch"><h3>Account manager</h3><span class="lk"><svg class="i" data-i="pencil"></svg>Edit</span></div>
+                <div class="fr"><span>Name</span><b>Taylor Bennett</b></div><div class="fr"><span>Email</span><b>taylor.bennett@racknapeasy.example.com</b></div><div class="fr"><span>Phone</span><b>(312) 555-0181</b></div></div>
+              <div class="cvc card" id="c-cd"><div class="ch"><h3>Customer details</h3><span class="lk" id="btn-edit"><svg class="i" data-i="pencil"></svg>Edit</span></div>
+                <div class="fgrid"><div class="fr"><span>Customer ID</span><b>CUS-131639</b></div><div class="fr"><span>Customer name</span><b>Andrew Taylor</b></div><div class="fr"><span>Company</span><b>Lakeshore Realty</b></div><div class="fr" id="fr-phone"><i class="hlv" id="hl-phone"></i><span>Phone</span><b style="position:relative;width:150px;height:20px"><em id="ph-a" style="position:absolute;right:0;top:0;font-style:normal;white-space:nowrap">(312) 555-0100</em><em id="ph-b" style="position:absolute;right:0;top:0;font-style:normal;white-space:nowrap;opacity:0">(312) 555-0142</em></b></div>
+                  <div class="fr"><span>Business unit</span><b>Great Lakes Cloud</b></div><div class="fr"><i class="hlv" id="hl-status"></i><span>Status</span><b><span class="tag green" style="color:var(--green)">Active</span></b></div>
+                <div class="fr wide"><span>Email</span><b>andrew.taylor@lakeshorerealty.example.com</b></div><div class="fr wide"><span>Address</span><b>210 Market Street, Suite 100, Chicago, IL 60601, United States</b></div></div></div>
+              <div class="cvc card" id="c-inv"><div class="ch"><h3>Invoice details</h3><span class="lk"><svg class="i" data-i="next"></svg>View all</span></div>
+                <div class="tbh"><span>Invoice</span><span>Due date</span><span>Status</span><span style="text-align:right">Amount</span></div>
+                <div class="tbr"><i class="hlv" id="hl-inv"></i><b>INV-2026-401</b><span>11/25/2026</span><span><span class="tag red">Overdue</span></span><span class="r">$440.00</span></div></div>
+              <div class="cvc card" id="c-sub"><div class="ch"><h3>Subscriptions</h3><span class="lk"><svg class="i" data-i="next"></svg>View all</span></div>
+                <div class="tbh"><span>Plan</span><span>Renews</span><span>Status</span></div>
+                <div class="tbr"><i class="hlv" id="hl-sub"></i><b>Microsoft 365 Business Premium</b><span>11/28/2026</span><span><span class="tag green">Active</span></span></div></div>
+              <div class="cvc card" id="c-led"><div class="ch"><h3>Ledger activities</h3><span class="lk"><svg class="i" data-i="next"></svg>View all</span></div>
+                <div class="tbh"><span>Invoice</span><span>Debit</span><span>Credit</span><span style="text-align:right">Balance</span></div>
+                <div class="tbr"><b>INV-2026-401</b><span>$440.00</span><span>$0.00</span><span class="r">$440.00</span></div></div>
+            </div>
+
+            <!-- Section tabs (customerScreen() content map) -->
+            <div class="pnl card secp" id="s-sub"><div class="cvc ch" style="position:relative"><h3>Subscriptions</h3></div>
+              <div class="tbh"><span>Plan</span><span>Subscription</span><span>Licenses</span><span>Renews</span><span>Status</span><span style="text-align:right">Unit price</span></div>
+              <div class="tbr"><b>Microsoft 365 Business Premium</b><span class="mono">SUB-82768</span><span>20 · Monthly</span><span>11/28/2026</span><span><span class="tag green">Active</span></span><span class="r">$22.00</span></div>
+              <div class="sfoot">Auto-renew on · 12-month term<b>$440.00 / month</b></div></div>
+            <div class="pnl card secp" id="s-inv"><div class="cvc ch" style="position:relative"><h3>Invoices</h3></div>
+              <div class="tbh"><span>Invoice</span><span>Issued to</span><span>Due date</span><span>Status</span><span style="text-align:right">Amount</span></div>
+              <div class="tbr"><i class="hlv" id="hl-sinv"></i><b>INV-2026-401</b><span>Lakeshore Realty</span><span>11/25/2026</span><span><span class="tag red">Overdue</span></span><span class="r">$440.00</span></div>
+              <div class="sfoot">1 unpaid invoice<b>Outstanding $440.00</b></div></div>
+            <div class="pnl card secp" id="s-ord"><div class="cvc ch" style="position:relative"><h3>Orders</h3></div>
+              <div class="tbh"><span>Order</span><span>Product</span><span>Quantity</span><span>Fulfillment</span><span style="text-align:right">Total</span></div>
+              <div class="tbr"><i class="hlv" id="hl-sord"></i><b>ORD-2026-032</b><span>Microsoft 365 Business Premium</span><span>30</span><span><span class="tag red">Failed</span></span><span class="r">$660.00</span></div>
+              <div class="sfoot">Provisioning needs attention<b>Review &amp; retry →</b></div></div>
+            <div class="pnl card secp" id="s-led"><div class="cvc ch" style="position:relative"><h3>Ledger</h3></div>
+              <div class="tbh"><span>Invoice</span><span>Due date</span><span>Debit</span><span>Credit</span><span style="text-align:right">Balance</span></div>
+              <div class="tbr"><b>INV-2026-401</b><span>11/25/2026</span><span>$440.00</span><span>$0.00</span><span class="r">$440.00</span></div>
+              <div class="sfoot">Running balance<b id="led-bal">$440.00</b></div></div>
+          </div>
+
+          <!-- ========== SCREEN C · Delegated customer workspace ========== -->
+          <div class="scr" id="scr-ws" style="opacity:0">
+            <div class="pnl" id="banner">Delegated customer context: <b>&nbsp;Lakeshore Realty</b>&nbsp;· Actions apply only to this customer.<span class="btn">Exit customer view</span></div>
+            <div class="pnl ph1" id="ws-h">Business overview</div>
+            <div class="acts" id="ws-acts"><div class="btn ic"><svg class="i" data-i="cal"></svg></div><div class="btn ic"><svg class="i" data-i="download"></svg></div><div class="btn pri"><svg class="i" data-i="plus"></svg>Create quote</div></div>
+            <div class="card kpi" id="w-k1" style="left:272px"><div class="kh">Recurring revenue at renewal<span class="kc"><svg class="i" data-i="cal"></svg></span></div><b class="kv" id="wv1">$0.00</b><div class="kf">Monthly value<br>11/01/2026 – 11/30/2026</div></div>
+            <div class="card kpi" id="w-k2" style="left:680px"><div class="kh">Active customers<span class="kc"><svg class="i" data-i="cal"></svg></span></div><b class="kv" id="wv2">0</b><div class="kf">&nbsp;<br>11/01/2026 – 11/30/2026</div></div>
+            <div class="card kpi" id="w-k3" style="left:1088px"><div class="kh">Renewals due<span class="kc"><svg class="i" data-i="cal"></svg></span></div><b class="kv" id="wv3">0</b><div class="kf">&nbsp;<br>11/01/2026 – 11/30/2026</div></div>
+            <div class="card kpi" id="w-k4" style="left:1496px"><div class="kh">Gross margin at renewal<span class="kc"><svg class="i" data-i="cal"></svg></span></div><b class="kv" id="wv4">0.0%</b><div class="kf">Estimated margin<br>11/01/2026 – 11/30/2026</div></div>
+            <div class="pnl card" id="w-rev"><div class="cvc ch" style="position:relative"><h3>Revenue performance</h3></div><div class="wbig">$0.00</div><div class="wnote">No records in this date range.</div></div>
+            <div class="pnl card" id="w-ren"><div class="cvc ch" style="position:relative"><h3>Renewal outlook</h3></div><div class="wbig" id="w-rn">0 renewals</div>
+              <div class="rbar"><span>11/28/2026</span><div class="tr"><i id="w-rb"></i></div><b>1</b></div><span class="tlink">View subscriptions →</span></div>
+            <div class="pnl card" id="w-att"><div class="cvc ch" style="position:relative"><h3>Needs your attention</h3></div>
+              <div class="atabs"><div class="on">All</div><div>Provisioning</div><div>Renewals</div><div>Receivables</div></div>
+              <div class="tbh"><span>Issue</span><span>Customer</span><span>Record</span><span>Date</span><span>Next action</span></div>
+              <div class="tbr"><span><span class="tag red">Provisioning</span></span><span>Lakeshore Realty</span><span class="mono">ORD-2026-032</span><span>11/17/2026</span><span><span class="sbtn">Review &amp; retry</span></span></div>
+              <div class="tbr"><span><span class="tag amber">Renewals</span></span><span>Lakeshore Realty</span><span class="mono">SUB-82768</span><span>11/28/2026</span><span><span class="sbtn">Review renewal</span></span></div>
+              <div class="tbr"><span><span class="tag">Receivables</span></span><span>Lakeshore Realty</span><span class="mono">INV-2026-401</span><span>11/25/2026</span><span><span class="sbtn">View invoice</span></span></div></div>
+          </div>
+
+          <!-- rail: Accounts → Customer list (A) and Dashboard (B) -->
+          <div class="pnl rail" id="rail-a"></div>
+          <div class="pnl rail" id="rail-b" style="opacity:0"></div>
+
+          <div class="pnl" id="hdr">
+            <img class="logo" src="assets/racknap-easy-logo.png" alt="RackNap Easy">
+            <div class="sep"></div>
+            <div class="crumbs"><span id="cr-a">Accounts<svg class="i" data-i="next" style="width:14px;height:14px"></svg><b>Customer list</b></span><span id="cr-b" style="opacity:0">Accounts<svg class="i" data-i="next" style="width:14px;height:14px"></svg>Customer list<svg class="i" data-i="next" style="width:14px;height:14px"></svg><b>Customer View</b></span><span id="cr-c" style="opacity:0"><b>Dashboard</b></span></div>
+            <div class="hdr-r">
+              <div class="search"><svg class="i" data-i="search" style="width:16px;height:16px"></svg>Search anything…<kbd>⌘ K</kbd></div>
+              <div class="bell"><svg class="i" data-i="bell"></svg></div>
+              <div class="chipb"><svg class="i" data-i="link" style="width:16px;height:16px"></svg>Quick links<svg class="i" data-i="chev" style="width:14px;height:14px"></svg></div>
+              <div class="chipb" id="org-chip"><svg class="i" data-i="org" style="width:16px;height:16px"></svg><div class="rt"><span id="og-a">All organizations</span><span id="og-b" style="opacity:0">Lakeshore Realty</span></div><svg class="i" data-i="chev" style="width:14px;height:14px"></svg></div>
+              <div class="av">AM</div><div class="who"><b>Alex Morgan</b><small>Distributor admin</small></div>
+            </div>
+          </div>
+
+          <!-- overlays -->
+          <div class="pnl" id="scrim"></div>
+          <div class="pnl" id="dlg">
+            <header><div><h3>Edit customer details</h3><p>All organizations · Distributor admin</p></div><span class="x"><svg class="i" data-i="x"></svg></span></header>
+            <div class="mb">
+              <span class="k">Customer name *</span><div class="inp"><span class="tv">Andrew Taylor</span></div>
+              <span class="k">Email *</span><div class="inp"><span class="tv">andrew.taylor@lakeshorerealty.example.com</span></div>
+              <span class="k">Phone</span><div class="inp" id="in-phone"><span class="fo" id="ph-fo"></span><span class="tv" id="ph-tx">(312) 555-0100</span></div>
+              <span class="k">Address</span><div class="inp"><span class="tv">210 Market Street, Suite 100</span></div>
+            </div>
+            <footer><div class="btn">Cancel</div><div class="btn pri" id="btn-save">Save changes</div></footer>
+          </div>
+          <div class="pnl" id="toast"><svg class="i" data-i="check"></svg>Customer details saved<span>Lakeshore Realty · CUS-131639</span></div>
+        </div></div>
+        <div class="lay win-gloss"></div>
+        <div class="lay win-cover"></div>
+      </div>
+
+      <!-- ===================== layered customer profile (intro + outro) ===================== -->
+      <div id="doc" data-layout-allow-overlap>
+        <div class="sheet back2"></div>
+        <div class="sheet back1"></div>
+        <div class="sheet paper"><div class="paper-in" data-layout-ignore><div class="pg" id="pg-a"></div></div><div class="gloss"></div></div>
+        <div class="chip" id="chip-kpi"><span class="ic"><svg class="i" data-i="card"></svg></span><div>Current balance<b>$440.00</b></div></div>
+        <div class="chip" id="chip-status"><i></i>CUS-131639 · Active · Great Lakes Cloud</div>
+        <div class="chip" id="chip-360"><span>One customer</span><b>360° view</b></div>
+        <div class="chip" id="chip-ws"><div class="ic"><svg class="i" data-i="check"></svg></div><div>Lakeshore Realty<small>Profile up to date · workspace ready</small></div></div>
+        <div id="check"><div class="disc"></div>
+          <svg viewBox="0 0 120 120"><path id="check-path" d="M36 62 L53 78 L86 44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="vignette"></div>
+
+  <!-- ===================== headlines + captions ===================== -->
+  <div id="hero1">
+    <div class="eyebrow" id="h1-eyebrow">RackNap Easy · Customer 360</div>
+    <div class="h1"><span class="w">Every</span> <span class="w">customer,</span><br>
+      <span class="mask" id="oneview"><span class="blk"></span><span class="txt">one view.</span></span></div>
+  </div>
+
+  <div id="captions">
+    <div class="cap" id="cap1"><span class="k">Customer list</span><span class="t"><span class="w">Find</span> <span class="w">any</span> <span class="w" id="cap1-hl">customer.</span></span></div>
+    <div class="cap" id="cap2"><span class="k">Customer view · Overview</span><span class="t"><span class="w">The</span> <span class="w">whole</span> <span class="w">account,</span> <span class="w" id="cap2-hl">at a glance.</span></span></div>
+    <div class="cap" id="cap3"><span class="k">360° profile</span><span class="t"><span class="w">Profile,</span> <span class="w">billing,</span> <span class="w" id="cap3-hl">subscriptions.</span></span></div>
+    <div class="cap" id="cap4"><span class="k">Customer sections</span><span class="t"><span class="w">Every</span> <span class="w">record,</span> <span class="w" id="cap4-hl">one click away.</span></span></div>
+    <div class="cap" id="cap5"><span class="k">Edit customer details</span><span class="t"><span class="w">Keep</span> <span class="w">details</span> <span class="w" id="cap5-hl">up to date.</span></span></div>
+    <div class="cap" id="cap6"><span class="k">Customer workspace</span><span class="t"><span class="w">Act</span> <span class="w">on</span> <span class="w">their</span> <span class="w" id="cap6-hl">behalf.</span></span></div>
+  </div>
+
+  <div id="hero6">
+    <div class="h1"><span class="w">Customer</span> <span class="w">care</span> <span class="w">made</span><br><span class="w eff" id="eff"><span>e</span><span>f</span><span>f</span><span>o</span><span>r</span><span>t</span><span>l</span><span>e</span><span>s</span><span>s</span><span>.</span></span></div>
+  </div>
+  <div id="endline"><span class="w">Every</span> <span class="w">customer.</span> <span class="w o">One</span> <span class="w o">view.</span></div>
+
+  <div id="endglow"></div>
+  <div id="endcard"><div class="logo"><img class="on-dark" src="assets/racknap-easy-logo-white.png" alt="RackNap Easy"><img class="on-light" src="assets/racknap-easy-logo.png" alt=""><div class="gleam"><div id="sweep"></div></div></div></div>
+
+  <div id="fx">
+    <div id="hglow"></div>
+    <div class="ring" id="ring1"></div><div class="ring" id="ring2"></div><div class="core" id="core"></div>
+    <div class="cur ghost" id="ghost2"></div><div class="cur ghost" id="ghost1"></div><div class="cur" id="cursor"></div>
+  </div>
+</div>
+
+<!-- ===================== sound design (120 BPM) ===================== -->
+<audio id="a-music" class="clip" data-start="0" data-duration="51" data-track-index="10" data-volume="0.9" src="assets/audio/music.wav"></audio>
+<audio id="a-whoosh1" class="clip" data-start="2.55" data-duration="0.8" data-track-index="11" data-volume="0.5" src="assets/audio/whoosh.wav"></audio>
+<audio id="a-whoosh2" class="clip" data-start="8.45" data-duration="0.8" data-track-index="11" data-volume="0.35" src="assets/audio/whoosh.wav"></audio>
+<audio id="a-whoosh3" class="clip" data-start="37.0" data-duration="0.8" data-track-index="11" data-volume="0.35" src="assets/audio/whoosh.wav"></audio>
+<audio id="a-whoosh4" class="clip" data-start="42.6" data-duration="0.8" data-track-index="11" data-volume="0.5" src="assets/audio/whoosh.wav"></audio>
+<audio id="a-type1" class="clip" data-start="5.8" data-duration="0.95" data-track-index="12" data-volume="0.45" src="assets/audio/type-search.wav"></audio>
+<audio id="a-type2" class="clip" data-start="32.55" data-duration="0.74" data-track-index="12" data-volume="0.45" src="assets/audio/type-phone.wav"></audio>
+<audio id="a-roll1" class="clip" data-start="9.3" data-duration="1.1" data-track-index="13" data-volume="0.5" src="assets/audio/roll.wav"></audio>
+<audio id="a-roll2" class="clip" data-start="37.5" data-duration="1.1" data-track-index="13" data-volume="0.5" src="assets/audio/roll.wav"></audio>
+<audio id="a-click1" class="clip" data-start="5.6" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click2" class="clip" data-start="8.25" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click3" class="clip" data-start="21.6" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click4" class="clip" data-start="23.5" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click5" class="clip" data-start="25.4" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click6" class="clip" data-start="27.3" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click7" class="clip" data-start="29.9" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click8" class="clip" data-start="31.0" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click9" class="clip" data-start="32.3" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click10" class="clip" data-start="34.0" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-click11" class="clip" data-start="37.0" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
+<audio id="a-chime" class="clip" data-start="34.15" data-duration="1.8" data-track-index="16" data-volume="0.55" src="assets/audio/publish-chime.wav"></audio>
+<audio id="a-logo" class="clip" data-start="46.92" data-duration="2.0" data-track-index="17" data-volume="0.7" data-fade-out="0.3" src="assets/audio/sonic-logo.wav"></audio>
+</div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* background theme: hyperframes render --variables '{"theme":"light"}'  (standard | light | dark) */
+{
+  const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || window.__hfVariables || {};
+  const th = ['standard', 'light', 'dark'].includes(v.theme) ? v.theme : (new URLSearchParams(location.search).get('theme') || 'standard');
+  document.documentElement.dataset.theme = th;
+}
+
+/* ---------- icons ---------- */
+const IC = {
+ dashboard:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
+ users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-5',
+ user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6',
+ shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 9v6M9 12h6',upload:'M12 15V4M7 9l5-5 5 5M4 20h16',
+ megaphone:'M4 14V10l12-5v14L4 14zM16 9a3 3 0 0 1 0 6M7 15l1 5h3l-1-4',clip:'M8 4h8v3H8zM6 6h12v15H6zM9 12h6M9 16h4',
+ heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z',book:'M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z',
+ box:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+ settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',
+ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',repeat:'M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5',
+ file:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6',bag:'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',card:'M3 6h18v12H3zM3 10h18M7 15h4',
+ tag:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',org:'M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01M2 21h20',
+ check:'M5 12l5 5 9-10',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',chev:'M7 10l5 5 5-5',up:'M7 14l5-5 5 5',next:'M9 6l6 6-6 6',back:'M19 12H5M11 6l-6 6 6 6',
+ cal:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',plus:'M12 5v14M5 12h14',download:'M12 4v11M7 10l5 5 5-5M4 20h16',x:'M6 6l12 12M18 6L6 18',
+ pencil:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+ filter:'M4 5h16l-6 8v6l-4-2v-4z',cols:'M4 4h16v16H4zM10 4v16M15 4v16'
+};
+const svg = n => `<svg class="i" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+
+/* ---------- the prototype's demo data (RacknapEasy-Dashboard.html, initial()) ---------- */
+const CUST = [
+  ['Lakeshore Realty', 'CUS-131639', 'Andrew Taylor', 'andrew.taylor@lakeshorerealty.example.com', 'Great Lakes Cloud', 'Active', 3, 'Taylor Bennett'],
+  ['Hudson Trading Co.', 'CUS-131640', 'Maya Brooks', 'maya.brooks@hudsontradingco.example.com', 'Racknap Easy', 'Active', 4, 'Alex Morgan'],
+  ['Pacific Crest IT', 'CUS-131641', 'Cameron Reed', 'cameron.reed@pacificcrestit.example.com', 'Racknap Easy', 'Active', 5, 'Taylor Bennett'],
+  ['Cascade Cloud Services', 'CUS-131642', 'Ethan Rivera', 'ethan.rivera@cascadecloudservices.example.com', 'Great Lakes Cloud', 'Active', 6, 'Alex Morgan'],
+  ['Northstar Digital', 'CUS-131643', 'Avery Miller', 'avery.miller@northstardigital.example.com', 'Racknap Easy', 'Active', 7, 'Taylor Bennett'],
+  ['Evergreen Systems', 'CUS-131644', 'Olivia Bennett', 'olivia.bennett@evergreensystems.example.com', 'Racknap Easy', 'Active', 8, 'Alex Morgan'],
+  ['Atlas Consulting', 'CUS-131645', 'Simon Williams', 'simon.williams@atlasconsulting.example.com', 'Great Lakes Cloud', 'Active', 3, 'Taylor Bennett'],
+  ['Bluebird Studio', 'CUS-131646', 'Morgan Ellis', 'morgan.ellis@bluebirdstudio.example.com', 'Racknap Easy', 'Invited', 4, 'Alex Morgan'],
+];
+const ini = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+$('#lrows').innerHTML = CUST.map(([co, id, pc, em, pa, st, n, mgr], i) =>
+  `<div class="lrow" id="row${i}">${i ? '' : '<i class="lift"></i>'}<span class="cb" style="position:relative"></span><span class="co">${i ? '' : '<i class="bar"></i>'}<b id="${i ? '' : 'row0-name'}" style="position:relative">${co}</b><small style="position:relative">${id}</small></span>
+   <span class="pc"><span class="mg">${ini(pc)}</span><span><b>${pc}</b><small>${em}</small></span></span><span>${pa}</span>
+   <span><span class="tag ${st === 'Active' ? 'green' : ''}">${st}</span></span><span class="num">${n}</span><span class="mgr"><span class="mg">${ini(mgr)}</span>${mgr}</span></div>`).join('');
+$('#row0-name').removeAttribute('id'); $('#row0 .co b').id = 'row0-name';
+
+const RAIL = [['grid', 'Dashboard'], ['users', 'Accounts', 1], ['shield', 'Subscriptions'], ['upload', 'Imports & Migration', 1], ['megaphone', 'Marketing'], ['clip', 'Billing', 1], ['heart', 'Support'], ['book', 'Quote Management', 1], ['box', 'PIM', 1], ['chart', 'Reports', 1], ['settings', 'Settings', 1]];
+const rail = active => RAIL.map(([ic, l, dd]) => {
+  const on = (active === 'acc' && l === 'Accounts') || (active === 'dash' && l === 'Dashboard');
+  const open = active === 'acc' && l === 'Accounts';
+  return `<div class="ni${on ? ' on' : ''}">${svg(ic)}${l}${dd ? `<span class="cv">${svg(open ? 'up' : 'chev')}</span>` : ''}</div>` +
+    (open ? `<div class="subnav"><div class="ns on">Customer list</div><div class="ns">Add customer</div><div class="ns">Reseller management</div></div>` : '');
+}).join('');
+$('#rail-a').innerHTML = rail('acc'); $('#rail-b').innerHTML = rail('dash');
+$$('.rail .cv svg').forEach(s => { s.style.width = '14px'; s.style.height = '14px'; });
+
+const SECS = [['grid', 'Overview', ''], ['repeat', 'Subscriptions', 1], ['file', 'Invoices', 1], ['bag', 'Orders', 1], ['card', 'Receipts', 0], ['tag', 'Pricing', 1], ['book', 'Ledger', 1]];
+$('#sm').innerHTML = SECS.map(([ic, l, n], i) => `<div class="smi" id="smi${i}"><i class="hl" id="smh${i}"></i>${svg(ic)}<span class="tx">${l}</span><span class="n">${n}</span></div>`).join('');
+$$('svg[data-i]').forEach(s => { s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = `<path d="${IC[s.dataset.i]}"/>`; });
+
+/* mini customer profile sheet for the intro and outro */
+$('#pg-a').innerHTML = `<div class="md-h"><img src="assets/racknap-easy-logo.png" alt=""><span>Customer View · CUS-131639</span></div><div class="md-b">
+  <div class="md-id"><span class="mg">AT</span><div><div class="md-t">Lakeshore Realty</div><div class="md-s">Andrew Taylor · Great Lakes Cloud</div></div></div>
+  <div class="md-k"><div><small>Current balance</small><b>$440.00</b></div><div><small>Unpaid invoices</small><b>1</b></div></div>
+  <div class="md-p"><h4>Customer details<span>Active</span></h4><div class="md-r"><span>Primary contact</span><b>Andrew Taylor</b></div><div class="md-r"><span>Account manager</span><b>Taylor Bennett</b></div><div class="md-r"><span>Business unit</span><b>Great Lakes Cloud</b></div></div>
+  <div class="md-p"><h4>Subscriptions<span>1 active</span></h4><div class="md-r">Microsoft 365 Business Premium<span class="tag green">Renews 11/28</span></div></div>
+  <div class="md-p"><h4>Invoices &amp; orders<span>2 open</span></h4><div class="md-r">INV-2026-401 · $440.00<span class="tag red">Overdue</span></div><div class="md-r">ORD-2026-032 · $660.00<span class="tag red">Failed</span></div></div></div>`;
+
+/* ============================================================
+   TIMELINE — all times in seconds. Beats land every 0.5 s (120 BPM).
+   ============================================================ */
+const tl = gsap.timeline({ paused: true });
+const APP = { scale: 0.8, y: 60 };
+const DUR = 51.0;
+// camera framing helper: put window point (ux, uy) at screen (cx, cy) with camera scale s
+const F = (ux, uy, s, cx = 960, cy = 520) => {
+  const ax = 960 + (ux - 960) * APP.scale, ay = 540 + (uy - 540) * APP.scale + APP.y;
+  return { x: +(cx - 960 - s * (ax - 960)).toFixed(1), y: +(cy - 540 - s * (ay - 540)).toFixed(1), scale: s };
+};
+const cam = (fr, at, dur, ease = 'power3.inOut') => tl.to('#cam', { ...fr, duration: dur, ease }, at);
+
+gsap.set('#app', { scale: APP.scale, y: APP.y, rotationY: -4, rotationX: 4, z: 0 });
+gsap.set('#app .lay', { opacity: 0 });
+gsap.set('#app .win-bg', { z: -60 }); gsap.set('#app .win-shadow, #app .win-glow', { z: -80 });
+gsap.set('#doc', { x: 420, y: -20, z: -520, rotationY: -16, rotationX: 7, opacity: 0.35 });
+gsap.set('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0 });
+gsap.set('#hero1 .eyebrow, #hero1 .h1 .w', { opacity: 0, y: 34 });
+gsap.set('#hero6 .h1 .w', { opacity: 0, y: 34 });
+gsap.set('.cap .w', { opacity: 0, y: 14 });
+gsap.set('#cam', { x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: 0 });
+gsap.set('#dlg', { scale: 0.94, y: 16 });
+gsap.set('#toast', { y: -14 });
+gsap.set('#row0 .bar', { scaleX: 0 });
+gsap.set('#banner', { y: -52 });
+gsap.set('#c-cd, #c-inv, #c-sub, #c-bal, #c-unp, #c-am, #c-led', { z: 0 });
+
+/* cursor anchors: targets inside the dialog are measured at their resting layout (offsets ignore
+   transforms), so the cursor never follows a panel while it scales in (pure function of time). */
+const UI = $('#ui');
+const ANCH = [['hot-phone', '#in-phone'], ['hot-save', '#btn-save']].map(([id, sel]) => {
+  UI.insertAdjacentHTML('beforeend', `<i class="hot" id="${id}"></i>`); return [$('#' + id), $(sel)];
+});
+const placeAnchors = () => ANCH.forEach(([h, el]) => {
+  let x = 0, y = 0, e = el;
+  while (e && e !== UI) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  Object.assign(h.style, { left: x + 'px', top: y + 'px', width: el.offsetWidth + 'px', height: el.offsetHeight + 'px' });
+});
+
+/* render-tree windows: layers exist only while they are used */
+const WINDOWS = [['#doc', 0, 3.0], ['#hero1', 0, 2.9], ['#app', 2.8, 42.95],
+  ['#hero6', 43.05, 47.1], ['#endcard', 46.87, DUR], ['#endglow', 46.87, DUR], ['#endline', 47.0, DUR]];
+WINDOWS.forEach(([sel, a, b]) => { gsap.set(sel, { display: 'none' }); tl.set(sel, { display: 'block' }, a); if (b < DUR) tl.set(sel, { display: 'none' }, b); });
+tl.set('#doc', { display: 'block' }, 42.95); tl.set('#doc', { display: 'none' }, 47.2);
+gsap.set('#doc, #hero1', { display: 'block' });
+
+/* ambient life (whole film) */
+tl.fromTo('#amb1', { x: 0, y: 0 }, { x: -260, y: 90, duration: DUR, ease: 'sine.inOut' }, 0);
+tl.fromTo('#amb2', { x: 0, y: 0 }, { x: 220, y: -60, duration: DUR, ease: 'sine.inOut' }, 0);
+tl.fromTo('#amb3', { x: 0, opacity: 0.6 }, { x: 380, opacity: 1, duration: DUR, ease: 'sine.inOut' }, 0);
+tl.fromTo('#beam1', { x: -120, rotation: 24 }, { x: 300, rotation: 20, duration: DUR, ease: 'none' }, 0);
+tl.fromTo('#beam2', { x: -60, rotation: 24 }, { x: 220, rotation: 21, duration: DUR, ease: 'none' }, 0);
+tl.fromTo('#bgmark', { rotation: -6, scale: 1, transformOrigin: '50% 50%' }, { rotation: 9, scale: 1.08, duration: DUR, ease: 'none' }, 0);
+
+/* ============ SCENE 01 · 0.0–2.9 · layered customer profile + headline ============ */
+tl.to('#doc', { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.05);
+tl.to('#doc', { z: 0, rotationY: -8, rotationX: 5, duration: 1.5, ease: 'expo.out' }, 0.05);
+tl.to('#doc .back1', { z: -60, x: 26, y: 20, duration: 1.2, ease: 'power3.out' }, 0.35);
+tl.to('#doc .back2', { z: -120, x: 52, y: 40, duration: 1.2, ease: 'power3.out' }, 0.42);
+tl.fromTo('#chip-status', { opacity: 0, z: 0 }, { opacity: 1, z: 90, duration: 0.9, ease: 'power3.out' }, 0.55);
+tl.fromTo('#chip-kpi', { opacity: 0, z: 0, x: -40, rotation: -3 }, { opacity: 1, z: 120, x: 0, rotation: -3, duration: 1.0, ease: 'power3.out' }, 0.65);
+tl.fromTo('#chip-360', { opacity: 0, z: 0 }, { opacity: 1, z: 150, duration: 1.0, ease: 'power3.out' }, 0.8);
+tl.to('#chip-kpi', { x: 26, y: -10, rotation: -1, duration: 1.4, ease: 'sine.inOut' }, 1.0);
+tl.to('#doc .gloss', { opacity: 1, duration: 0.5 }, 0.6);
+tl.fromTo('#doc .gloss', { x: -260 }, { x: 260, duration: 1.6, ease: 'power2.inOut' }, 0.4);
+tl.to('#cam', { x: -24, scale: 1.035, duration: 2.6, ease: 'sine.inOut' }, 0);
+tl.to('#doc', { rotationY: -5, duration: 1.5, ease: 'sine.inOut' }, 0.6);
+tl.to('#h1-eyebrow', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.25);
+tl.fromTo('#hero1 .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 0.35);
+tl.fromTo('#oneview .blk', { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: 'power3.inOut' }, 0.82);
+tl.to('#oneview .txt', { clipPath: 'inset(0 0% 0 0)', duration: 0.42, ease: 'power3.out' }, 1.02);
+tl.fromTo('#oneview', { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, 0.95);
+
+/* ============ SCENE 02 · 2.2–8.6 · sheet → window, Customer list, search ============ */
+tl.to('#hero1 .eyebrow, #hero1 .h1 .w, #oneview', { opacity: 0, y: -30, duration: 0.42, stagger: 0.04, ease: 'power2.in' }, 2.22);
+tl.to('#chip-kpi, #chip-status, #chip-360', { z: 0, opacity: 0, duration: 0.32, ease: 'power2.in' }, 2.26);
+tl.to('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0, duration: 0.36, ease: 'power2.in' }, 2.3);
+tl.to('#doc', { x: 0, y: 0, z: 0, rotationY: -4, rotationX: 4, duration: 0.55, ease: 'power3.inOut' }, 2.32);
+tl.to('#cam', { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power2.inOut' }, 2.5);
+tl.to('#doc .paper-in, #doc .gloss', { opacity: 0, duration: 0.24, ease: 'power1.in' }, 2.6);
+tl.to('#doc .paper', { boxShadow: '0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)', duration: 0.24 }, 2.6);
+// the window appears between two identical white frames, then the cover fades: no dark dip
+tl.set('#app .win-bg, #ui-clip, #app .win-cover', { opacity: 1 }, 2.87);
+tl.set('#doc', { opacity: 0 }, 2.87);
+tl.fromTo('#app', { clipPath: 'inset(90px 610px 90px 610px round 22px)' }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: 0.62, ease: 'power2.inOut', immediateRender: false }, 2.87);
+tl.set('#app', { clipPath: 'none' }, 3.495);
+tl.to('#app .win-cover', { opacity: 0, duration: 0.38, ease: 'power1.inOut' }, 3.06);
+tl.fromTo('#app .win-shadow, #app .win-glow', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out', immediateRender: false }, 3.46);
+tl.to('#app', { rotationY: -2.5, rotationX: 3, duration: 2.2, ease: 'sine.inOut' }, 3.25);
+tl.fromTo('#app .win-gloss', { x: -600 }, { x: 600, duration: 1.2, ease: 'power2.inOut' }, 3.2);
+tl.fromTo('#app .win-gloss', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out', immediateRender: false }, 3.2);
+tl.to('#app .win-gloss', { opacity: 0, duration: 0.3 }, 4.1);
+tl.fromTo('#lp', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', immediateRender: false }, 3.3);
+tl.fromTo('.lrow', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power3.out', immediateRender: false }, 3.5);
+cam(F(1080, 560, 1.12), 3.4, 1.1);
+cam(F(900, 420, 1.34), 4.6, 1.0);
+// search focus + filter (typing itself is in updateScene)
+tl.to('#ls-fo', { opacity: 1, duration: 0.15 }, 5.62);
+tl.to('#ls-fo', { opacity: 0, duration: 0.3 }, 7.3);
+// the opened row lifts forward with an orange edge, the bar draws behind the name
+tl.to('#row0', { z: 40, duration: 0.5, ease: 'power3.out' }, 7.35);
+tl.to('#row0 .lift', { opacity: 1, duration: 0.4 }, 7.35);
+tl.to('#row0 .bar', { scaleX: 1, duration: 0.38, ease: 'power3.inOut' }, 7.7);
+tl.to('#row0-name', { color: '#ffffff', duration: 0.2 }, 7.85);
+tl.to('#row0', { scale: 0.99, duration: 0.08, ease: 'power2.out' }, 8.25);
+tl.to('#row0', { scale: 1, duration: 0.25, ease: 'power2.out' }, 8.33);
+cam(F(1080, 400, 1.42), 6.9, 1.3, 'sine.inOut');
+
+/* ============ SCENE 03 · 8.6–15.4 · the Customer View opens (360 overview) ============ */
+// screen hand-off: list fades fully out before the customer view fades in (no double exposure)
+cam(F(1100, 520, 1.12), 8.6, 1.0);
+tl.fromTo('#ov .cvc, #sm, #cv-id', { y: 14 }, { y: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out', immediateRender: false }, 8.86);
+cam(F(880, 330, 1.45), 10.0, 1.1);          // balance + unpaid count up
+cam(F(1220, 470, 1.25), 11.9, 1.2);         // account manager + customer details
+cam(F(1180, 500, 1.28), 13.1, 2.3, 'sine.inOut');
+
+/* ============ SCENE 04 · 15.4–21.0 · the profile separates into 2.5D layers ============ */
+cam(F(1210, 540, 1.16), 15.3, 1.0);
+tl.to('#app', { rotationY: 2.5, rotationX: 3.5, duration: 3.6, ease: 'sine.inOut' }, 15.4);
+tl.to('#c-bal, #c-unp, #c-am, #c-led, #sm', { opacity: 0.45, duration: 0.5 }, 15.6);
+tl.to('#c-cd', { z: 60, x: -8, duration: 0.7, ease: 'power3.out' }, 15.75);
+tl.to('#c-inv', { z: 110, x: 6, duration: 0.7, ease: 'power3.out' }, 15.9);
+tl.to('#c-sub', { z: 150, x: 10, duration: 0.8, ease: 'power3.out' }, 16.05);
+tl.to('#c-cd, #c-inv, #c-sub', { boxShadow: '0 30px 70px rgba(17,22,30,0.22)', duration: 0.6, stagger: 0.12 }, 15.75);
+tl.to('#hl-status', { opacity: 1, duration: 0.3 }, 16.5);
+tl.to('#hl-inv', { opacity: 1, duration: 0.3 }, 16.8);
+tl.to('#hl-sub', { opacity: 1, duration: 0.3 }, 17.1);
+tl.to('#hl-status, #hl-inv, #hl-sub', { opacity: 0, duration: 0.3 }, 20.0);
+tl.to('#c-cd, #c-inv, #c-sub', { z: 0, x: 0, duration: 0.55, ease: 'power3.inOut' }, 20.05);
+tl.to('#c-cd, #c-inv, #c-sub', { boxShadow: '0 2px 3px rgba(20,37,59,0.02)', duration: 0.5 }, 20.05);
+tl.to('#c-bal, #c-unp, #c-am, #c-led, #sm', { opacity: 1, duration: 0.45 }, 20.1);
+tl.to('#app', { rotationY: -2, rotationX: 3, duration: 1.0, ease: 'power2.inOut' }, 19.9);
+
+/* ============ SCENE 05 · 21.0–29.6 · section tabs ============ */
+cam(F(1078, 372, 1.45), 20.6, 1.0);
+tl.to('#hl-sinv', { opacity: 1, duration: 0.3 }, 24.0); tl.to('#hl-sinv', { opacity: 0, duration: 0.3 }, 25.2);
+tl.to('#hl-sord', { opacity: 1, duration: 0.3 }, 25.95); tl.to('#hl-sord', { opacity: 0, duration: 0.3 }, 27.1);
+cam(F(1082, 366, 1.47), 21.6, 7.6, 'sine.inOut');
+
+/* ============ SCENE 06 · 29.6–36.2 · edit customer details ============ */
+cam(F(900, 460, 1.3), 29.9, 1.0);
+tl.to('#btn-edit', { scale: 0.94, duration: 0.08 }, 31.0); tl.to('#btn-edit', { scale: 1, duration: 0.2 }, 31.08);
+tl.to('#scrim', { opacity: 1, duration: 0.3 }, 31.05);
+tl.to('#dlg', { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: 'power3.out' }, 31.05);
+cam(F(960, 470, 1.32), 31.1, 0.9);
+tl.to('#ph-fo', { opacity: 1, duration: 0.15 }, 32.32);
+tl.to('#btn-save', { scale: 0.96, duration: 0.08 }, 34.0); tl.to('#btn-save', { scale: 1, duration: 0.2 }, 34.08);
+tl.to('#dlg', { opacity: 0, scale: 0.97, duration: 0.22, ease: 'power2.in' }, 34.08);
+tl.to('#scrim', { opacity: 0, duration: 0.3 }, 34.1);
+tl.to('#toast', { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 34.2);
+tl.to('#toast', { opacity: 0, y: -8, duration: 0.25, ease: 'power2.in' }, 36.0);
+tl.to('#hl-phone', { opacity: 1, duration: 0.3 }, 34.35); tl.to('#hl-phone', { opacity: 0, duration: 0.4 }, 35.8);
+cam(F(980, 420, 1.2), 34.1, 0.9);
+
+/* ============ SCENE 07 · 36.2–42.6 · open the customer workspace ============ */
+cam(F(1560, 200, 1.42), 36.0, 0.9);
+tl.to('#btn-ws', { scale: 0.96, duration: 0.08 }, 37.0); tl.to('#btn-ws', { scale: 1, duration: 0.25, ease: 'back.out(2)' }, 37.08);
+tl.to('#banner', { y: 0, duration: 0.45, ease: 'power3.out' }, 37.25);
+tl.fromTo('#scr-ws .kpi, #w-rev, #w-ren, #w-att', { y: 14 }, { y: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out', immediateRender: false }, 37.2);
+cam(F(1080, 520, 1.12), 37.15, 1.0);
+cam(F(1080, 440, 1.3), 38.4, 1.1);
+cam(F(1080, 470, 1.33), 39.5, 2.8, 'sine.inOut');
+
+/* captions (never overlapping in time, bottom-left) */
+const cap = (id, a, b, hl) => {
+  tl.to(id, { opacity: 1, duration: 0.35, ease: 'power2.out' }, a);
+  tl.to(id + ' .w', { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power3.out' }, a + 0.04);
+  tl.to(hl, { color: '#F06023', textShadow: '0 0 18px rgba(240,96,35,0.35)', duration: 0.35 }, a + 0.5);
+  tl.fromTo(hl, { scale: 1 }, { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, a + 0.5);
+  tl.to(id, { opacity: 0, y: 10, duration: 0.3, ease: 'power2.in' }, b);
+};
+cap('#cap1', 3.4, 8.3, '#cap1-hl');
+cap('#cap2', 9.2, 15.0, '#cap2-hl');
+cap('#cap3', 15.8, 20.6, '#cap3-hl');
+cap('#cap4', 21.2, 29.3, '#cap4-hl');
+cap('#cap5', 30.0, 35.8, '#cap5-hl');
+cap('#cap6', 37.6, 42.2, '#cap6-hl');
+
+/* ============ SCENE 08 · 42.6–51.0 · the profile floats, logo ============ */
+tl.to('#app', { z: -700, opacity: 0, duration: 0.32, ease: 'power2.in' }, 42.6);   // fully gone at 42.92, the sheet starts at 43.01: no double exposure
+tl.to('#cam', { x: 0, y: 0, scale: 1, rotationY: 0, duration: 0.9, ease: 'power3.inOut' }, 42.6);
+tl.to('#cam', { rotationY: 4, z: 40, duration: 5.6, ease: 'sine.inOut' }, 43.45);
+tl.set('#doc .paper-in, #doc .gloss', { opacity: 1 }, 42.95);
+tl.set('#doc .paper', { boxShadow: '0 40px 90px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.25)' }, 42.95);
+tl.set('#doc', { x: 420, y: -20, z: -520, rotationY: -16, rotationX: 7, opacity: 0 }, 42.95);
+tl.set('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0 }, 42.95);
+tl.to('#doc', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 43.01);
+tl.to('#doc', { z: 0, rotationY: -7, rotationX: 5, duration: 0.9, ease: 'expo.out' }, 43.13);
+tl.to('#doc .back1', { opacity: 0.55, z: -60, x: 26, y: 20, duration: 0.8, ease: 'power3.out' }, 43.25);
+tl.to('#doc .back2', { opacity: 0.3, z: -120, x: 52, y: 40, duration: 0.8, ease: 'power3.out' }, 43.35);
+tl.fromTo('#chip-ws', { opacity: 0, z: 0 }, { opacity: 1, z: 120, duration: 0.7, ease: 'power3.out', immediateRender: false }, 43.27);
+tl.fromTo('#check', { opacity: 0, scale: 0.6, z: 0 }, { opacity: 1, scale: 1, z: 190, duration: 0.5, ease: 'back.out(1.8)' }, 43.2);
+tl.to('#check-path', { strokeDashoffset: 0, duration: 0.4, ease: 'power2.inOut' }, 43.3);
+tl.fromTo('#doc .gloss', { x: -260 }, { x: 260, duration: 0.9, ease: 'power2.inOut', immediateRender: false }, 43.15);
+tl.fromTo('#hero6 .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, stagger: 0.09, ease: 'power3.out' }, 43.1);
+tl.to('#eff span', { color: '#F06023', duration: 0.25, stagger: 0.03, ease: 'power1.out' }, 43.55);
+tl.fromTo('#eff span', { y: 0 }, { y: -6, duration: 0.18, stagger: 0.03, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 43.55);
+tl.to('#eff', { textShadow: '0 0 26px rgba(240,96,35,0.35)', duration: 0.4 }, 43.75);
+tl.to('#doc', { rotationY: -4, y: -12, duration: 2.8, ease: 'sine.inOut' }, 43.9);   // held ~3.6 s so the line can be read
+tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.4, ease: 'power2.inOut' }, 46.75);
+tl.to('#hero6 .h1 .w', { opacity: 0, y: -24, duration: 0.36, stagger: 0.05, ease: 'power2.in' }, 46.67);
+tl.to('#endglow', { opacity: 1, duration: 0.6 }, 46.89);
+tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out' }, 46.92);
+tl.fromTo('#endline .w', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 47.05);
+tl.fromTo('#sweep', { x: 0 }, { x: 1120, duration: 0.75, ease: 'power2.inOut' }, 47.37);
+tl.to('#endcard', { scale: 1.03, duration: 3.6, ease: 'sine.out' }, 47.47);
+tl.set({}, {}, DUR);   // exact 51.000 s
+
+/* ============================================================
+   UI STATE — a pure function of time (seek-safe, no hidden state).
+   ============================================================ */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const ease3 = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const out3 = t => 1 - Math.pow(1 - clamp(t), 3);
+const win = (t, a, b) => clamp((t - a) / (b - a));
+const env = (t, a, b, c, d) => smooth(win(t, a, b)) * (1 - smooth(win(t, c, d)));
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// swap two stacked layers at time T: the old one fades out fully before the new one fades in (no double exposure)
+const swap = (t, A, B, T, h = 0.14) => { A.style.opacity = (1 - smooth(win(t, T - h, T))).toFixed(3); B.style.opacity = smooth(win(t, T, T + h)).toFixed(3); };
+// a layer that is shown between two swap times
+const span = (t, a, b, h = 0.14) => (smooth(win(t, a, a + h)) * (1 - smooth(win(t, b - h, b)))).toFixed(3);
+
+const T = {
+  search: [5.8, 0.1],             // typing start, seconds per key
+  filter: 6.85,                   // other rows leave
+  toCust: 8.75,                   // list → customer view
+  count0: 9.3, count1: 10.3,      // balance + unpaid count up
+  sec: [[21.6, 1], [23.5, 2], [25.4, 3], [27.3, 6], [29.9, 0]],   // section clicks [time, index]
+  phoneClick: 32.3, bs: [32.55, 0.075], typ: [32.9, 0.09],        // backspace 4, type 4
+  save: 34.15,                    // phone value on the card swaps
+  toWs: 37.15,                    // customer view → workspace
+  ws0: 37.5, ws1: 38.5,           // workspace KPIs count up
+};
+const SEARCH = 'Lakeshore';
+const scrList = $('#scr-list'), scrCust = $('#scr-cust'), scrWs = $('#scr-ws');
+const ROWS = $$('.lrow');
+const SECP = { 1: $('#s-sub'), 2: $('#s-inv'), 3: $('#s-ord'), 6: $('#s-led') };
+const caret = '<i class="caret"></i>';
+
+function updateScene(t) {
+  // screens
+  scrList.style.opacity = (1 - smooth(win(t, T.toCust - 0.14, T.toCust))).toFixed(3);
+  scrCust.style.opacity = span(t, T.toCust, T.toWs);
+  scrWs.style.opacity = smooth(win(t, T.toWs, T.toWs + 0.14)).toFixed(3);
+  scrList.style.visibility = t < T.toCust + 0.01 ? 'visible' : 'hidden';
+  scrCust.style.visibility = t > T.toCust - 0.01 && t < T.toWs + 0.01 ? 'visible' : 'hidden';
+  scrWs.style.visibility = t > T.toWs - 0.01 ? 'visible' : 'hidden';
+  swap(t, $('#rail-a'), $('#rail-b'), T.toWs);
+  // breadcrumbs + organisation scope
+  $('#cr-a').style.opacity = (1 - smooth(win(t, T.toCust - 0.14, T.toCust))).toFixed(3);
+  $('#cr-b').style.opacity = span(t, T.toCust, T.toWs);
+  $('#cr-c').style.opacity = smooth(win(t, T.toWs, T.toWs + 0.14)).toFixed(3);
+  swap(t, $('#og-a'), $('#og-b'), T.toWs);
+
+  // search: the placeholder leaves on the same frame the first letter lands (no empty frame)
+  const nS = clamp(Math.floor((t - T.search[0]) / T.search[1]) + 1, 0, SEARCH.length);
+  const focused = t >= 5.62 && t < 7.3;
+  const blink = Math.floor((t - 5.62) / 0.5) % 2 === 0 || (nS > 0 && nS < SEARCH.length);
+  $('#ls-ph').style.opacity = nS ? 0 : 1;
+  $('#ls-tx').innerHTML = SEARCH.slice(0, nS) + (focused && blink ? caret : '');
+  if (!nS) $('#ls-tx').style.left = '0px';
+  ROWS.forEach((r, i) => { if (i) r.style.opacity = (1 - smooth(win(t, T.filter, T.filter + 0.2))).toFixed(3); });
+  swap(t, $('#lf-a'), $('#lf-b'), T.filter + 0.1);
+  $('#pg2').style.opacity = (1 - 0.6 * smooth(win(t, T.filter, T.filter + 0.2))).toFixed(3);
+
+  // customer view: count up
+  const u0 = ease3(win(t, T.count0, T.count1));
+  $('#v-bal').textContent = money(440 * u0);
+  $('#v-unp').textContent = String(Math.round(1 * u0));
+
+  // section tabs: highlight follows the active section; panels cross-fade (old out, then new in)
+  let act = 0; const marks = [[0, 0], ...T.sec];
+  for (const [ts, i] of marks) if (t >= ts + 0.06) act = i;
+  for (let i = 0; i < 7; i++) {
+    let o = 0;
+    for (let k = 0; k < marks.length; k++) {
+      const [a, idx] = marks[k], b = k + 1 < marks.length ? marks[k + 1][0] : 999;
+      if (idx === i) o = Math.max(o, +span(t, a + 0.06, b + 0.06, 0.12));
+    }
+    $('#smh' + i).style.opacity = o.toFixed(3);
+    $('#smi' + i).style.color = o > 0.5 ? '#9b370d' : '#38414f';
+    $('#smi' + i).style.fontWeight = o > 0.5 ? 650 : 500;
+  }
+  // content: Overview until the first section click, then one section card at a time, back to Overview
+  const ovO = 1 - smooth(win(t, T.sec[0][0] + 0.06 - 0.14, T.sec[0][0] + 0.06)) + smooth(win(t, T.sec[4][0] + 0.06, T.sec[4][0] + 0.2));
+  $('#ov').style.opacity = clamp(ovO).toFixed(3);
+  for (let k = 0; k < 4; k++) { const [a, idx] = T.sec[k], b = T.sec[k + 1][0]; SECP[idx].style.opacity = span(t, a + 0.06, b + 0.06); SECP[idx].style.visibility = t > a && t < b + 0.3 ? 'visible' : 'hidden'; }
+
+  // edit dialog: caret at the end, delete "0100", type "0142" (never an empty field)
+  const nb = clamp(Math.floor((t - T.bs[0]) / T.bs[1]) + 1, 0, 4), nt = clamp(Math.floor((t - T.typ[0]) / T.typ[1]) + 1, 0, 4);
+  const base = '(312) 555-', ph = t < T.typ[0] ? base + '0100'.slice(0, 4 - nb) : base + '0142'.slice(0, nt);
+  const pf = t >= T.phoneClick && t < 34.1, pb = Math.floor((t - T.phoneClick) / 0.5) % 2 === 0 || (t > T.bs[0] && t < T.typ[0] + 0.4);
+  $('#ph-tx').innerHTML = ph + (pf && pb ? caret : '');
+  $('#ph-fo').style.opacity = pf ? 1 : 0;
+  swap(t, $('#ph-a'), $('#ph-b'), T.save, 0.12);
+
+  // workspace: KPIs count up for this one customer, renewal bar grows
+  const uw = ease3(win(t, T.ws0, T.ws1));
+  $('#wv1').textContent = money(440 * uw); $('#wv2').textContent = String(Math.round(uw));
+  $('#wv3').textContent = String(Math.round(uw)); $('#wv4').textContent = (24 * uw).toFixed(1) + '%';
+  $('#w-rb').style.width = (100 * out3(win(t, T.ws0 + 0.1, T.ws1 + 0.2))).toFixed(2) + '%';
+  $('#w-rn').textContent = Math.round(uw) + ' renewals';
+}
+
+/* ============================================================
+   PREMIUM CURSOR — same engine as the earlier films. It reads the live
+   (3D-projected) position of real UI elements each frame, so it stays
+   glued to them through camera moves, parallax and layout changes.
+   ============================================================ */
+const W = 1920, world = $('#world');
+const CURSOR_SVG = `<svg width="34" height="40" viewBox="0 0 34 40"><defs>
+ <linearGradient id="cf" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#FF8C55"/><stop offset=".42" stop-color="#F06023"/><stop offset="1" stop-color="#C9480F"/></linearGradient>
+ <linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <path d="M3.6 3.4 L3.6 29.2 L10.2 23.1 L14.7 33.2 L19.6 31.1 L15.2 21.2 L24.3 21.2 Z" transform="translate(1.1 1.5)" fill="#8E330B" stroke="#8E330B" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M3.6 3.4 L3.6 29.2 L10.2 23.1 L14.7 33.2 L19.6 31.1 L15.2 21.2 L24.3 21.2 Z" fill="url(#cf)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+ <path d="M5.3 7.3 L5.3 24.6 L9.6 20.6 M5.3 7.3 L18.6 19.6" fill="none" stroke="url(#cs)" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+['#cursor', '#ghost1', '#ghost2'].forEach(s => $(s).innerHTML = CURSOR_SVG);
+const HOT = { x: 3.6, y: 3.4 };
+
+function spring(u, z = 0.86) {
+  u = clamp(u); const w = 7.2, wd = w * Math.sqrt(1 - z * z);
+  const f = s => 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + (z * w / wd) * Math.sin(wd * s));
+  return f(u) + (1 - f(1)) * smooth(u);
+}
+const travel = u => lerp(ease3(u), spring(u), 0.55);
+const bez = (a, b, c, d, t) => { const m = 1 - t; return { x: m*m*m*a.x + 3*m*m*t*b.x + 3*m*t*t*c.x + t*t*t*d.x, y: m*m*m*a.y + 3*m*m*t*b.y + 3*m*t*t*c.y + t*t*t*d.y }; };
+function live(key) {
+  const g = TG[key]; if (g.fixed) return { ...g.fixed, w: 0, h: 0, cx: g.fixed.x, cy: g.fixed.y };
+  const el = document.querySelector(g.sel); if (!el) return null;
+  const r = el.getBoundingClientRect(), wr = world.getBoundingClientRect(), k = wr.width / W;
+  if (!r.width) return null;
+  return { x: (r.left - wr.left + r.width * (g.ax ?? .5)) / k, y: (r.top - wr.top + r.height * (g.ay ?? .5)) / k, w: r.width / k, h: r.height / k, cx: (r.left - wr.left + r.width / 2) / k, cy: (r.top - wr.top + r.height / 2) / k };
+}
+const TG = {
+  start:  { fixed: { x: 1260, y: 760 } },
+  search: { sel: '#lsearch', ax: 0.36, ay: 0.58 },
+  row:    { sel: '#row0-name', ax: 0.45, ay: 0.62 },
+  bal:    { sel: '#v-bal', ax: 0.9, ay: 0.9 },
+  status: { sel: '#hl-status', ax: 0.82, ay: 0.62 },
+  sub:    { sel: '#smi1 .tx', ax: 0.4, ay: 0.6 },
+  inv:    { sel: '#smi2 .tx', ax: 0.4, ay: 0.6 },
+  ord:    { sel: '#smi3 .tx', ax: 0.4, ay: 0.6 },
+  led:    { sel: '#smi6 .tx', ax: 0.4, ay: 0.6 },
+  ov:     { sel: '#smi0 .tx', ax: 0.4, ay: 0.6 },
+  edit:   { sel: '#btn-edit', ax: 0.55, ay: 0.6 },
+  phone:  { sel: '#hot-phone', ax: 0.62, ay: 0.58 },
+  save:   { sel: '#hot-save', ax: 0.5, ay: 0.6 },
+  ws:     { sel: '#btn-ws', ax: 0.46, ay: 0.6 },
+  kpi:    { sel: '#wv1', ax: 0.85, ay: 0.95 },
+};
+// [start, end, from, to, arc]
+const MOVES = [
+  [4.85, 5.42, 'start', 'search', -0.12],
+  [7.15, 7.80, 'search', 'row', 0.10],
+  [9.60, 10.30, 'row', 'bal', -0.10],
+  [15.9, 16.55, 'bal', 'status', 0.12],
+  [20.75, 21.35, 'status', 'sub', -0.12],
+  [22.85, 23.30, 'sub', 'inv', 0.16],
+  [24.75, 25.20, 'inv', 'ord', 0.16],
+  [26.60, 27.10, 'ord', 'led', 0.16],
+  [29.15, 29.70, 'led', 'ov', -0.16],
+  [30.25, 30.85, 'ov', 'edit', 0.12],
+  [31.60, 32.12, 'edit', 'phone', -0.12],
+  [33.30, 33.85, 'phone', 'save', 0.12],
+  [36.10, 36.85, 'save', 'ws', -0.10],
+  [38.70, 39.40, 'ws', 'kpi', 0.10],
+];
+const CLICKS = [[5.6, 'search'], [8.25, 'row'], [21.6, 'sub'], [23.5, 'inv'], [25.4, 'ord'], [27.3, 'led'], [29.9, 'ov'], [31.0, 'edit'], [32.3, 'phone'], [34.0, 'save'], [37.0, 'ws']];
+const HOVERS = [[5.15, 5.75, 'search'], [7.55, 8.5, 'row'], [16.3, 19.6, 'status'], [21.1, 21.7, 'sub'], [23.05, 23.6, 'inv'], [24.95, 25.5, 'ord'], [26.85, 27.4, 'led'], [29.45, 30.0, 'ov'], [30.6, 31.1, 'edit'], [33.6, 34.1, 'save'], [36.6, 37.1, 'ws']];
+
+function cursorAt(t, endpoints) {
+  let act = null, last = null;
+  for (const m of MOVES) { if (t >= m[0] && t <= m[1]) act = m; if (t > m[1]) last = m; }
+  if (!act) return endpoints(last ? last[3] : 'start');
+  const S = endpoints(act[2]), E = endpoints(act[3]);
+  const u = win(t, act[0], act[1]), k = travel(u);
+  const dx = E.x - S.x, dy = E.y - S.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, arc = act[4] * len;
+  const c1 = { x: S.x + dx * .28 + nx * arc, y: S.y + dy * .28 + ny * arc }, c2 = { x: S.x + dx * .78 + nx * arc * .45, y: S.y + dy * .78 + ny * arc * .45 };
+  let p = k <= 1 ? bez(S, c1, c2, E, k) : { x: E.x + dx / len * (k - 1) * Math.min(len, 500), y: E.y + dy / len * (k - 1) * Math.min(len, 500) };
+  const d = Math.hypot(E.x - p.x, E.y - p.y), mg = (1 - smooth(d / 90)) * 0.42 * smooth(win(u, .55, .9));
+  return { x: lerp(p.x, E.x, mg), y: lerp(p.y, E.y, mg) };
+}
+
+const grid = $('#grid');
+const cur = $('#cursor'), ghosts = [$('#ghost1'), $('#ghost2')], hg = $('#hglow');
+const rings = [$('#ring1'), $('#ring2')], core = $('#core');
+function updateFx() {
+  const t = tl.time(), cache = {};
+  updateScene(t); placeAnchors();
+  const gx = gsap.getProperty('#cam', 'x'), gy = gsap.getProperty('#cam', 'y'), gs = gsap.getProperty('#cam', 'scale');
+  grid.style.transform = `translate(${(gx * .35).toFixed(2)}px,${(gy * .35).toFixed(2)}px) scale(${(1 + (gs - 1) * .35).toFixed(4)})`;
+  const ep = key => cache[key] || (cache[key] = live(key) || { x: 1260, y: 760, w: 0, h: 0, cx: 1260, cy: 760 });
+  const p = cursorAt(t, ep);
+  const wb = document.querySelector('#app .win-bg').getBoundingClientRect(), k = world.getBoundingClientRect().width / W;
+  const mag = clamp((wb.width / k) / (1920 * APP.scale), 1, 2.4);
+  let press = 0;
+  for (const [ct] of CLICKS) { const u = (t - ct) / 0.2; if (u >= 0 && u <= 1) press = Math.max(press, u < .35 ? out3(u / .35) : 1 - ease3((u - .35) / .65)); }
+  const base = 1.08 * (1 + (mag - 1) * 0.2), sc = base * (1 - 0.15 * press);
+  const vis = smooth(win(t, 4.55, 4.8)) * (1 - smooth(win(t, 42.2, 42.5)));
+  const TR = (x, y, s) => `translate(${(x - HOT.x * s).toFixed(2)}px,${(y - HOT.y * s).toFixed(2)}px) scale(${s.toFixed(4)})`;
+  cur.style.transform = TR(p.x, p.y, sc); cur.style.opacity = vis;
+  cur.style.setProperty('--sh', (7 - 4 * press) + 'px'); cur.style.setProperty('--sb', (12 - 6 * press) + 'px');
+  const q = cursorAt(t - 1 / 60, ep), vx = (p.x - q.x) * 60, vy = (p.y - q.y) * 60, sp = Math.hypot(vx, vy);
+  const bl = clamp((sp - 500) / 2600);
+  ghosts.forEach((g, i) => { const b = (i + 1) * 0.008; g.style.transform = TR(p.x - vx * b, p.y - vy * b, sc); g.style.opacity = (bl * (i ? .12 : .22) * vis).toFixed(3); });
+  // magnetic hover glow
+  let best = null;
+  for (const [a, b, key] of HOVERS) { const v = env(t, a, a + .25, b - .2, b); if (v > (best ? best.v : 0.001)) best = { v, key }; }
+  if (best) { const r = ep(best.key), s = Math.min(240, Math.max(r.w, r.h) * 1.3 + 60); hg.style.width = hg.style.height = s + 'px'; hg.style.transform = `translate(${(r.cx - s / 2).toFixed(1)}px,${(r.cy - s / 2).toFixed(1)}px)`; hg.style.opacity = (0.9 * best.v * vis).toFixed(3); }
+  else hg.style.opacity = 0;
+  // click ripples
+  let rp = null;
+  for (const [ct, key] of CLICKS) if (t >= ct && t - ct < 0.8) rp = { age: t - ct, key };
+  if (rp) {
+    const c = ep(rp.key);
+    rings.forEach((r, i) => { const u = clamp((rp.age - i * .09) / (.55 + i * .08)); const e = out3(u), rad = (7 + (i ? 42 : 30) * e) * base;
+      r.style.width = r.style.height = rad * 2 + 'px'; r.style.transform = `translate(${(c.x - rad).toFixed(1)}px,${(c.y - rad).toFixed(1)}px)`;
+      r.style.borderWidth = ((i ? 1.6 : 2.2) * (1 - .5 * e) * base).toFixed(2) + 'px'; r.style.opacity = u > 0 ? ((i ? .5 : .78) * (1 - smooth(u))).toFixed(3) : 0; });
+    const cu = 1 - smooth(rp.age / .22), cr = 10 * base * (.6 + .4 * out3(rp.age / .22));
+    core.style.width = core.style.height = cr * 2 + 'px'; core.style.transform = `translate(${(c.x - cr).toFixed(1)}px,${(c.y - cr).toFixed(1)}px)`; core.style.opacity = (0.18 * cu).toFixed(3);
+  } else { rings.forEach(r => r.style.opacity = 0); core.style.opacity = 0; }
+}
+tl.eventCallback('onUpdate', updateFx);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+tl.seek(0); updateFx();
+})();
+</script>
+</body>
+</html>

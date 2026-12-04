@@ -1,0 +1,10 @@
+node_modules/
+.hyperframes/
+renders/*.mp4
+renders/work-*/
+racknap-customer360-demo/.hyperframes/
+racknap-customer360-demo/renders/work-*/
+racknap-customer360-demo/renders/.*hf-transaction*/
+racknap-customer360-demo/renders/*.mp4
+!racknap-customer360-demo/renders/racknap-customer360-demo-4k.mp4
+racknap-customer360-demo/renders/log-*.txt
