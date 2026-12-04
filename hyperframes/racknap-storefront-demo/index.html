@@ -974,10 +974,10 @@ tl.to('#drawer', { x: 560, duration: 0.42, ease: 'power3.in' }, 11.0);
 tl.to('#scrim', { opacity: 0, duration: 0.3 }, 11.1);
 cam(F(1010, 560, 1.16), 11.0, 0.9);
 press('#cb1', 12.15); press('#cb2', 13.0); press('#cb3', 13.85);
-cam(F(960, 640, 1.08), 14.5, 1.3, 'sine.inOut');
+cam(F(960, 640, 1.08), 14.5, 0.9, 'sine.inOut');
 
 /* ============ SCENE 03 · 15.6–25.8 · one catalog, every SKU ============ */
-cam(F(560, 430, 1.22), 15.45, 0.8);
+cam(F(560, 430, 1.22), 15.42, 0.83, 'power2.inOut');
 press('#ri-cat', 16.25, 0.97);
 cam(F(1010, 440, 1.2), 16.55, 0.9);
 press('#btn-sync', 17.6);
@@ -1000,7 +1000,7 @@ cam(F(560, 520, 1.22), 33.95, 0.75);
 press('#ri-sto', 34.7, 0.97);
 cam(F(700, 520, 1.3), 35.0, 0.9);
 press('#sw1', 38.4, 0.9); press('#btn-verify', 39.3);
-cam(F(1200, 520, 1.16), 39.9, 1.0);
+cam(F(1200, 520, 1.16), 39.7, 1.5, 'power2.inOut');
 press('#btn-pub', 41.4);
 tl.to('#toast3', { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 41.5);
 tl.to('#toast3', { opacity: 0, y: -8, duration: 0.25, ease: 'power2.in' }, 43.9);
@@ -1013,7 +1013,7 @@ tl.to('#app', { rotationY: -2, rotationX: 2.6, duration: 1.4, ease: 'sine.inOut'
 cam(F(780, 640, 1.14), 46.2, 0.9);
 cam(F(1290, 640, 1.2), 50.6, 0.9);
 press('#checkout', 51.95, 0.97);
-cam(F(1120, 600, 1.1), 53.4, 2.2, 'sine.inOut');
+cam(F(1120, 600, 1.1), 53.4, 2.1, 'sine.inOut');
 
 /* ============ SCENE 07 · 55.6–64.4 · fan-out provisioning, one invoice ============ */
 cam(F(960, 560, 1.06), 55.55, 0.55, 'power2.inOut');

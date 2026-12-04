@@ -39,6 +39,7 @@ Azure plan $850 × 1.12 = $952.00, Acronis Cyber Protect Cloud $9 × 1.35 = $12.
 | One-frame dark dip at the sheet → window hand-off | The window appears between two identical white frames, then the cover fades. |
 | UI overhanging the window edge | The drawer, scrim, toasts and flying cart chips sit inside `#ui-clip`, clipped to the window's rounded rect. |
 | Cursor drifting with a panel that slides away | Targets in the drawer and cart are anchored to their resting layout and re-measured every frame (pure function of time, seek-safe). |
+| Camera moves overlapping and fighting each other | Every `cam()` move ends before the next one starts (checked by script); long pans use gentler easing. |
 | Non-deterministic capture | `chrome-headless-shell` BeginFrame capture. All UI state (counters, progress bars, slider, typing, cart, flying chips) is a pure function of time (`updateScene(t)`), with no `Math.random`/`Date`. |
 | Empty frame while typing | The storefront name field shows a caret and placeholder up to the first keystroke; the preview updates per character. |
 | Captions covering what the cursor uses | Captions sit bottom-left, never over a clicked control, and never overlap in time. |
@@ -46,7 +47,7 @@ Azure plan $850 × 1.12 = $952.00, Acronis Cyber Protect Cloud $9 × 1.35 = $12.
 | UI too small to read | Live HTML at 15 px base; the camera works at 1.3–1.6× during each action. |
 | End card off-centre / closing line too short | Logo centred with the line beneath; closing headline ~3.6 s, end card ~4 s. |
 | Fonts falling back at render time | Monospace text uses JetBrains Mono. |
-| Repo file-size limit | Rendered at 16 Mbps so each 4K file stays under GitHub's 100 MB limit. |
+| Repo file-size limit | 73 s is longer than the earlier films, so it renders at 10 Mbps to keep each 4K file under GitHub’s 100 MB limit. |
 
 QA: `npm run check` (0 errors), key-frame snapshots, and `python3 tools/scan-flicker.py renders/racknap-storefront-demo-4k.mp4`.
 
@@ -58,9 +59,9 @@ npm run audio                 # regenerate the score + SFX (tools/make-audio.cjs
 npx hyperframes preview       # scrub the timeline in HyperFrames Studio
 npm run check
 export PRODUCER_HEADLESS_SHELL_PATH=/path/to/chrome-headless-shell
-npx hyperframes render -q delivery --video-bitrate 16M -o renders/racknap-storefront-demo-4k.mp4
-npx hyperframes render -q delivery --video-bitrate 16M --variables '{"theme":"light"}' -o renders/racknap-storefront-demo-4k-light.mp4
-npx hyperframes render -q delivery --video-bitrate 16M --variables '{"theme":"dark"}' -o renders/racknap-storefront-demo-4k-dark.mp4
+npx hyperframes render -q delivery --video-bitrate 10M -o renders/racknap-storefront-demo-4k.mp4
+npx hyperframes render -q delivery --video-bitrate 10M --variables '{"theme":"light"}' -o renders/racknap-storefront-demo-4k-light.mp4
+npx hyperframes render -q delivery --video-bitrate 10M --variables '{"theme":"dark"}' -o renders/racknap-storefront-demo-4k-dark.mp4
 python3 tools/scan-flicker.py renders/racknap-storefront-demo-4k.mp4
 ```
 
