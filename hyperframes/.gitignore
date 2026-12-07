@@ -18,3 +18,11 @@ racknap-dashboard-metrics-demo-b/renders/*.mp4
 !racknap-dashboard-metrics-demo-b/renders/racknap-dashboard-metrics-demo-b-4k-light.mp4
 !racknap-dashboard-metrics-demo-b/renders/racknap-dashboard-metrics-demo-b-4k-dark.mp4
 racknap-dashboard-metrics-demo-b/renders/log-*.txt
+racknap-dashboard-metrics-demo-c/.hyperframes/
+racknap-dashboard-metrics-demo-c/renders/work-*/
+racknap-dashboard-metrics-demo-c/renders/.*hf-transaction*/
+racknap-dashboard-metrics-demo-c/renders/*.mp4
+!racknap-dashboard-metrics-demo-c/renders/racknap-dashboard-metrics-demo-c-4k.mp4
+!racknap-dashboard-metrics-demo-c/renders/racknap-dashboard-metrics-demo-c-4k-light.mp4
+!racknap-dashboard-metrics-demo-c/renders/racknap-dashboard-metrics-demo-c-4k-dark.mp4
+racknap-dashboard-metrics-demo-c/renders/log-*.txt
