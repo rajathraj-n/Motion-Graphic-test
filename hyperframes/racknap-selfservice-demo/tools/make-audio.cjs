@@ -1,5 +1,6 @@
 // Synthesises the film's original soundtrack + SFX (no third-party audio, deterministic).
-//   assets/audio/music.wav        120 BPM electronic corporate bed, exactly 68.0 s, 6 s intro, break before the MSP reveal (44-45 s), resolves on the logo at 62.3 s
+//   (music.wav is built from the supplied track by tools/make-music.sh; SYNTH_MUSIC=1 writes the old synth bed as music-synth.wav)
+//   assets/audio/music-synth.wav  120 BPM electronic corporate bed, exactly 68.0 s, 6 s intro, break before the MSP reveal (44-45 s), resolves on the logo at 62.3 s
 //   assets/audio/ui-click.wav     subtle digital UI click
 //   assets/audio/whoosh.wav       smooth digital whoosh (scene transitions)
 //   assets/audio/connect.wav      two-note blip (a billing ticket that never happened)
@@ -143,7 +144,8 @@ for (const [a, b, g] of [[0, START - 0.1, 0.022], [BRK0, BRK1, 0.05], [LOGO - 2,
   for (let i = 0; i < N; i++) { L[i] += rl[i]; R[i] += rr[i]; }
   for (let i = 0; i < N; i++) { const t = i / SR; const g = Math.min(1, t / 0.08) * (t > DUR - 1.1 ? Math.max(0, 1 - (t - (DUR - 1.1)) / 1.05) : 1); L[i] = Math.tanh(L[i] * g * 1.4) / 1.4; R[i] = Math.tanh(R[i] * g * 1.4) / 1.4; }
   normalize(L, R, -3);
-  writeWav('music.wav', L, R);
+  // the film now uses the supplied track (tools/make-music.sh → music.wav); keep the synth bed only on request
+  if (process.env.SYNTH_MUSIC) writeWav('music-synth.wav', L, R);
 }
 
 /* =========================== SFX =========================== */
