@@ -8,8 +8,9 @@ This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 6
 soundtrack. It uses the same stage (charcoal and orange), type, logo, premium cursor and end card as the storefront
 film, with a new layout:
 
-- a **lens zoom**: the window stays still while the UI inside it zooms;
-- a **story rail** on the right, with the four chapters and a live "tickets that never happened" counter.
+- a large, centred browser window that always shows **the whole page**, with no crop zooms;
+- a slim **progress bar** across the top showing the four steps, a "tickets avoided" counter, the customer question
+  just answered (struck through) and the payment status.
 
 | Version | File |
 |---|---|
@@ -20,8 +21,8 @@ film, with a new layout:
 | Scene | Time | What happens |
 |---|---|---|
 | 00 | 0–6 s | Six billing tickets pile into an MSP inbox ("Can you resend last month's invoice?", "How many licenses do we have?", "Where do I pay this invoice?" …). Headline "Every billing question becomes **a ticket.**" then "Let customers **serve themselves.**" A portal chip morphs into the browser window. |
-| 01 | 6–22 s | The customer's mailbox shows "Your November invoice is ready · $720.00", and they sign in to the portal. **Subscriptions**: 3 active, 60 licenses. The lens zooms onto a row; details show seats, price and renewal. On the rail, "How many licenses do we have?" is struck off. |
-| 02 | 22–33 s | **Invoices** → INV-2026-401 opens as a paper invoice. **Download PDF**: the file drops to the downloads shelf. "Can you resend the invoice?" and "Can we get that as a PDF?" are struck off the rail. |
+| 01 | 6–22 s | The customer's mailbox shows "Your November invoice is ready · $720.00", and they sign in to the portal. **Subscriptions**: 3 active, 60 licenses. Opening a row shows seats, price and renewal in a side panel. In the top bar, "How many licenses do we have?" is struck off. |
+| 02 | 22–33 s | **Invoices** → INV-2026-401 opens as a paper invoice. **Download PDF**: the file drops to the downloads shelf. "Can you resend the invoice?" and "Can we get that as a PDF?" are struck off in the top bar. |
 | 03 | 33–45 s | **Pay now**: a card or ACH sheet with autopay on. Paying $720.00 moves from processing to success, with a toast. "How do we pay you?" is struck off. Payment arrives **3 days early**. |
 | 04 | 45–57 s | The MSP's RackNap Easy view: INV-2026-401 moves from Open to **Paid** in the invoice list, receivables roll down by $720.00 and the activity feed fills in (viewed, downloaded, paid, receipt emailed). |
 | 05 | 57–62.6 s | The receipt RCPT-026401 floats with "Billing tickets avoided **4**", "Time to payment **3 days early**" and "In your ledger **Reconciled**", next to "Fewer tickets. **Faster payment.**" |
@@ -40,11 +41,14 @@ That is **$720.00**, used in the email, the invoice, the payment, the toast, the
 | Problem in an earlier film | How this one avoids it |
 |---|---|
 | Blinks and z-fighting between 3D layers | `transform-style: flat` everywhere. No `preserve-3d`. |
-| Double exposure when text or pages change | `stackAt()` fades the old layer out fully before the new one fades in: URL bar, pills, buttons, page swaps, rail states. |
+| Double exposure when text or pages change | `stackAt()` fades the old layer out fully before the new one fades in: URL bar, pills, buttons, page swaps, top-bar states. |
 | A dark dip for one frame at the sheet → window hand-off | The chip morphs (clip-path) into the window, which appears between two identical white frames. |
-| UI hanging over the window edge | The pay sheet, toast and downloads shelf are clipped inside the window. The lens zoom is clamped so the content edges never show. |
-| The cursor missing its targets | The cursor aims at live `getBoundingClientRect()` positions measured after layout, including through the zoom. |
-| Camera moves and zooms stacking up | Every zoom is logged, and a build-time check (`console.error`) fails if two of them overlap. |
+| UI hanging over the window edge | The pay sheet, toast and downloads shelf are clipped inside the window. |
+| Pages cropped by zooming in | No lens zooms: the window is enlarged (1.08×) and always shows the full page. |
+| A page blinking in, out and in again when it opens | Every entrance animation applies its start state from frame 0 and starts exactly at the page swap. |
+| Hover glow beside the cursor | The glow is centred on the exact point the cursor aims at. |
+| The cursor missing its targets | The cursor aims at live `getBoundingClientRect()` positions measured after layout, including through the window tilt. |
+| Camera moves stacking up | Every window move is logged, and a build-time check (`console.error`) fails if two of them overlap. |
 | Numbers that disagree between scenes | One data table drives every amount and count. |
 | Low-contrast small text | `hyperframes check` passes contrast on every sampled frame. |
 | Text or chips cut off at the frame edge | Outro chips are repositioned inside the safe area, and layout checks are clean. |

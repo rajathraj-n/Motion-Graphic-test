@@ -28,7 +28,7 @@
   --ink:#202b3b;--muted:#5f6b7c;--line:#e3e7ec;--tint:#fff0ea;--brand-ink:#9b370d;--green:#137a55;--teal:#0f766e;--teal-d:#0b5d57;--teal-t:#e3f1ef;
   /* story rail colours (standard / dark) */
   --r-title:#ffffff;--r-sub:rgba(255,255,255,.62);--r-dim:.42;--r-track:rgba(255,255,255,.14);--r-num:rgba(255,255,255,.75);
-  --card-bg:linear-gradient(160deg,rgba(52,45,44,.92),rgba(28,24,24,.94));--card-bd:rgba(255,255,255,.08);--card-k:rgba(255,255,255,.62);--card-t:#fff;--card-q:rgba(255,255,255,.86);--card-div:rgba(255,255,255,.1);
+  --card-bg:linear-gradient(160deg,rgba(52,45,44,.92),rgba(28,24,24,.94));--card-bd:rgba(255,255,255,.08);--card-k:rgba(255,255,255,.62);--card-t:#fff;--card-q:rgba(255,255,255,.86);--card-solid:#2a2423;--card-div:rgba(255,255,255,.1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
@@ -62,7 +62,7 @@ html[data-theme="dark"] #bg{background:#0a0909}
 html[data-theme="dark"] #bg .base{background:radial-gradient(90% 70% at 70% 30%,#1f1714 0%,rgba(31,23,20,0) 62%),linear-gradient(160deg,#141111 0%,#0c0a0a 50%,#050404 100%)}
 html[data-theme="dark"] #amb1{opacity:.62}html[data-theme="dark"] #amb2{opacity:.55}html[data-theme="dark"] .beam{opacity:.45}html[data-theme="dark"] #bgmark{opacity:.55}
 html[data-theme="dark"] #vignette{background:radial-gradient(130% 105% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
-html[data-theme="dark"]{--card-bg:linear-gradient(160deg,rgba(34,30,29,.94),rgba(16,14,14,.96))}
+html[data-theme="dark"]{--card-bg:linear-gradient(160deg,rgba(34,30,29,.94),rgba(16,14,14,.96));--card-solid:#1c1918}
 
 html[data-theme="light"],html[data-theme="light"] body,html[data-theme="light"] #root{background:#f4efeb}
 html[data-theme="light"] #bg{background:#f4efeb}
@@ -83,8 +83,7 @@ html[data-theme="light"] #endcard img.on-dark{display:none}
 html[data-theme="light"] #endcard img.on-light{display:block}
 html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-easy-logo.png");mask-image:url("assets/racknap-easy-logo.png")}
 html[data-theme="light"]{--r-title:#211E1E;--r-sub:#5d5350;--r-track:rgba(33,30,30,.12);--r-num:#5d5350;
-  --card-bg:linear-gradient(160deg,rgba(255,255,255,.94),rgba(250,246,243,.96));--card-bd:rgba(33,30,30,.08);--card-k:#6d625e;--card-t:#211E1E;--card-q:#2c2624;--card-div:rgba(33,30,30,.09)}
-html[data-theme="light"] #impact{box-shadow:0 24px 60px rgba(60,40,30,.14)}
+  --card-bg:linear-gradient(160deg,rgba(255,255,255,.94),rgba(250,246,243,.96));--card-bd:rgba(33,30,30,.08);--card-k:#6d625e;--card-t:#211E1E;--card-q:#2c2624;--card-solid:#fbf9f7;--card-div:rgba(33,30,30,.09)}
 
 /* ---------- 2.5D stage ---------- */
 #viewport{position:absolute;inset:0;perspective:2300px;perspective-origin:50% 46%}
@@ -93,7 +92,7 @@ html[data-theme="light"] #impact{box-shadow:0 24px 60px rgba(60,40,30,.14)}
 #cam{position:absolute;inset:0;transform-style:flat;transform-origin:960px 540px;perspective:2300px;perspective-origin:960px 500px}
 
 /* ---------- the browser window (right side of the split stage) ---------- */
-#app{position:absolute;left:590px;top:118px;width:1270px;height:844px;transform-style:flat;transform-origin:50% 50%;perspective:3200px;perspective-origin:50% 46%}
+#app{position:absolute;left:325px;top:150px;width:1270px;height:844px;transform-style:flat;transform-origin:50% 50%;perspective:3200px;perspective-origin:50% 46%}
 .lay{position:absolute;left:0;top:0;width:1270px;height:844px}
 .win-shadow{left:-60px;top:-30px;width:1390px;height:960px;background:radial-gradient(50% 50% at 50% 54%,rgba(0,0,0,.6) 0%,rgba(0,0,0,.4) 62%,rgba(0,0,0,0) 100%)}
 .win-glow{left:-60px;top:-50px;width:1390px;height:944px;border-radius:70px;background:radial-gradient(60% 60% at 70% 30%,rgba(240,96,35,.24),rgba(240,96,35,0) 70%)}
@@ -357,9 +356,9 @@ html[data-theme="light"] #impact{box-shadow:0 24px 60px rgba(60,40,30,.14)}
 #inbox-ct{position:absolute;left:836px;top:76px;height:46px;border-radius:23px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;padding:0 18px 0 12px;font:600 15px Inter,sans-serif;color:var(--ink);opacity:0;white-space:nowrap}
 #inbox-ct i{min-width:28px;height:28px;border-radius:14px;background:#e5484d;color:#fff;font-style:normal;font-size:13px;font-weight:750;display:grid;place-items:center;padding:0 7px;font-variant-numeric:tabular-nums}
 /* the chip is the window's rect clipped to a pill: it opens into the window with clip-path only (no layout motion) */
-#pc-wrap{position:absolute;left:590px;top:118px;width:1270px;height:844px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));opacity:0}
-#portal-chip{position:absolute;inset:0;background:#fff;clip-path:inset(200px 580px 552px 50px round 46px);transform-origin:370px 246px}
-#portal-chip .in{position:absolute;left:50px;top:200px;width:640px;height:92px;display:flex;align-items:center;gap:14px;padding:0 30px 0 22px;font-family:Inter,sans-serif;color:var(--ink);white-space:nowrap}
+#pc-wrap{position:absolute;left:325px;top:150px;width:1270px;height:844px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));opacity:0}
+#portal-chip{position:absolute;inset:0;background:#fff;clip-path:inset(200px 315px 552px 315px round 46px);transform-origin:635px 246px}
+#portal-chip .in{position:absolute;left:315px;top:200px;width:640px;height:92px;display:flex;align-items:center;gap:14px;padding:0 30px 0 22px;font-family:Inter,sans-serif;color:var(--ink);white-space:nowrap}
 #portal-chip .gl{background:var(--teal);color:#fff;width:50px;height:50px;border-radius:14px;font-size:16px}
 #portal-chip b{font-size:19px;font-weight:650}
 #portal-chip .sec{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:var(--green);background:#e4f4ec;border-radius:16px;padding:6px 12px}
@@ -382,35 +381,33 @@ html[data-theme="light"] #impact{box-shadow:0 24px 60px rgba(60,40,30,.14)}
 #hOut p{font:500 24px/1.45 Inter,sans-serif;color:rgba(255,255,255,.72);margin-top:26px;max-width:700px}
 html[data-theme="light"] #hOut p{color:#5d5350}
 
-/* ---------- the story rail (left of the split stage, screen space) ---------- */
-#rail{position:absolute;left:84px;top:0;width:448px;height:1080px}
-#rail .eyebrow{position:absolute;left:0;top:96px;font-size:13px;letter-spacing:.22em}
-#rail .eyebrow::before{width:26px}
-#chap{position:absolute;left:0;top:146px;width:448px;height:396px}
-#track{position:absolute;left:23px;top:30px;width:2px;height:300px;background:var(--r-track);border-radius:2px}
-#track i{position:absolute;left:0;top:0;width:2px;height:0;background:linear-gradient(180deg,#ff8a52,#F06023);border-radius:2px}
-.ch{position:absolute;left:0;width:448px;height:84px;display:flex;gap:20px;align-items:flex-start}
-.ch .n{position:relative;width:48px;height:48px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 15px/1 var(--font-display);color:var(--r-num);border:2px solid var(--r-track);background:transparent}
-.ch .n .f{position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a52,#F06023 60%,#c9480f);box-shadow:0 10px 26px rgba(240,96,35,.4);opacity:0}
-.ch .n .dn{position:absolute;inset:-2px;border-radius:50%;background:rgba(240,96,35,.16);border:2px solid rgba(240,96,35,.7);opacity:0}
+/* ---------- progress bar across the top (screen space, never zoomed): steps left, impact right ---------- */
+#rail{position:absolute;left:274px;top:22px;width:1372px;height:80px;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-bd);box-shadow:0 18px 44px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-theme="light"] #rail{box-shadow:0 16px 40px rgba(60,40,30,.12)}
+#chap{position:absolute;left:22px;top:0;width:888px;height:80px}
+#track{position:absolute;left:0;top:74px;width:874px;height:3px;background:var(--r-track);border-radius:2px}
+#track i{position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#ff8a52,#F06023);border-radius:2px}
+.ch{position:absolute;top:0;width:222px;height:76px;display:flex;gap:10px;align-items:center}
+.ch .n{position:relative;width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 12px/1 var(--font-display);color:var(--r-num);border:2px solid var(--r-track);background:var(--card-solid)}
+.ch .n .f{position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a52,#F06023 60%,#c9480f);box-shadow:0 8px 20px rgba(240,96,35,.4);opacity:0}
+.ch .n .dn{position:absolute;inset:-2px;border-radius:50%;background:var(--card-solid);border:2px solid rgba(240,96,35,.8);opacity:0}
 .ch .n em{position:relative;font-style:normal}
-.ch .tx{padding-top:3px}
-.ch b{display:block;font:700 25px/1.15 var(--font-display);color:var(--r-title);letter-spacing:-.01em;white-space:nowrap}
-.ch small{display:block;font:500 15.5px/1.4 Inter,sans-serif;color:var(--r-sub);margin-top:6px;white-space:nowrap}
-#impact{position:absolute;left:0;top:572px;width:448px;height:420px;border-radius:22px;background:var(--card-bg);border:1px solid var(--card-bd);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);padding:24px 26px;overflow:hidden}
-#impact .k{font:600 12.5px/1 var(--font-display);letter-spacing:.2em;color:var(--card-k);text-transform:uppercase}
-#impact .big{display:flex;align-items:baseline;gap:12px;margin-top:12px}
-#impact .big b{font:700 64px/1 var(--font-display);color:var(--card-t);font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:inline-block;transform-origin:0 80%}
-#impact .big span{font:600 16px/1.3 Inter,sans-serif;color:var(--card-k)}
-.q{position:relative;height:38px;display:flex;align-items:center;gap:11px;font:500 15.5px/1 Inter,sans-serif;color:var(--card-q);white-space:nowrap;opacity:0}
-.q:first-of-type{margin-top:14px}
-.q .x{width:22px;height:22px;border-radius:50%;background:rgba(240,96,35,.16);color:#ff7b42;display:grid;place-items:center;flex-shrink:0}
-.q .x svg{width:12px;height:12px;stroke-width:2.6}
-.q .tt{position:relative}
-.q .strike{position:absolute;left:-2px;top:52%;height:2px;width:0;background:#F06023;border-radius:2px}
-#impact .ft{position:absolute;left:26px;right:26px;bottom:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--card-div);padding-top:16px}
-#impact .ft span{display:block;font:600 12px/1.3 Inter,sans-serif;color:var(--card-k);letter-spacing:.02em}
-#impact .ft b{display:block;font:700 24px/1.1 var(--font-display);color:var(--card-t);margin-top:6px;font-variant-numeric:tabular-nums;position:relative;height:28px}
+.ch b{display:block;font:700 14.5px/1.15 var(--font-display);color:var(--card-t);letter-spacing:-.005em;white-space:nowrap}
+.ch small{display:block;font:500 12px/1.3 Inter,sans-serif;color:var(--card-k);margin-top:3px;white-space:nowrap}
+#impact{position:absolute;left:916px;top:12px;width:444px;height:56px;border-left:1px solid var(--card-div);padding-left:20px}
+#impact .big{position:absolute;left:18px;top:0;height:56px;display:flex;align-items:center;gap:10px}
+#impact .big b{font:700 40px/1 var(--font-display);color:var(--card-t);font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:inline-block;transform-origin:50% 60%;min-width:26px}
+#impact .big span{font:650 11px/1.3 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--card-k)}
+#qs{position:absolute;left:152px;top:0;width:172px;height:56px}
+.q{position:absolute;left:0;top:0;height:56px;display:flex;align-items:center;gap:8px;font:500 13.5px/1.25 Inter,sans-serif;color:var(--card-q);opacity:0}
+.q .x{width:20px;height:20px;border-radius:50%;background:rgba(240,96,35,.16);color:#ff7b42;display:grid;place-items:center;flex-shrink:0}
+html[data-theme="light"] .q .x{color:#c9480f}
+.q .x svg{width:11px;height:11px;stroke-width:2.6}
+.q .tt{position:relative;white-space:normal;width:144px}
+.q .strike{position:absolute;left:-2px;top:50%;height:2px;width:0;background:#F06023;border-radius:2px}
+#impact .ft{position:absolute;left:334px;top:4px;width:110px}
+#impact .ft > span{display:block;font:650 11px/1.3 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--card-k)}
+#impact .ft b{display:block;font:700 15px/1.1 var(--font-display);color:var(--card-t);margin-top:7px;font-variant-numeric:tabular-nums;position:relative;height:22px}
 #impact .ft b .ly{position:absolute;left:0;top:0;white-space:nowrap}
 #impact .ft .gr{color:#3ccf91}
 html[data-theme="light"] #impact .ft .gr{color:var(--green)}
@@ -649,13 +646,11 @@ html[data-theme="light"] #impact .ft .gr{color:var(--green)}
 
   <!-- ===================== story rail (screen space, never zoomed) ===================== -->
   <div id="rail">
-    <div class="eyebrow" id="r-eye">Customer self-service</div>
     <div id="chap"><div id="track"><i id="track-f"></i></div></div>
     <div id="impact">
-      <div class="k">Tickets that never happened</div>
-      <div class="big"><b id="imp-n">0</b><span>billing questions<br>answered by the portal</span></div>
+      <div class="big"><b id="imp-n">0</b><span>Tickets<br>avoided</span></div>
       <div id="qs"></div>
-      <div class="ft"><div><span>Emails from your team</span><b>0</b></div><div><span>Payment</span><b class="stack"><span class="ly" id="pay-a" style="opacity:.5">Due in 3 days</span><span class="ly gr" id="pay-b" style="opacity:0">3 days early</span></b></div></div>
+      <div class="ft"><span>Payment</span><b class="stack"><span class="ly" id="pay-a" style="opacity:.6">Due in 3 days</span><span class="ly gr" id="pay-b" style="opacity:0">3 days early</span></b></div>
     </div>
   </div>
 
@@ -765,8 +760,8 @@ $('#feed').innerHTML = FEED.map(([c, i, b, s], k) => `<div class="fe" id="fe${k}
 
 /* story rail */
 const CH = [['Check subscriptions', 'Seats, prices and renewals'], ['Download the invoice', 'A PDF copy in one click'], ['Pay online', 'Card or ACH, autopay on'], ['Paid and reconciled', 'Your ledger updates itself']];
-const CH_Y = [0, 100, 200, 300];
-$('#chap').insertAdjacentHTML('beforeend', CH.map(([b, s], i) => `<div class="ch" id="ch${i}" style="top:${CH_Y[i]}px"><span class="n"><span class="dn" id="chd${i}"></span><span class="f" id="chf${i}"></span><em>0${i + 1}</em></span><div class="tx"><b id="cht${i}">${b}</b><small id="chs${i}">${s}</small></div></div>`).join(''));
+const CH_X = [0, 222, 444, 666];
+$('#chap').insertAdjacentHTML('beforeend', CH.map(([b, s], i) => `<div class="ch" id="ch${i}" style="left:${CH_X[i]}px"><span class="n"><span class="dn" id="chd${i}"></span><span class="f" id="chf${i}"></span><em>0${i + 1}</em></span><div class="tx"><b id="cht${i}">${b}</b><small id="chs${i}">${s}</small></div></div>`).join(''));
 const QS = ['“How many licenses do we have?”', '“Can you resend the invoice?”', '“Can we get that as a PDF?”', '“How do we pay you?”'];
 $('#qs').innerHTML = QS.map((q, i) => `<div class="q" id="q${i}"><span class="x">${ico('x')}</span><span class="tt">${q}<span class="strike" id="qs${i}"></span></span></div>`).join('');
 
@@ -795,13 +790,14 @@ const zoom = (fr, at, dur, ease = 'power3.inOut') => { ZOOMS.push([at, at + dur]
 const Z1 = { x: 0, y: 0, scale: 1 };
 
 gsap.set('#zoom', { x: 0, y: 0, scale: 1 });
-gsap.set('#app', { rotationY: 0, rotationX: 0, z: 0 });
+gsap.set('#app', { rotationY: 0, rotationX: 0, z: 0, scale: 1.08 });
+gsap.set('#pc-wrap', { scale: 1.08 });
 gsap.set('#app .lay, #chrome, #ui-clip, #ovl', { opacity: 0 });
 gsap.set('#app .win-bg', { z: -60 }); gsap.set('#app .win-shadow, #app .win-glow', { z: -80 });
 gsap.set('#hA-eye, #hA .h1 .w, #hB .h1 .w, #hOut-eye, #hOut .h1 .w, #hOut-p', { opacity: 0, y: 34 });
 gsap.set('#hA-m, #hB-m, #hOut-m', { opacity: 1, y: 0 });
 gsap.set('#cam', { x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: 0 });
-gsap.set('#rail', { opacity: 0, x: -40 });
+gsap.set('#rail', { opacity: 0, y: -24 });
 gsap.set('#det', { x: 520 });
 gsap.set('#pay', { y: 46, scale: 0.97 });
 gsap.set('.toast', { xPercent: -50, y: -14 });
@@ -834,7 +830,7 @@ tl.to('#hA-m .txt', { clipPath: 'inset(0 0% 0 0)', duration: 0.5, ease: 'power3.
 // the questions are pulled into one secure portal link
 tl.to('#hA-eye, #hA .h1 .w, #hA-m', { opacity: 0, y: -28, duration: 0.4, stagger: 0.03, ease: 'power2.in' }, 3.25);
 tl.to('#inbox-ct', { opacity: 0, y: -10, duration: 0.3, ease: 'power2.in' }, 3.3);
-TK.forEach(([, , , , , x, y], i) => tl.to('#tk' + i, { x: 960 - (x + 198), y: 364 - (y + 52), z: -200, scale: 0.35, rotationY: 0, opacity: 0, duration: 0.62, ease: 'power3.in' }, 3.3 + i * 0.05));
+TK.forEach(([, , , , , x, y], i) => tl.to('#tk' + i, { x: 960 - (x + 198), y: 382 - (y + 52), z: -200, scale: 0.35, rotationY: 0, opacity: 0, duration: 0.62, ease: 'power3.in' }, 3.3 + i * 0.05));
 tl.to('#pc-wrap', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 3.95);
 tl.fromTo('#portal-chip', { scale: 0.6 }, { scale: 1, duration: 0.6, ease: 'back.out(1.6)', immediateRender: false }, 3.95);
 tl.fromTo('#hB .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.12, ease: 'power3.out' }, 3.95);
@@ -850,45 +846,37 @@ tl.set('#app .win-bg, #app .win-cover, #chrome, #ui-clip, #ovl', { opacity: 1 },
 tl.set('#pc-wrap', { opacity: 0 }, 5.97);
 tl.to('#app .win-cover', { opacity: 0, duration: 0.4, ease: 'power1.inOut' }, 6.05);
 tl.fromTo('#app .win-shadow, #app .win-glow', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power1.out', immediateRender: false }, 6.0);
-tl.to('#app', { rotationY: -3.5, rotationX: 2.2, duration: 2.4, ease: 'sine.inOut' }, 6.2);
+// gentle window drift between scenes (never crops the page; one move at a time)
+[[6.2, 2.4, -2.2, 1.4], [11.4, 3.0, 1.6, 1.0], [22.6, 3.0, -1.6, 1.2], [33.6, 3.0, 1.4, 0.8], [45.0, 3.0, -1.4, 1.0], [53.0, 3.4, 0, 0]]
+  .forEach(([at, d, ry, rx]) => { ZOOMS.push([at, at + d]); tl.to('#app', { rotationY: ry, rotationX: rx, duration: d, ease: 'sine.inOut' }, at); });
 tl.fromTo('#app .win-gloss', { x: -700 }, { x: 700, duration: 1.3, ease: 'power2.inOut' }, 6.15);
 tl.fromTo('#app .win-gloss', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out', immediateRender: false }, 6.15);
 tl.to('#app .win-gloss', { opacity: 0, duration: 0.3 }, 7.15);
 // the story rail slides in
-tl.to('#rail', { opacity: 1, x: 0, duration: 0.7, ease: 'power3.out' }, 6.1);
-tl.fromTo('#rail .ch, #impact', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 6.2);
-tl.fromTo('#mail-read > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power3.out', immediateRender: false }, 6.3);
+tl.to('#rail', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 6.1);
+tl.fromTo('#rail .ch, #impact', { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' }, 6.2);
+tl.fromTo('#mail-read > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power3.out' }, 6.1);
 
 /* ============ SCENE 02 · 6.0–22.6 · from the reminder email to the subscriptions ============ */
-zoom(ZF('#mcard', 1.28, 0.5, 0.55), 7.2, 1.3);
 press('#btn-portal', 9.9);
 tl.fromTo('#signin', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, 10.05);
 tl.fromTo('#signin .box', { scale: 0.94, y: 10 }, { scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.6)', immediateRender: false }, 10.05);
-zoom(Z1, 10.2, 0.9);
-tl.fromTo('#v-subs .ph, #v-subs .kpi, #sub-tbl, #sub-note', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out', immediateRender: false }, 11.5);
-tl.fromTo('#srows .tr', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.09, ease: 'power3.out', immediateRender: false }, 11.8);
-zoom(ZF('#sub-tbl', 1.32, 0.42, 0.42), 12.7, 1.2);
+tl.fromTo('#v-subs .ph, #v-subs .kpi, #sub-tbl, #sub-note', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, SWP.subs);
+tl.fromTo('#srows .tr', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.09, ease: 'power3.out' }, SWP.subs + 0.3);
 press('#sr0', 15.2, 0.985);
 tl.to('#det-scrim', { opacity: 1, duration: 0.3 }, 15.3);
 tl.to('#det', { x: 0, duration: 0.55, ease: 'power3.out' }, 15.3);
-tl.fromTo('#det > *', { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.06, ease: 'power3.out', immediateRender: false }, 15.5);
-zoom(ZF('#det', 1.36, 0.5, 0.36), 16.0, 1.2);
-zoom(ZF('#det', 1.36, 0.5, 0.62), 18.6, 1.0, 'sine.inOut');
-zoom(Z1, 20.4, 1.0);
+tl.fromTo('#det > *', { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.06, ease: 'power3.out' }, 15.4);
 tl.to('#det', { x: 520, duration: 0.4, ease: 'power3.in' }, 22.3);
 tl.to('#det-scrim', { opacity: 0, duration: 0.3 }, 22.35);
 
 /* ============ SCENE 03 · 22.6–33.6 · find and download the invoice ============ */
-tl.fromTo('#v-inv .ph, #bal, #paidyr, #inv-tbl', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out', immediateRender: false }, 22.7);
-tl.fromTo('#irows .tr', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.42, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 22.95);
-zoom(ZF('#inv-tbl', 1.3, 0.55, 0.3), 23.2, 1.0);
+tl.fromTo('#v-inv .ph, #bal, #paidyr, #inv-tbl', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, SWP.inv);
+tl.fromTo('#irows .tr', { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.42, stagger: 0.08, ease: 'power3.out' }, SWP.inv + 0.25);
 press('#iv-view', 25.0);
-zoom(Z1, 25.15, 0.25, 'power2.out');
-tl.fromTo('#paper', { opacity: 0, y: 24, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out', immediateRender: false }, 25.45);
-tl.fromTo('#iv-side', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out', immediateRender: false }, 25.6);
-tl.fromTo('#paper .ih, #paper .ito, #paper .ilh, #ilines .il, #itot', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.07, ease: 'power3.out', immediateRender: false }, 25.7);
-zoom(ZF('#paper', 1.22, 0.5, 0.56), 26.2, 1.1);
-zoom(ZF('#iv-side', 1.42, 0.5, 0.3), 27.55, 1.0);
+tl.fromTo('#paper', { opacity: 0, y: 24, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out' }, SWP.doc);
+tl.fromTo('#iv-side', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' }, SWP.doc + 0.12);
+tl.fromTo('#paper .ih, #paper .ito, #paper .ilh, #ilines .il, #itot', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.07, ease: 'power3.out' }, SWP.doc + 0.2);
 press('#btn-dl', 28.8, 0.97);
 tl.to('#shelf', { y: 0, duration: 0.42, ease: 'power3.out' }, 29.6);
 tl.to('#tray i', { opacity: 1, duration: 0.2 }, 29.65);
@@ -899,35 +887,27 @@ press('#btn-pay', 33.6, 0.97);
 /* ============ SCENE 04 · 33.6–45.0 · pay online, autopay on ============ */
 tl.to('#pay-scrim', { opacity: 1, duration: 0.3 }, 33.7);
 tl.to('#pay', { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'power3.out' }, 33.72);
-tl.fromTo('#pay-form > *', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.06, ease: 'power3.out', immediateRender: false }, 33.85);
-zoom(ZF('#pay', 1.3, 0.5, 0.5), 34.4, 1.1);
-zoom(ZF('#pay', 1.3, 0.5, 0.74), 36.1, 0.9, 'sine.inOut');
+tl.fromTo('#pay-form > *', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.06, ease: 'power3.out' }, 33.75);
 press('#sw-auto', 37.4);
 tl.to('#sw-auto .kn', { x: 22, duration: 0.25, ease: 'power3.out' }, 37.42);
 tl.to('#sw-auto .on', { opacity: 1, duration: 0.25 }, 37.42);
 press('#btn-paynow', 39.6, 0.97);
-tl.fromTo('#okc', { scale: 0.5 }, { scale: 1, duration: 0.55, ease: 'back.out(1.9)', immediateRender: false }, 41.05);
+tl.fromTo('#okc', { scale: 0.5 }, { scale: 1, duration: 0.55, ease: 'back.out(1.9)' }, 41.0);
 tl.to('#ok-path', { strokeDashoffset: 0, duration: 0.42, ease: 'power2.inOut' }, 41.2);
 tl.fromTo('#okring', { opacity: 0.9, scale: 0.7 }, { opacity: 0, scale: 1.35, duration: 0.9, ease: 'power2.out', immediateRender: false }, 41.15);
-tl.fromTo('#pay-ok h3, #pay-ok p, #pay-ok .rc, #pay-ok .early', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 41.3);
-zoom(ZF('#pay', 1.24, 0.5, 0.45), 40.6, 0.9);
-zoom(Z1, 43.7, 1.0);
+tl.fromTo('#pay-ok h3, #pay-ok p, #pay-ok .rc, #pay-ok .early', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power3.out' }, 41.1);
 
 /* ============ SCENE 05 · 45.0–56.6 · the MSP's ledger reconciles itself ============ */
-tl.fromTo('#v-msp .mk, #m-tbl, #m-feed', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out', immediateRender: false }, 45.15);
-tl.fromTo('#mrows .tr', { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.06, ease: 'power3.out', immediateRender: false }, 45.35);
+tl.fromTo('#v-msp .mk, #m-tbl, #m-feed', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, SWP.msp);
+tl.fromTo('#mrows .tr', { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.06, ease: 'power3.out' }, SWP.msp + 0.2);
 tl.fromTo('#app .win-gloss', { x: -700, opacity: 0 }, { x: 700, opacity: 1, duration: 1.1, ease: 'power2.inOut', immediateRender: false }, 44.95);
 tl.to('#app .win-gloss', { opacity: 0, duration: 0.25 }, 46.06);
-zoom(ZF('#m-tbl', 1.34, 0.55, 0.22), 45.9, 1.1);
 tl.to('#toast-pay', { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out' }, 47.5);
 tl.to('#toast-pay', { opacity: 0, y: -8, duration: 0.25, ease: 'power2.in' }, 50.6);
-zoom(ZF('#v-msp .mk', 1.28, 1.15, 0.5), 48.4, 1.1);
-zoom(ZF('#m-feed', 1.36, 0.5, 0.42), 50.9, 1.2);
-zoom(Z1, 54.3, 1.2);
 
 /* ============ SCENE 06 · 56.6–62.4 · the receipt floats: fewer tickets, faster payment ============ */
 tl.to('#app', { z: -700, opacity: 0, duration: 0.32, ease: 'power2.in' }, 56.6);    // gone at 56.92; the sheet starts at 57.0
-tl.to('#rail', { opacity: 0, x: -30, duration: 0.36, ease: 'power2.in' }, 56.6);
+tl.to('#rail', { opacity: 0, y: -20, duration: 0.36, ease: 'power2.in' }, 56.6);
 tl.to('#cam', { rotationY: -3, z: 40, duration: 5.1, ease: 'sine.inOut' }, 57.0);
 tl.to('#doc', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 57.0);
 tl.to('#doc', { x: 0, y: 0, z: 0, rotationY: 8, rotationX: 5, duration: 1.0, ease: 'expo.out' }, 57.05);
@@ -1057,12 +1037,13 @@ function updateScene(t) {
     $('#ch' + i).querySelector('em').style.color = on > 0.5 ? '#25160f' : '';
   });
   let tf = 0; T.chap.forEach((c, i) => { if (i < 3) tf += ease3(win(t, T.chap[i + 1] - 0.5, T.chap[i + 1] + 0.3)); });
-  $('#track-f').style.height = (tf * 100).toFixed(2) + 'px';
+  $('#track-f').style.width = (Math.min(4, tf + smooth(win(t, 6.2, 6.8))) * 218.5).toFixed(2) + 'px';
   let n = 0, bump = 0;
   T.strike.forEach((s, i) => {
     if (t >= s) n++;
-    const q = $('#q' + i), u = out3(win(t, s - 0.5, s - 0.1));
-    q.style.opacity = u.toFixed(3); q.style.transform = `translateX(${((1 - u) * 16).toFixed(1)}px)`;
+    // one question at a time in the bar: it slides in, is struck off, then hands over to the next
+    const nx = i < 3 ? T.strike[i + 1] : 999, q = $('#q' + i), u = out3(win(t, s - 0.6, s - 0.2)), o = smooth(win(t, nx - 0.85, nx - 0.65));
+    q.style.opacity = (u * (1 - o)).toFixed(3); q.style.transform = `translateY(${((1 - u) * 10 - o * 10).toFixed(1)}px)`;
     $('#qs' + i).style.width = (100 * ease3(win(t, s, s + 0.35))).toFixed(1) + '%';
     bump = Math.max(bump, env(t, s, s + 0.08, s + 0.1, s + 0.4));
   });
@@ -1101,7 +1082,7 @@ function live(key) {
 const TG = {
   start:  { fixed: { x: 1500, y: 860 } }, rest1: { fixed: { x: 1520, y: 840 } },
   portal: { sel: '#btn-portal', ax: 0.46, ay: 0.6 },
-  sr0:    { sel: '#sr0', ax: 0.3, ay: 0.55 }, seat: { sel: '#seat-bar', ax: 0.7, ay: 0.5 }, renew: { sel: '#d-auto', ax: 0.82, ay: 0.5 },
+  sr0:    { sel: '#sr0', ax: 0.3, ay: 0.55 }, seat: { sel: '#seat-bar', ax: 0.7, ay: 0.5 }, renew: { sel: '#d-auto .sw', ax: 0.5, ay: 0.55 },
   ninv:   { sel: '#pn-inv', ax: 0.45, ay: 0.6 }, view: { sel: '#iv-view', ax: 0.45, ay: 0.6 },
   dl:     { sel: '#btn-dl', ax: 0.42, ay: 0.6 }, pay: { sel: '#btn-pay', ax: 0.42, ay: 0.6 },
   auto:   { sel: '#sw-auto', ax: 0.5, ay: 0.55 }, paynow: { sel: '#btn-paynow', ax: 0.45, ay: 0.6 },
@@ -1160,7 +1141,7 @@ function updateFx() {
   ghosts.forEach((g, i) => { const b = (i + 1) * 0.008; g.style.transform = TR(p.x - vx * b, p.y - vy * b, sc); g.style.opacity = (bl * (i ? .12 : .22) * vis).toFixed(3); });
   let best = null;
   for (const [a, b, key] of HOVERS) { const v = env(t, a, a + .25, b - .2, b); if (v > (best ? best.v : 0.001)) best = { v, key }; }
-  if (best) { const r = ep(best.key), s = Math.min(240, Math.max(r.w, r.h) * 1.3 + 60); hg.style.width = hg.style.height = s + 'px'; hg.style.transform = `translate(${(r.cx - s / 2).toFixed(1)}px,${(r.cy - s / 2).toFixed(1)}px)`; hg.style.opacity = (0.9 * best.v * vis).toFixed(3); }
+  if (best) { const r = ep(best.key), s = clamp(Math.min(r.w, r.h) * 1.6 + 90, 120, 190); hg.style.width = hg.style.height = s + 'px'; hg.style.transform = `translate(${(r.x - s / 2).toFixed(1)}px,${(r.y - s / 2).toFixed(1)}px)`; hg.style.opacity = (0.9 * best.v * vis).toFixed(3); }
   else hg.style.opacity = 0;
   let rp = null;
   for (const [ct, key] of CLICKS) if (t >= ct && t - ct < 0.8) rp = { age: t - ct, key };
