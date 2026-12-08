@@ -14,7 +14,7 @@ ONE PLATFORM (logo → end):
   · held under a low-pass while the logo is on screen, opening fully as the platform window appears
   · ducked about 8 dB under the voice, released between lines
   · rings out under the end line and fades by the last frame
-usage: python3 tools/make_music.py [A-candidate]  (default A1)"""
+usage: python3 tools/make_music.py [A-candidate]  (default A2: darker, and it builds)"""
 import glob, json, subprocess, sys, numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt, sosfilt
@@ -25,7 +25,7 @@ DUR, L, HIT = TL['duration'], TL['logo'], TL['hits']
 n = int(round(SR * DUR))
 t = np.arange(n) / SR
 rng = np.random.default_rng(4)
-ACAND = sys.argv[1] if len(sys.argv) > 1 else 'A1'
+ACAND = sys.argv[1] if len(sys.argv) > 1 else 'A2'
 
 
 def load(path):
