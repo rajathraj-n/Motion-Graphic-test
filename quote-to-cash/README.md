@@ -1,10 +1,17 @@
-# Quote to Cash: RackNap Easy walkthrough (v4)
+# Quote to Cash: RackNap Easy walkthrough (v5)
 
 This version runs 151 s at 30 fps in 16:9. It is authored at 1920×1080 and rendered at 3840×2160.
 
 It keeps the look of the self-service billing film: a charcoal and orange stage, a 3D browser window, floating cards, step headings and a progress rail.
 
-## What changed from v3
+## What changed from v4
+
+| Feedback | v5 |
+| --- | --- |
+| "Where does the deal stand?" should pop up at 11 s, centred, in the brand colour | At 0:11 the screen darkens and the question pops up in the centre with a spring, over an orange glow, with "deal stand?" on the brand-orange block. The voice asks it at the same moment. It holds while the tools collapse behind it, then clears for the logo (0:12.7). |
+| Premium music instead of generated music | Both cues are now licensed tracks from the HeyGen music library (see `assets/music/v5/CREDITS.md`). The chaos part uses a ticking-clock suspense bed that builds into the logo. The platform part is a single 150 s corporate technology track at 109 BPM, with no loops or joins. The scoring from v4 stays: thuds as the tools land, silence before the logo, a riser and impact, the bloom as the window appears, and ducking under the voice. |
+
+## What changed from v3 (in v4)
 
 | Feedback | v4 |
 | --- | --- |
