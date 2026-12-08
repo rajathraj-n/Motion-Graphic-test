@@ -1,10 +1,40 @@
-# Quote to Cash: RackNap Easy walkthrough (v3)
+# Quote to Cash: RackNap Easy walkthrough (v4)
 
 This version runs 151 s at 30 fps in 16:9. It is authored at 1920×1080 and rendered at 3840×2160.
 
 It keeps the look of the self-service billing film: a charcoal and orange stage, a 3D browser window, floating cards, step headings and a progress rail.
 
-## What changed from v2
+## What changed from v3
+
+| Feedback | v4 |
+| --- | --- |
+| A darker, old-style chaos part | The opening now plays in a cold, near-black room with a blue-grey haze, heavy grain and a deep vignette. The spreadsheet, portal and mail windows are washed out (lower saturation, a slight sepia, darker). At the logo the cold room lifts away and the warm orange stage appears, so the change from the old way to the platform is visible as well as audible. |
+| New music for the chaos part | The chaos part is now scored to the picture: a dark MusicGen cue (dissonant old piano, low cello), made old with crackle and tape wobble. Under it, a low drone swells, a clock speeds up from 70 to 140 BPM, and a low thud lands as each tool arrives. Everything drops to silence 0.3 s before the logo. |
+| The transition to one platform | A riser peaks into that silence, and a deep impact lands on the logo. The platform bed starts muffled under the logo and opens up fully as the product window appears. |
+| The best music | The platform bed is new: a 118 BPM modern product-launch track (clean electronic drums, claps, bright plucks, warm pads). It is made from four MusicGen sections joined on the beat with one-bar crossfades. |
+
+## Benchmarks
+
+**Measured** on this mix:
+
+| Measure | Benchmark | v4 |
+| --- | --- | --- |
+| Integrated loudness | −16 LUFS for web and app playback (Apple and Spotify normalise to about −16; YouTube to −14) | −16 LUFS on the master |
+| True peak | ≤ −1 dBTP | about −1.2 dBTP |
+| Voice above music | about 10–15 dB for voice-led product films | median 12 dB; 7–12 dB in the chaos part, where the build is meant to press |
+| Tempo of the platform bed | 100–125 BPM for SaaS launch and explainer beds | 117.6 BPM (measured), steady across all four sections |
+
+**Conventions** shared by SaaS launch films from companies such as Stripe, Slack, Notion, Salesforce and HubSpot (a description of their usual structure, not measurements of their videos):
+
+| Convention | v4 |
+| --- | --- |
+| A sparse, dark or muted problem section that builds tension | Dissonant piano, drone and an accelerating clock; cold, washed-out picture |
+| Sound hits synced to on-screen events | A thud on each tool landing, an impact on the logo |
+| A silence or drop just before the reveal | 0.3 s of silence, then the impact |
+| An upbeat, clean product bed after the reveal, kept under the voice | A 118 BPM bed, ducked 11 dB under every line |
+| The music resolves with the brand end card | The bed rings out under "Quote to cash. Made easy." and the sonic logo plays |
+
+## What changed from v2 (in v3)
 
 | Feedback | v3 |
 | --- | --- |
@@ -37,14 +67,10 @@ It keeps the look of the self-service billing film: a charcoal and orange stage,
 ## Build and render
 
 ```bash
-python3 tools/gen_music.py 30
+python3 tools/gen_music_v4.py
 ```
 
-```bash
-python3 tools/gen_music_b.py
-```
-
-`gen_music.py` makes Cue A and the first Cue B section; keep its first 46 s as `cueB_0.wav`. `gen_music_b.py` makes three more Cue B sections, which `make_music.py` joins with crossfades.
+`gen_music_v4.py` writes two chaos candidates (`assets/music/v4/A1.wav`, `A2.wav`) and four platform sections (`B1`–`B4`). `make_music.py` uses `A2` by default; pass `A1` to try the other.
 
 ```bash
 node tools/build.mjs
@@ -68,8 +94,8 @@ npx hyperframes render --resolution landscape-4k --quality delivery -o renders/q
 | --- | --- |
 | `tools/build.mjs` | Every shot, cursor move, heading, card and sound cue. The choreography is on the v2 clock, and `SCHED`, `M()` and the holds map it onto the v3 clock. |
 | `tools/intro.mjs` | The spreadsheet, portal and mail windows |
-| `tools/gen_music.py`, `tools/gen_music_b.py` | MusicGen (`facebook/musicgen-small`, run locally on the CPU) for Cue A and the Cue B sections |
-| `tools/make_music.py` | Ageing of Cue A, the riser and impact transition, bloom, ducking and the final fade |
+| `tools/gen_music_v4.py` | MusicGen (`facebook/musicgen-small`, run locally on the CPU) for the v4 cues. The v3 generators (`gen_music.py`, `gen_music_b.py`) are kept for reference. |
+| `tools/make_music.py` | The scored chaos part (drone, clock, thuds, silence before the logo), the riser and impact, beat-aligned joins, the bloom on the window, ducking and the fade |
 | `vo-lines.json`, `assets/voice3/` | The voiceover script, one clip per sentence |
 | `data/plates.json`, `data/ids.json` | Product captures and record IDs |
 
