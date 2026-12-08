@@ -29,8 +29,8 @@ const ctr = (b) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
 const K = 1.1, GAP = 0.32, GAP_STEP = 0.7;
 const H = [24.29, 40.29, 52.29, 60.3, 69.29, 77.3, 92.34, 100.35]; // heading starts (v2)
 const SCHED = [
-  ['i1', 0.1], ['i2', 2.6], ['i3', 3.95], ['i4', 6.8], ['i5', 9.45],
-  ['p1', 11.95, 0.05],
+  ['i1', 0.1], ['i2', 2.6], ['i3', 3.95], ['i4', 6.8], ['i5', 10.4],
+  ['p1', 11.95, 0.6],
   ['d1', 13.0, 0.35], ['d2', 17.8], ['d3', 18.95], ['d4', 21.2],
   ['s1a', 26.1], ['s1b', 28.05], ['s1c', 30.6], ['s1d', 33.15], ['s1e', 34.65],
   ['s2a', 42.4], ['s2b', 44.0], ['s2c', 45.65],
@@ -243,6 +243,7 @@ function heading(n, t, tOut) {
 // 00:00–00:13.6  INTRO (screen space)
 // ═════════════════════════════════════════════════════════════════════════════
 const intro = introMarkup();
+const IHEAD_RE = /<div class="ihead" id="ihead">.*?<\/span><\/span><\/div><\/div>/s;
 {
   const xl = { x: 300, y: 150 }, br = { x: 560, y: 250 }, ml = { x: 180, y: 300 };
   const cell = { x: xl.x + intro.cell.x + intro.cell.w / 2, y: xl.y + 200 + intro.cell.y + 13 };
@@ -295,11 +296,18 @@ const intro = introMarkup();
     push(`tl.fromTo('#qb${i}',{opacity:0,y:24,scale:0.94},{opacity:1,y:0,scale:1,duration:0.4,ease:'back.out(1.6)'},${t});`);
     addSfx(t, 'notification.mp3', 0.16);
   });
-  push(`tl.fromTo('#ihead',{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:'power3.out'},9.5);`);
-  push(`tl.fromTo('#ih-blk',{scaleX:0},{scaleX:1,duration:0.4,ease:'expo.out'},10.0);`);
-  push(`tl.fromTo('#ih-txt',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.45,ease:'power3.out'},10.1);`);
-  // everything collapses into one platform
-  const parts = ['#qb0', '#qb1', '#qb2', '#qb3', '#ihead', '#ml', '#br', '#xl'];
+  // 00:11 the question pops up in the centre, in the brand colour, over a dark scrim
+  push(`tl.fromTo('#hscrim',{opacity:0},{opacity:1,duration:0.45,ease:'power1.out'},10.45);`);
+  push(`tl.fromTo('#ihglow',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.7,ease:'power2.out'},10.55);`);
+  push(`tl.fromTo('#ihead',{opacity:0,scale:0.72},{opacity:1,scale:1,duration:0.5,ease:'back.out(1.8)'},10.6);`);
+  push(`tl.fromTo('#ih-blk',{scaleX:0},{scaleX:1,duration:0.4,ease:'expo.out'},10.82);`);
+  push(`tl.fromTo('#ih-txt',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.4,ease:'power3.out'},10.92);`);
+  addSfx(10.6, 'pop.mp3', 0.45);
+  push(`tl.to('#ihead',{scale:1.025,duration:DUR[11.1,11.95],ease:'sine.inOut'},11.1);`);
+  push(`tl.to(['#ihead','#ihglow'],{opacity:0,scale:1.1,duration:0.35,ease:'power2.in'},11.95);`);
+  push(`tl.to('#hscrim',{opacity:0,duration:0.5,ease:'power1.inOut'},11.95);`);
+  // everything collapses into one platform, behind the question
+  const parts = ['#qb0', '#qb1', '#qb2', '#qb3', '#ml', '#br', '#xl'];
   parts.forEach((p, i) => push(`tl.to('${p}',{scale:0.3,opacity:0,duration:0.7,ease:'power3.in'},${r3(11.25 + i * 0.05)});`));
   push(`tl.to('#intro',{scale:0.9,duration:0.9,ease:'power2.in'},11.2);`);
   addSfx(11.3, 'roll.wav', 0.35);
@@ -307,9 +315,9 @@ const intro = introMarkup();
 // the cold room lifts away, revealing the warm stage behind the logo
 push(`tl.to('#oldbg',{opacity:0,duration:1.0,ease:'power1.inOut'},11.55);`);
 // only the logo, on the dark stage; then the RackNap Easy window rises in
-push(`tl.fromTo('#lglow',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:1.4,ease:'power2.out'},11.8);`);
-push(`tl.fromTo('#logo',{opacity:0,scale:0.88},{opacity:1,scale:1,duration:1.0,ease:'expo.out'},11.95);`);
-push(`tl.fromTo('#lsweep',{x:0},{x:1000,duration:1.2,ease:'power2.inOut'},12.45);`);
+push(`tl.fromTo('#lglow',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:1.4,ease:'power2.out'},12.2);`);
+push(`tl.fromTo('#logo',{opacity:0,scale:0.88},{opacity:1,scale:1,duration:1.0,ease:'expo.out'},12.3);`);
+push(`tl.fromTo('#lsweep',{x:0},{x:1000,duration:1.2,ease:'power2.inOut'},12.75);`);
 push(`tl.fromTo('#logo',{y:0},{y:-6,duration:DUR[12.95,13.0],ease:'sine.inOut'},12.95);`);
 push(`tl.to('#logo',{opacity:0,scale:0.9,y:-40,duration:0.55,ease:'power2.in'},13.0);`);
 push(`tl.to('#lglow',{opacity:0,duration:0.8,ease:'power1.inOut'},13.05);`);
@@ -652,7 +660,7 @@ const mapped = js.map((line) => {
     .replace(/,(-?\d+(?:\.\d+)?)\);/g, (_, t) => `,${M(+t)});`);
 });
 for (const s of sfx) if (!s.abs) s.t = M(s.t);
-const LOGO_T = M(11.95);
+const LOGO_T = M(12.3);
 fs.writeFileSync(ROOT + 'data/timeline.json', JSON.stringify({ duration: DUR, logo: LOGO_T, hits: { cell: M(1.0), portal: M(3.55), mail: M(6.75), questions: [9.3, 9.5, 9.7, 9.9].map(M), collapse: M(11.25), window: M(13.3), endline: r3(VOT('e2').start + 2.6) }, holds, vo: VO3 }, null, 1));
 let audio = `<audio id="music" class="clip" src="assets/music/music.wav" data-start="0" data-duration="${DUR}" data-track-index="10" data-volume="1"></audio>\n`;
 for (const v of VO3) audio += `<audio id="vo-${v.id}" class="clip" src="assets/voice3/${v.id}.wav" data-start="${v.start}" data-duration="${v.dur}" data-track-index="11" data-volume="1"></audio>\n`;
@@ -705,6 +713,10 @@ ${INTRO_CSS}
 #oldgrain{position:absolute;inset:0;background:url("assets/brand/grain.png") 0 0/220px 220px repeat;opacity:.11;mix-blend-mode:overlay}
 #oldvig{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
 #intro{filter:saturate(.5) sepia(.16) brightness(.84) contrast(.97)}
+#hscrim{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(8,8,10,.82) 0%,rgba(8,8,10,.6) 60%,rgba(8,8,10,.35) 100%);opacity:0;z-index:7}
+#ihglow{position:absolute;left:460px;top:330px;width:1000px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.38),rgba(240,96,35,.1) 55%,rgba(240,96,35,0));opacity:0;z-index:7}
+#ihead.ihead{top:472px;z-index:8;transform-origin:50% 50%}
+#ihead .h1{font-size:88px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
 .icur{position:absolute;left:0;top:0;opacity:0;z-index:50}
 .cur svg path{fill:#fff;stroke:#211E1E;stroke-width:1.4;stroke-linejoin:round}
 .cur svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(10,8,8,.35))}
@@ -839,7 +851,9 @@ const html = `<!doctype html>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="1920" data-height="1080" data-fps="30">
   <div id="bg"><div class="base"></div><div class="amb" id="amb1"></div><div class="amb" id="amb2"></div><div class="beam"></div><div id="grid"></div><div id="grain"></div><div id="vignette"></div></div>
   <div id="oldbg"><div class="ob"></div><div class="haze"></div><div id="oldgrain"></div><div id="oldvig"></div></div>
-  ${intro.html}
+  ${intro.html.replace(IHEAD_RE, '')}
+  <div id="hscrim"></div><div id="ihglow"></div>
+  ${intro.html.match(IHEAD_RE)[0]}
   <div id="stage">
     <div id="ghosts"><i></i><i></i></div>
     <div id="win">
