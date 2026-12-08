@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
-"""Builds assets/music/music.wav (48 kHz stereo, the length of the film) from two cues made with
-MusicGen (tools/gen_music.py) and reads the cut points from data/timeline.json (written by build.mjs).
+"""v4 score → assets/music/music.wav (48 kHz stereo, the film's length).
+Cut points and hit points come from data/timeline.json (written by build.mjs).
 
-  0 → logo   Cue A: tense, worried, old. Dusty piano and low strings, made older: band-limited,
-             a little tape wobble, vinyl crackle, and a soft clock tick at 80 BPM.
-  logo       The transition: Cue A drains away under a riser, a low impact lands on the logo,
-             and Cue B blooms in (a filter opens over 1.6 s).
-  logo → end Cue B: bright modern corporate bed, ducked about 8 dB under every voice line.
-             It swells back up after the last line and fades out over the final 3.5 s.
-usage: python3 tools/make_music.py"""
-import json, subprocess, numpy as np
+THE OLD WAY (0 → logo), problem-section scoring as in SaaS launch films:
+  · Cue A (MusicGen): slow dissonant piano and low cello, made old (band-limited, wobble, crackle)
+  · a low drone that slowly swells: the tension builds as more tools pile up
+  · a clock whose tick speeds up from 70 to 140 BPM: time is being lost
+  · a low thud as each tool lands (spreadsheet, portal, mail)
+  · suck-out: everything drops to silence 0.3 s before the logo
+THE TURN (logo): a riser into that silence, then a deep impact on the logo
+ONE PLATFORM (logo → end):
+  · Cue B (MusicGen sections, crossfaded): modern product-launch bed, 118 BPM
+  · held under a low-pass while the logo is on screen, opening fully as the platform window appears
+  · ducked about 8 dB under the voice, released between lines
+  · rings out under the end line and fades by the last frame
+usage: python3 tools/make_music.py [A-candidate]  (default A1)"""
+import glob, json, subprocess, sys, numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter, sosfiltfilt, resample_poly
+from scipy.signal import butter, sosfiltfilt, sosfilt
 
 SR = 48000
 TL = json.load(open('data/timeline.json'))
-DUR, L = TL['duration'], TL['logo']
+DUR, L, HIT = TL['duration'], TL['logo'], TL['hits']
 n = int(round(SR * DUR))
 t = np.arange(n) / SR
-rng = np.random.default_rng(3)
+rng = np.random.default_rng(4)
+ACAND = sys.argv[1] if len(sys.argv) > 1 else 'A1'
 
 
 def load(path):
@@ -27,7 +34,7 @@ def load(path):
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 
 
-def ramp(a, b, tt=t):  # 0 before a, 1 after b, smooth in between
+def ramp(a, b, tt=t):
     r = np.clip((tt - a) / (b - a), 0, 1)
     return r * r * (3 - 2 * r)
 
@@ -43,97 +50,102 @@ def place(dst, src, at, gain=1.0):
         dst[i:j] += src[: j - i] * gain
 
 
-def bp(x, lo, hi):
-    return sosfiltfilt(butter(4, [lo, hi], 'band', fs=SR, output='sos'), x, axis=0)
+def filt(x, kind, f, order=4):
+    return sosfiltfilt(butter(order, f, kind, fs=SR, output='sos'), x, axis=0)
+
+
+def st(m):
+    return np.stack([m, m], 1)
 
 
 out = np.zeros((n, 2))
+END_A = L - 0.3  # suck-out: silence from here until the impact
 
-# ── Cue A: the chaos (0 → logo) ───────────────────────────────────────────────
-a = load('assets/music/cueA_raw.wav')
-need = int((L + 0.6) * SR)
-while len(a) < need:  # never needed for a ~12 s opening, but keep it safe
+# ── THE OLD WAY ──────────────────────────────────────────────────────────────
+nA = int(END_A * SR)
+ta = np.arange(nA) / SR
+a = load(f'assets/music/v4/{ACAND}.wav')
+while len(a) < nA:
     a = np.concatenate([a, a])
-a = a[:need]
-ta = np.arange(len(a)) / SR
-# old: narrow band, slight tape wobble (time-varying delay), mono-ish
-wob = 0.0016 * np.sin(2 * np.pi * 0.55 * ta) + 0.0007 * np.sin(2 * np.pi * 3.1 * ta)
-idx = np.clip(np.arange(len(a)) - wob * SR, 0, len(a) - 1)
-a = np.stack([np.interp(idx, np.arange(len(a)), a[:, c]) for c in range(2)], 1)
-a = bp(a, 140, 4200)
-mid = a.mean(1, keepdims=True)
-a = mid * 0.75 + a * 0.25
-a *= 10 ** ((-20 - rms_db(a)) / 20)
-# vinyl crackle + hiss
-crk = np.zeros(len(a))
-pops = rng.integers(0, len(a), int(len(a) / SR * 14))
-crk[pops] = rng.normal(0, 0.18, len(pops))
-crk = bp(np.stack([crk, crk], 1), 900, 7000) + bp(rng.normal(0, 0.003, (len(a), 2)), 2000, 9000)
-a += crk
-# the clock: a soft woody tick every 0.75 s (80 BPM), alternating tick / tock
-tick_len = int(0.03 * SR)
-tk = np.arange(tick_len) / SR
-for k, tt in enumerate(np.arange(0.4, L - 0.6, 0.75)):
-    f = 2600 if k % 2 == 0 else 2100
-    s = np.sin(2 * np.pi * f * tk) * np.exp(-tk * 260) * 0.05
-    place(a, np.stack([s, s], 1), tt)
-env_a = ramp(0, 0.4, ta) * (1 - ramp(L - 1.4, L + 0.05, ta))  # drains away into the riser
-a *= env_a[:, None]
+a = a[:nA]
+wob = 0.0018 * np.sin(2 * np.pi * 0.5 * ta) + 0.0006 * np.sin(2 * np.pi * 2.9 * ta)
+idx = np.clip(np.arange(nA) - wob * SR, 0, nA - 1)
+a = np.stack([np.interp(idx, np.arange(nA), a[:, c]) for c in range(2)], 1)
+a = filt(a, 'band', [120, 4000])
+a = a.mean(1, keepdims=True) * 0.7 + a * 0.3
+a *= 10 ** ((-21 - rms_db(a)) / 20)
+crk = np.zeros(nA)
+p = rng.integers(0, nA, int(END_A * 16))
+crk[p] = rng.normal(0, 0.16, len(p))
+a += filt(st(crk), 'band', [900, 7000]) + filt(rng.normal(0, 0.0025, (nA, 2)), 'band', [2000, 9000])
+# drone: D2 + slightly sharp A2 + D1 sub, swelling as the tools pile up
+dr = (np.sin(2 * np.pi * 73.42 * ta) * 0.5 + np.sin(2 * np.pi * 110.4 * ta + 1) * 0.28
+      + np.sin(2 * np.pi * 36.71 * ta) * 0.45 + np.sin(2 * np.pi * 77.8 * ta) * 0.12)  # the E♭ rub is the unease
+dr *= 0.5 + 0.5 * np.sin(2 * np.pi * 0.22 * ta) ** 2
+a += st(dr) * (0.012 + 0.05 * ramp(1.0, END_A, ta) ** 1.6)[:, None]
+# clock: 70 → 140 BPM
+tk_t, tt_ = [], 0.35
+while tt_ < END_A - 0.1:
+    tk_t.append(tt_)
+    bpm = 70 + 70 * (tt_ / END_A) ** 1.8
+    tt_ += 60 / bpm
+tl_ = np.arange(int(0.035 * SR)) / SR
+for k, x in enumerate(tk_t):
+    s = np.sin(2 * np.pi * (2500 if k % 2 == 0 else 1950) * tl_) * np.exp(-tl_ * 240) * (0.045 + 0.03 * x / END_A)
+    place(a, st(s), x)
+# a low thud as each tool lands
+thud = filt(load('assets/sfx/impact-bass-2.mp3'), 'low', 160)
+thud = thud[: int(1.6 * SR)] * (1 - ramp(1.0, 1.6, np.arange(int(1.6 * SR)) / SR))[:, None]
+for h, g in [(HIT['cell'], -24), (HIT['portal'], -18), (HIT['mail'], -17)]:
+    place(a, thud, h - 0.02, 10 ** (g / 20))
+a *= (ramp(0, 0.5, ta) * (1 - ramp(END_A - 0.12, END_A, ta)))[:, None]
 place(out, a, 0)
 
-# ── the transition ───────────────────────────────────────────────────────────
-r = load('assets/sfx/riser.mp3')[: int(4.4 * SR)]
-r *= (1 - ramp(4.0, 4.4, np.arange(len(r)) / SR))[:, None]
-place(out, r, L - 3.35, 10 ** (-12 / 20))  # the riser peaks just before the logo
-imp = load('assets/sfx/impact-bass-1.mp3')
-place(out, imp, L - 0.02, 10 ** (-9 / 20))
+# ── THE TURN ─────────────────────────────────────────────────────────────────
+r = load('assets/sfx/riser.mp3')[: int(3.5 * SR)]
+r *= (1 - ramp(3.2, 3.5, np.arange(len(r)) / SR))[:, None]
+place(out, r, END_A - 3.5, 10 ** (-13 / 20))  # peaks, then the suck-out
+place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.02, 10 ** (-8 / 20))
 
-# ── Cue B: one platform (logo → end) ─────────────────────────────────────────
-# sections cueB_0..3, each made level-matched and joined with 2.5 s equal-power crossfades
-import glob
+# ── ONE PLATFORM ─────────────────────────────────────────────────────────────
 secs = []
-for f in sorted(glob.glob('assets/music/cueB_[0-9].wav')):
+for f in sorted(glob.glob('assets/music/v4/B[0-9].wav')):
     x = load(f)
-    x = x[: len(x) - int(0.3 * SR)]  # MusicGen endings can tail off; trim a little
-    secs.append(x * 10 ** ((-19 - rms_db(x)) / 20))
+    x = x[int(0.1 * SR): len(x) - int(0.4 * SR)]
+    secs.append(x * 10 ** ((-18 - rms_db(x)) / 20))
+order = list(range(len(secs))) + [1]  # the second section returns as the closing section
 xf = int(2.5 * SR)
-w = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]
-b = secs[0]
-for x in secs[1:]:
-    b = np.concatenate([b[:-xf], b[-xf:] * np.cos(np.linspace(0, np.pi / 2, xf))[:, None] + x[:xf] * w, x[xf:]])
+ci = np.linspace(0, np.pi / 2, xf)[:, None]
+b = secs[order[0]]
+for k in order[1:]:
+    x = secs[k]
+    b = np.concatenate([b[:-xf], b[-xf:] * np.cos(ci) + x[:xf] * np.sin(ci), x[xf:]])
 lenB = n - int(L * SR)
-if len(b) < lenB:  # crossfade-loop the tail if MusicGen came up short
-    xf = int(2.0 * SR)
-    while len(b) < lenB:
-        seg = b[int(len(b) * 0.25):]
-        w = np.linspace(0, 1, xf)[:, None]
-        b = np.concatenate([b[:-xf], b[-xf:] * (1 - w) + seg[:xf] * w, seg[xf:]])
-b = b[:lenB]
-tb = np.arange(lenB) / SR
-b = sosfiltfilt(butter(2, 70, 'high', fs=SR, output='sos'), b, axis=0)
-b *= 10 ** ((-19 - rms_db(b)) / 20)
-# bloom: a low-passed copy crossfades to the full bed over 1.6 s
-lo = sosfiltfilt(butter(4, 700, 'low', fs=SR, output='sos'), b, axis=0)
-op = ramp(0.15, 1.75, tb)[:, None]
+while len(b) < lenB:
+    b = np.concatenate([b[:-xf], b[-xf:] * np.cos(ci) + secs[2][:xf] * np.sin(ci), secs[2][xf:]])
+b = filt(b[:lenB], 'high', 60, 2)
+tb = np.arange(lenB) / SR + L
+# low-passed while the logo holds; opens over 1.2 s as the window appears
+lo = filt(b, 'low', 600)
+op = (0.15 + 0.85 * ramp(HIT['window'] - 0.6, HIT['window'] + 0.6, tb))[:, None]
 b = lo * (1 - op) + b * op
-b *= ramp(0, 0.12, tb)[:, None]
+b *= (0.55 + 0.45 * ramp(HIT['window'] - 0.6, HIT['window'] + 0.6, tb))[:, None]
+b *= ramp(L, L + 0.08, tb)[:, None]
 place(out, b, L)
 
-# ── duck under the voice; swell at the end; fade ─────────────────────────────
+# ── voice ducking, end, level ────────────────────────────────────────────────
 duck = np.ones(n)
 for v in TL['vo']:
-    if v['id'].startswith('i'):
-        depth = 4  # the opening cue is already quiet
-    else:
-        depth = 8
-    s0, s1 = v['start'] - 0.2, v['start'] + v['dur'] + 0.15
+    depth = 5 if v['id'].startswith('i') else 8
+    s0, s1 = v['start'] - 0.2, v['start'] + v['dur'] + 0.12
     w = ramp(s0, s0 + 0.2) * (1 - ramp(s1, s1 + 0.45))
     duck = np.minimum(duck, 1 - w * (1 - 10 ** (-depth / 20)))
 out *= duck[:, None]
-out *= (1 - ramp(DUR - 3.6, DUR - 0.05))[:, None]
-out *= 10 ** (-1.5 / 20)
-peak = np.abs(out).max()
-if peak > 0.95:
-    out *= 0.95 / peak
+out *= (1 - ramp(HIT['endline'] + 0.8, DUR - 0.05))[:, None]
+out *= 10 ** (-1.0 / 20)
+pk = np.abs(out).max()
+if pk > 0.93:
+    out *= 0.93 / pk
 wavfile.write('assets/music/music.wav', SR, (out * 32767).astype(np.int16))
-print('music.wav', round(n / SR, 3), 's, logo at', L, 's, peak', round(20 * np.log10(np.abs(out).max()), 1), 'dBFS')
+print('music.wav', round(n / SR, 3), 's · logo', L, '· window', HIT['window'], '· A =', ACAND,
+      '· peak', round(20 * np.log10(np.abs(out).max()), 1), 'dBFS')

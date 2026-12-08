@@ -1,6 +1,20 @@
 {
  "duration": 151.313,
  "logo": 12.361,
+ "hits": {
+  "cell": 1,
+  "portal": 3.554,
+  "mail": 7.161,
+  "questions": [
+   9.711,
+   9.911,
+   10.111,
+   10.311
+  ],
+  "collapse": 11.661,
+  "window": 16.009,
+  "endline": 147.518
+ },
  "holds": [
   [
    2.6,

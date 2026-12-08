@@ -653,7 +653,7 @@ const mapped = js.map((line) => {
 });
 for (const s of sfx) if (!s.abs) s.t = M(s.t);
 const LOGO_T = M(11.95);
-fs.writeFileSync(ROOT + 'data/timeline.json', JSON.stringify({ duration: DUR, logo: LOGO_T, holds, vo: VO3 }, null, 1));
+fs.writeFileSync(ROOT + 'data/timeline.json', JSON.stringify({ duration: DUR, logo: LOGO_T, hits: { cell: M(1.0), portal: M(3.55), mail: M(6.75), questions: [9.3, 9.5, 9.7, 9.9].map(M), collapse: M(11.25), window: M(13.3), endline: r3(VOT('e2').start + 2.6) }, holds, vo: VO3 }, null, 1));
 let audio = `<audio id="music" class="clip" src="assets/music/music.wav" data-start="0" data-duration="${DUR}" data-track-index="10" data-volume="1"></audio>\n`;
 for (const v of VO3) audio += `<audio id="vo-${v.id}" class="clip" src="assets/voice3/${v.id}.wav" data-start="${v.start}" data-duration="${v.dur}" data-track-index="11" data-volume="1"></audio>\n`;
 const lanes = {};
