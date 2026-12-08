@@ -108,21 +108,46 @@ place(out, r, END_A - 3.5, 10 ** (-13 / 20))  # peaks, then the suck-out
 place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.02, 10 ** (-8 / 20))
 
 # ── ONE PLATFORM ─────────────────────────────────────────────────────────────
+def beat_grid(x):
+    """Beat period and phase (s) from the onset envelope: joins land on the beat."""
+    m = x.mean(1)
+    hop = SR // 100
+    env = np.sqrt(np.convolve(m ** 2, np.ones(hop * 2) / (hop * 2), 'same')[::hop])
+    on = np.maximum(np.diff(env), 0)
+    on -= on.mean()
+    ac = np.correlate(on, on, 'full')[len(on) - 1:]
+    lags = np.arange(len(ac)) / 100
+    k = (lags > 0.4) & (lags < 0.8)
+    P = lags[k][np.argmax(ac[k])]
+    pk = int(round(P * 100))
+    score = [on[o::pk].sum() for o in range(pk)]
+    return P, np.argmax(score) / 100
+
+
 secs = []
 for f in sorted(glob.glob('assets/music/v4/B[0-9].wav')):
     x = load(f)
-    x = x[int(0.1 * SR): len(x) - int(0.4 * SR)]
-    secs.append(x * 10 ** ((-18 - rms_db(x)) / 20))
+    P, ph = beat_grid(x)
+    x = x[int(ph * SR):]  # each section starts on a beat
+    nb = int((len(x) / SR - 0.5) / P)  # whole beats only
+    x = x[: int(nb * P * SR)]
+    secs.append((x * 10 ** ((-18 - rms_db(x)) / 20), P))
+    print(f, 'beat', round(P, 3), 's (', round(60 / P, 1), 'BPM ), phase', ph)
 order = list(range(len(secs))) + [1]  # the second section returns as the closing section
-xf = int(2.5 * SR)
-ci = np.linspace(0, np.pi / 2, xf)[:, None]
-b = secs[order[0]]
+
+
+def join(b, x, P):
+    xf = int(4 * P * SR)  # a one-bar crossfade, on the beat
+    ci = np.linspace(0, np.pi / 2, xf)[:, None]
+    return np.concatenate([b[:-xf], b[-xf:] * np.cos(ci) + x[:xf] * np.sin(ci), x[xf:]])
+
+
+b = secs[order[0]][0]
 for k in order[1:]:
-    x = secs[k]
-    b = np.concatenate([b[:-xf], b[-xf:] * np.cos(ci) + x[:xf] * np.sin(ci), x[xf:]])
+    b = join(b, *secs[k])
 lenB = n - int(L * SR)
 while len(b) < lenB:
-    b = np.concatenate([b[:-xf], b[-xf:] * np.cos(ci) + secs[2][:xf] * np.sin(ci), secs[2][xf:]])
+    b = join(b, *secs[2])
 b = filt(b[:lenB], 'high', 60, 2)
 tb = np.arange(lenB) / SR + L
 # low-passed while the logo holds; opens over 1.2 s as the window appears
