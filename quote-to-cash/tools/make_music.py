@@ -63,7 +63,7 @@ a = np.stack([np.interp(idx, np.arange(len(a)), a[:, c]) for c in range(2)], 1)
 a = bp(a, 140, 4200)
 mid = a.mean(1, keepdims=True)
 a = mid * 0.75 + a * 0.25
-a *= 10 ** ((-23 - rms_db(a)) / 20)
+a *= 10 ** ((-20 - rms_db(a)) / 20)
 # vinyl crackle + hiss
 crk = np.zeros(len(a))
 pops = rng.integers(0, len(a), int(len(a) / SR * 14))
