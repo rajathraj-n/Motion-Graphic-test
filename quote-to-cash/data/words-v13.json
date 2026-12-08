@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Racknap",
+    "start": 0.04,
+    "end": 0.58,
+    "id": "w0"
+  },
+  {
+    "text": "easy.",
+    "start": 0.59,
+    "end": 1.24,
+    "id": "w1"
+  },
+  {
+    "text": "Quote",
+    "start": 1.27,
+    "end": 1.56,
+    "id": "w2"
+  },
+  {
+    "text": "to",
+    "start": 1.56,
+    "end": 1.69,
+    "id": "w3"
+  },
+  {
+    "text": "cash",
+    "start": 1.69,
+    "end": 1.95,
+    "id": "w4"
+  },
+  {
+    "text": "made",
+    "start": 1.95,
+    "end": 2.21,
+    "id": "w5"
+  },
+  {
+    "text": "easy.",
+    "start": 2.21,
+    "end": 2.58,
+    "id": "w6"
+  }
+]

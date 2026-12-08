@@ -1,0 +1,62 @@
+[
+  {
+    "text": "With",
+    "start": 0.04,
+    "end": 0.33,
+    "id": "w0"
+  },
+  {
+    "text": "Racknap",
+    "start": 0.33,
+    "end": 0.9,
+    "id": "w1"
+  },
+  {
+    "text": "easy,",
+    "start": 0.9,
+    "end": 1.44,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 1.47,
+    "end": 1.63,
+    "id": "w3"
+  },
+  {
+    "text": "whole",
+    "start": 1.63,
+    "end": 1.94,
+    "id": "w4"
+  },
+  {
+    "text": "deal",
+    "start": 1.94,
+    "end": 2.19,
+    "id": "w5"
+  },
+  {
+    "text": "runs",
+    "start": 2.19,
+    "end": 2.44,
+    "id": "w6"
+  },
+  {
+    "text": "on",
+    "start": 2.44,
+    "end": 2.56,
+    "id": "w7"
+  },
+  {
+    "text": "one",
+    "start": 2.56,
+    "end": 2.7,
+    "id": "w8"
+  },
+  {
+    "text": "platform.",
+    "start": 2.77,
+    "end": 3.34,
+    "id": "w9"
+  }
+]

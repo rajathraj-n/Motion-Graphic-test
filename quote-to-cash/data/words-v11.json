@@ -1,0 +1,116 @@
+[
+  {
+    "text": "Step",
+    "start": 0.15,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "eight,",
+    "start": 0.32,
+    "end": 0.83,
+    "id": "w1"
+  },
+  {
+    "text": "payment,",
+    "start": 0.87,
+    "end": 1.51,
+    "id": "w2"
+  },
+  {
+    "text": "record",
+    "start": 1.74,
+    "end": 1.96,
+    "id": "w3"
+  },
+  {
+    "text": "the",
+    "start": 1.98,
+    "end": 2.15,
+    "id": "w4"
+  },
+  {
+    "text": "payment,",
+    "start": 2.2,
+    "end": 2.85,
+    "id": "w5"
+  },
+  {
+    "text": "and",
+    "start": 2.85,
+    "end": 2.96,
+    "id": "w6"
+  },
+  {
+    "text": "the",
+    "start": 3.01,
+    "end": 3.11,
+    "id": "w7"
+  },
+  {
+    "text": "invoice",
+    "start": 3.11,
+    "end": 3.44,
+    "id": "w8"
+  },
+  {
+    "text": "shows",
+    "start": 3.44,
+    "end": 3.74,
+    "id": "w9"
+  },
+  {
+    "text": "paid.",
+    "start": 3.81,
+    "end": 4.72,
+    "id": "w10"
+  },
+  {
+    "text": "The",
+    "start": 4.87,
+    "end": 4.88,
+    "id": "w11"
+  },
+  {
+    "text": "receipt",
+    "start": 4.88,
+    "end": 5.26,
+    "id": "w12"
+  },
+  {
+    "text": "is",
+    "start": 5.26,
+    "end": 5.36,
+    "id": "w13"
+  },
+  {
+    "text": "waiting",
+    "start": 5.36,
+    "end": 5.74,
+    "id": "w14"
+  },
+  {
+    "text": "in",
+    "start": 5.74,
+    "end": 5.84,
+    "id": "w15"
+  },
+  {
+    "text": "the",
+    "start": 5.84,
+    "end": 5.95,
+    "id": "w16"
+  },
+  {
+    "text": "customer's",
+    "start": 6,
+    "end": 6.53,
+    "id": "w17"
+  },
+  {
+    "text": "workspace.",
+    "start": 6.53,
+    "end": 7.24,
+    "id": "w18"
+  }
+]

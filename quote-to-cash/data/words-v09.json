@@ -1,0 +1,152 @@
+[
+  {
+    "text": "Step",
+    "start": 0.1,
+    "end": 0.35,
+    "id": "w0"
+  },
+  {
+    "text": "6.",
+    "start": 0.41,
+    "end": 0.79,
+    "id": "w1"
+  },
+  {
+    "text": "Reconciliation.",
+    "start": 1.08,
+    "end": 2.46,
+    "id": "w2"
+  },
+  {
+    "text": "Compare",
+    "start": 2.46,
+    "end": 2.88,
+    "id": "w3"
+  },
+  {
+    "text": "against",
+    "start": 2.88,
+    "end": 3.3,
+    "id": "w4"
+  },
+  {
+    "text": "the",
+    "start": 3.3,
+    "end": 3.48,
+    "id": "w5"
+  },
+  {
+    "text": "vendor's",
+    "start": 3.48,
+    "end": 3.93,
+    "id": "w6"
+  },
+  {
+    "text": "data.",
+    "start": 4.2,
+    "end": 4.4,
+    "id": "w7"
+  },
+  {
+    "text": "The",
+    "start": 4.4,
+    "end": 4.59,
+    "id": "w8"
+  },
+  {
+    "text": "vendor",
+    "start": 4.59,
+    "end": 4.97,
+    "id": "w9"
+  },
+  {
+    "text": "shows",
+    "start": 4.97,
+    "end": 5.22,
+    "id": "w10"
+  },
+  {
+    "text": "29",
+    "start": 5.32,
+    "end": 5.68,
+    "id": "w11"
+  },
+  {
+    "text": "licenses.",
+    "start": 5.68,
+    "end": 6.96,
+    "id": "w12"
+  },
+  {
+    "text": "RAC",
+    "start": 7.01,
+    "end": 7.15,
+    "id": "w13"
+  },
+  {
+    "text": "NAP",
+    "start": 7.15,
+    "end": 7.31,
+    "id": "w14"
+  },
+  {
+    "text": "shows",
+    "start": 7.37,
+    "end": 7.67,
+    "id": "w15"
+  },
+  {
+    "text": "30.",
+    "start": 7.67,
+    "end": 8.27,
+    "id": "w16"
+  },
+  {
+    "text": "The",
+    "start": 8.27,
+    "end": 8.47,
+    "id": "w17"
+  },
+  {
+    "text": "mismatch",
+    "start": 8.47,
+    "end": 9,
+    "id": "w18"
+  },
+  {
+    "text": "is",
+    "start": 9,
+    "end": 9.06,
+    "id": "w19"
+  },
+  {
+    "text": "flagged",
+    "start": 9.31,
+    "end": 9.6,
+    "id": "w20"
+  },
+  {
+    "text": "before",
+    "start": 9.6,
+    "end": 9.93,
+    "id": "w21"
+  },
+  {
+    "text": "the",
+    "start": 10.05,
+    "end": 10.2,
+    "id": "w22"
+  },
+  {
+    "text": "next",
+    "start": 10.2,
+    "end": 10.45,
+    "id": "w23"
+  },
+  {
+    "text": "bill.",
+    "start": 10.45,
+    "end": 10.89,
+    "id": "w24"
+  }
+]

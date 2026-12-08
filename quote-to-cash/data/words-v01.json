@@ -1,0 +1,200 @@
+[
+  {
+    "text": "A",
+    "start": 0.02,
+    "end": 0.06,
+    "id": "w0"
+  },
+  {
+    "text": "customer",
+    "start": 0.12,
+    "end": 0.7,
+    "id": "w1"
+  },
+  {
+    "text": "wants",
+    "start": 0.7,
+    "end": 1.09,
+    "id": "w2"
+  },
+  {
+    "text": "30",
+    "start": 1.09,
+    "end": 1.56,
+    "id": "w3"
+  },
+  {
+    "text": "more",
+    "start": 1.56,
+    "end": 1.87,
+    "id": "w4"
+  },
+  {
+    "text": "cloud",
+    "start": 1.87,
+    "end": 2.24,
+    "id": "w5"
+  },
+  {
+    "text": "seats.",
+    "start": 2.26,
+    "end": 2.92,
+    "id": "w6"
+  },
+  {
+    "text": "The",
+    "start": 2.95,
+    "end": 3.12,
+    "id": "w7"
+  },
+  {
+    "text": "quote",
+    "start": 3.12,
+    "end": 3.45,
+    "id": "w8"
+  },
+  {
+    "text": "is",
+    "start": 3.45,
+    "end": 3.58,
+    "id": "w9"
+  },
+  {
+    "text": "in",
+    "start": 3.58,
+    "end": 3.71,
+    "id": "w10"
+  },
+  {
+    "text": "a",
+    "start": 3.71,
+    "end": 3.76,
+    "id": "w11"
+  },
+  {
+    "text": "spreadsheet,",
+    "start": 3.82,
+    "end": 4.68,
+    "id": "w12"
+  },
+  {
+    "text": "the",
+    "start": 4.7,
+    "end": 4.92,
+    "id": "w13"
+  },
+  {
+    "text": "order",
+    "start": 4.92,
+    "end": 5.31,
+    "id": "w14"
+  },
+  {
+    "text": "is",
+    "start": 5.31,
+    "end": 5.47,
+    "id": "w15"
+  },
+  {
+    "text": "in",
+    "start": 5.47,
+    "end": 5.63,
+    "id": "w16"
+  },
+  {
+    "text": "a",
+    "start": 5.63,
+    "end": 5.76,
+    "id": "w17"
+  },
+  {
+    "text": "vendor",
+    "start": 5.76,
+    "end": 6.18,
+    "id": "w18"
+  },
+  {
+    "text": "portal,",
+    "start": 6.18,
+    "end": 6.68,
+    "id": "w19"
+  },
+  {
+    "text": "and",
+    "start": 6.71,
+    "end": 6.9,
+    "id": "w20"
+  },
+  {
+    "text": "the",
+    "start": 6.9,
+    "end": 7.12,
+    "id": "w21"
+  },
+  {
+    "text": "invoice",
+    "start": 7.12,
+    "end": 7.62,
+    "id": "w22"
+  },
+  {
+    "text": "is",
+    "start": 7.75,
+    "end": 7.8,
+    "id": "w23"
+  },
+  {
+    "text": "buried",
+    "start": 7.8,
+    "end": 8.24,
+    "id": "w24"
+  },
+  {
+    "text": "in",
+    "start": 8.32,
+    "end": 8.33,
+    "id": "w25"
+  },
+  {
+    "text": "email.",
+    "start": 8.4,
+    "end": 8.94,
+    "id": "w26"
+  },
+  {
+    "text": "So",
+    "start": 9.07,
+    "end": 9.1,
+    "id": "w27"
+  },
+  {
+    "text": "where",
+    "start": 9.16,
+    "end": 9.45,
+    "id": "w28"
+  },
+  {
+    "text": "does",
+    "start": 9.45,
+    "end": 9.69,
+    "id": "w29"
+  },
+  {
+    "text": "the",
+    "start": 9.69,
+    "end": 9.87,
+    "id": "w30"
+  },
+  {
+    "text": "deal",
+    "start": 9.87,
+    "end": 9.99,
+    "id": "w31"
+  },
+  {
+    "text": "stand?",
+    "start": 10.12,
+    "end": 10.6,
+    "id": "w32"
+  }
+]

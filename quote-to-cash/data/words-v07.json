@@ -1,0 +1,68 @@
+[
+  {
+    "text": "Step",
+    "start": 0.1,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "four,",
+    "start": 0.41,
+    "end": 0.67,
+    "id": "w1"
+  },
+  {
+    "text": "provisioning.",
+    "start": 0.92,
+    "end": 1.98,
+    "id": "w2"
+  },
+  {
+    "text": "Operations",
+    "start": 2.08,
+    "end": 2.64,
+    "id": "w3"
+  },
+  {
+    "text": "follows",
+    "start": 2.64,
+    "end": 3.1,
+    "id": "w4"
+  },
+  {
+    "text": "fulfillment",
+    "start": 3.1,
+    "end": 3.46,
+    "id": "w5"
+  },
+  {
+    "text": "until",
+    "start": 3.94,
+    "end": 4.09,
+    "id": "w6"
+  },
+  {
+    "text": "the",
+    "start": 4.25,
+    "end": 4.29,
+    "id": "w7"
+  },
+  {
+    "text": "service",
+    "start": 4.29,
+    "end": 4.5,
+    "id": "w8"
+  },
+  {
+    "text": "is",
+    "start": 4.75,
+    "end": 4.8,
+    "id": "w9"
+  },
+  {
+    "text": "provisioned.",
+    "start": 4.8,
+    "end": 5.62,
+    "id": "w10"
+  }
+]

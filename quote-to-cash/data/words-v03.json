@@ -1,0 +1,110 @@
+[
+  {
+    "text": "It",
+    "start": 0.03,
+    "end": 0.08,
+    "id": "w0"
+  },
+  {
+    "text": "starts",
+    "start": 0.18,
+    "end": 0.48,
+    "id": "w1"
+  },
+  {
+    "text": "on",
+    "start": 0.5,
+    "end": 0.62,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 0.62,
+    "end": 0.81,
+    "id": "w3"
+  },
+  {
+    "text": "business",
+    "start": 0.81,
+    "end": 1.31,
+    "id": "w4"
+  },
+  {
+    "text": "overview,",
+    "start": 1.31,
+    "end": 1.84,
+    "id": "w5"
+  },
+  {
+    "text": "with",
+    "start": 1.87,
+    "end": 2.05,
+    "id": "w6"
+  },
+  {
+    "text": "renewals",
+    "start": 2.08,
+    "end": 2.54,
+    "id": "w7"
+  },
+  {
+    "text": "and",
+    "start": 2.59,
+    "end": 2.73,
+    "id": "w8"
+  },
+  {
+    "text": "the",
+    "start": 2.75,
+    "end": 2.92,
+    "id": "w9"
+  },
+  {
+    "text": "work",
+    "start": 2.92,
+    "end": 3.17,
+    "id": "w10"
+  },
+  {
+    "text": "that",
+    "start": 3.21,
+    "end": 3.42,
+    "id": "w11"
+  },
+  {
+    "text": "needs",
+    "start": 3.72,
+    "end": 3.84,
+    "id": "w12"
+  },
+  {
+    "text": "attention.",
+    "start": 3.89,
+    "end": 4.76,
+    "id": "w13"
+  },
+  {
+    "text": "Let's",
+    "start": 4.79,
+    "end": 5.05,
+    "id": "w14"
+  },
+  {
+    "text": "create",
+    "start": 5.05,
+    "end": 5.4,
+    "id": "w15"
+  },
+  {
+    "text": "a",
+    "start": 5.4,
+    "end": 5.45,
+    "id": "w16"
+  },
+  {
+    "text": "quote.",
+    "start": 5.45,
+    "end": 5.96,
+    "id": "w17"
+  }
+]
