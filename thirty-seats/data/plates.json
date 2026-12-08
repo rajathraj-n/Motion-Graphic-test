@@ -1,0 +1,1342 @@
+{
+ "overview": {
+  "file": "assets/plates/overview.png",
+  "w": 1600,
+  "h": 1150,
+  "full": true,
+  "anchors": {
+   "heading": {
+    "x": 294,
+    "y": 102.5,
+    "w": 231.1,
+    "h": 33
+   },
+   "createQuote": {
+    "x": 1417.3,
+    "y": 100,
+    "w": 140.7,
+    "h": 38
+   },
+   "renewal": {
+    "x": 1111.6,
+    "y": 385,
+    "w": 375.4,
+    "h": 17
+   },
+   "attention": {
+    "x": 317,
+    "y": 752.6,
+    "w": 1170,
+    "h": 17
+   }
+  }
+ },
+ "overview-hover": {
+  "file": "assets/plates/overview-hover.png",
+  "w": 1600,
+  "h": 1150,
+  "full": true,
+  "anchors": {
+   "createQuote": {
+    "x": 1417.3,
+    "y": 100,
+    "w": 140.7,
+    "h": 38
+   }
+  }
+ },
+ "quote-empty": {
+  "file": "assets/plates/quote-empty.png",
+  "w": 1600,
+  "h": 1099,
+  "full": true,
+  "anchors": {
+   "account": {
+    "x": 613,
+    "y": 254,
+    "w": 284,
+    "h": 40
+   },
+   "planPanel": {
+    "x": 955,
+    "y": 188,
+    "w": 174,
+    "h": 20
+   },
+   "items": {
+    "x": 315,
+    "y": 579,
+    "w": 159.6,
+    "h": 20
+   },
+   "save": {
+    "x": 1455.1,
+    "y": 992,
+    "w": 102.9,
+    "h": 37
+   }
+  }
+ },
+ "quote-account": {
+  "file": "assets/plates/quote-account.png",
+  "w": 1600,
+  "h": 1227,
+  "full": true,
+  "anchors": {
+   "account": {
+    "x": 613,
+    "y": 254,
+    "w": 284,
+    "h": 40
+   },
+   "planPanel": {
+    "x": 955,
+    "y": 188,
+    "w": 174,
+    "h": 20
+   },
+   "items": {
+    "x": 315,
+    "y": 707,
+    "w": 159.6,
+    "h": 20
+   },
+   "save": {
+    "x": 1455.1,
+    "y": 1120,
+    "w": 102.9,
+    "h": 37
+   },
+   "premiumAdd": {
+    "x": 1465.8,
+    "y": 413,
+    "w": 71.3,
+    "h": 32
+   },
+   "premiumRow": {
+    "x": 955,
+    "y": 403,
+    "w": 582,
+    "h": 53
+   }
+  }
+ },
+ "quote-account-hover": {
+  "file": "assets/plates/quote-account-hover.png",
+  "w": 1600,
+  "h": 1227,
+  "full": true,
+  "anchors": {
+   "premiumAdd": {
+    "x": 1465.8,
+    "y": 413,
+    "w": 71.3,
+    "h": 32
+   }
+  }
+ },
+ "quote-line1": {
+  "file": "assets/plates/quote-line1.png",
+  "w": 1600,
+  "h": 1226,
+  "full": true,
+  "anchors": {
+   "account": {
+    "x": 613,
+    "y": 254,
+    "w": 284,
+    "h": 40
+   },
+   "planPanel": {
+    "x": 955,
+    "y": 188,
+    "w": 174,
+    "h": 20
+   },
+   "items": {
+    "x": 315,
+    "y": 707,
+    "w": 159.6,
+    "h": 20
+   },
+   "save": {
+    "x": 1455.1,
+    "y": 1118.5,
+    "w": 102.9,
+    "h": 37
+   },
+   "premiumRow": {
+    "x": 955,
+    "y": 403,
+    "w": 582,
+    "h": 53
+   },
+   "qty": {
+    "x": 383.9,
+    "y": 799.3,
+    "w": 76,
+    "h": 23
+   },
+   "total": {
+    "x": 1400.2,
+    "y": 852.5,
+    "w": 136.8,
+    "h": 17
+   },
+   "lineTotal": {
+    "x": 1354.3,
+    "y": 802.3,
+    "w": 50,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "quote-line3": {
+  "file": "assets/plates/quote-line3.png",
+  "w": 1600,
+  "h": 1226,
+  "full": true,
+  "anchors": {
+   "account": {
+    "x": 613,
+    "y": 254,
+    "w": 284,
+    "h": 40
+   },
+   "planPanel": {
+    "x": 955,
+    "y": 188,
+    "w": 174,
+    "h": 20
+   },
+   "items": {
+    "x": 315,
+    "y": 707,
+    "w": 159.6,
+    "h": 20
+   },
+   "save": {
+    "x": 1455.1,
+    "y": 1118.5,
+    "w": 102.9,
+    "h": 37
+   },
+   "premiumRow": {
+    "x": 955,
+    "y": 403,
+    "w": 582,
+    "h": 53
+   },
+   "qty": {
+    "x": 383.9,
+    "y": 799.3,
+    "w": 76,
+    "h": 23
+   },
+   "total": {
+    "x": 1400.1,
+    "y": 852.5,
+    "w": 136.9,
+    "h": 17
+   },
+   "lineTotal": {
+    "x": 1354.3,
+    "y": 802.3,
+    "w": 50.1,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "quote-line30": {
+  "file": "assets/plates/quote-line30.png",
+  "w": 1600,
+  "h": 1226,
+  "full": true,
+  "anchors": {
+   "account": {
+    "x": 613,
+    "y": 254,
+    "w": 284,
+    "h": 40
+   },
+   "planPanel": {
+    "x": 955,
+    "y": 188,
+    "w": 174,
+    "h": 20
+   },
+   "items": {
+    "x": 315,
+    "y": 707,
+    "w": 159.6,
+    "h": 20
+   },
+   "save": {
+    "x": 1455.1,
+    "y": 1118.5,
+    "w": 102.9,
+    "h": 37
+   },
+   "premiumRow": {
+    "x": 955,
+    "y": 403,
+    "w": 582,
+    "h": 53
+   },
+   "qty": {
+    "x": 383.6,
+    "y": 799.3,
+    "w": 76,
+    "h": 23
+   },
+   "total": {
+    "x": 1390.6,
+    "y": 852.5,
+    "w": 146.4,
+    "h": 17
+   },
+   "lineTotal": {
+    "x": 1349,
+    "y": 802.3,
+    "w": 59.5,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "quote-ready": {
+  "file": "assets/plates/quote-ready.png",
+  "w": 1600,
+  "h": 1226,
+  "full": true,
+  "anchors": {
+   "account": {
+    "x": 613,
+    "y": 254,
+    "w": 284,
+    "h": 40
+   },
+   "planPanel": {
+    "x": 955,
+    "y": 188,
+    "w": 174,
+    "h": 20
+   },
+   "items": {
+    "x": 315,
+    "y": 707,
+    "w": 159.6,
+    "h": 20
+   },
+   "save": {
+    "x": 1455.1,
+    "y": 1118.5,
+    "w": 102.9,
+    "h": 37
+   },
+   "premiumRow": {
+    "x": 955,
+    "y": 403,
+    "w": 582,
+    "h": 53
+   },
+   "qty": {
+    "x": 383.6,
+    "y": 799.3,
+    "w": 76,
+    "h": 23
+   },
+   "total": {
+    "x": 1390.6,
+    "y": 852.5,
+    "w": 146.4,
+    "h": 17
+   },
+   "lineTotal": {
+    "x": 1349,
+    "y": 802.3,
+    "w": 59.5,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "quote-ready-hover": {
+  "file": "assets/plates/quote-ready-hover.png",
+  "w": 1600,
+  "h": 1226,
+  "full": true,
+  "anchors": {
+   "save": {
+    "x": 1455.1,
+    "y": 1118.5,
+    "w": 102.9,
+    "h": 37
+   }
+  }
+ },
+ "quotes-draft": {
+  "file": "assets/plates/quotes-draft.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 373.5,
+    "y": 353.5,
+    "w": 113.7,
+    "h": 16
+   },
+   "status": {
+    "x": 991.9,
+    "y": 358,
+    "w": 37.6,
+    "h": 20
+   }
+  }
+ },
+ "q-draft": {
+  "file": "assets/plates/q-draft.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "status": {
+    "x": 455,
+    "y": 362.4,
+    "w": 32.5,
+    "h": 17
+   },
+   "action": {
+    "x": 1000.5,
+    "y": 802,
+    "w": 144.5,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 46,
+    "w": 738,
+    "h": 86.5
+   },
+   "total": {
+    "x": 1055.6,
+    "y": 211.8,
+    "w": 56.2,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "q-awaiting": {
+  "file": "assets/plates/q-awaiting.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "status": {
+    "x": 455,
+    "y": 362.4,
+    "w": 117.4,
+    "h": 17
+   },
+   "action": {
+    "x": 994.7,
+    "y": 802,
+    "w": 150.3,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 46,
+    "w": 738,
+    "h": 86.5
+   },
+   "total": {
+    "x": 1055.6,
+    "y": 211.8,
+    "w": 56.2,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "q-approved": {
+  "file": "assets/plates/q-approved.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "status": {
+    "x": 455,
+    "y": 362.4,
+    "w": 64.3,
+    "h": 17
+   },
+   "action": {
+    "x": 1014.3,
+    "y": 802,
+    "w": 130.7,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 46,
+    "w": 738,
+    "h": 86.5
+   },
+   "total": {
+    "x": 1055.6,
+    "y": 211.8,
+    "w": 56.2,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "q-preview": {
+  "file": "assets/plates/q-preview.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "action": {
+    "x": 1040.5,
+    "y": 679,
+    "w": 104.5,
+    "h": 38
+   },
+   "quoteId": {
+    "x": 455,
+    "y": 277.5,
+    "w": 690,
+    "h": 12
+   },
+   "dialog": {
+    "x": 431,
+    "y": 169,
+    "w": 738,
+    "h": 86.5
+   }
+  }
+ },
+ "q-sent": {
+  "file": "assets/plates/q-sent.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "status": {
+    "x": 455,
+    "y": 362.4,
+    "w": 30,
+    "h": 17
+   },
+   "action": {
+    "x": 920.4,
+    "y": 802,
+    "w": 224.6,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 46,
+    "w": 738,
+    "h": 86.5
+   },
+   "total": {
+    "x": 1055.6,
+    "y": 211.8,
+    "w": 56.2,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "q-accept-confirm": {
+  "file": "assets/plates/q-accept-confirm.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "action": {
+    "x": 1027.3,
+    "y": 507.1,
+    "w": 117.8,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 340.8,
+    "w": 738,
+    "h": 86.5
+   }
+  }
+ },
+ "q-accepted": {
+  "file": "assets/plates/q-accepted.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "status": {
+    "x": 455,
+    "y": 362.4,
+    "w": 63.6,
+    "h": 17
+   },
+   "action": {
+    "x": 1007.2,
+    "y": 802,
+    "w": 137.8,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 46,
+    "w": 738,
+    "h": 86.5
+   },
+   "total": {
+    "x": 1055.6,
+    "y": 211.8,
+    "w": 56.2,
+    "h": 17,
+    "cell": true
+   }
+  }
+ },
+ "q-convert": {
+  "file": "assets/plates/q-convert.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "action": {
+    "x": 1032.8,
+    "y": 609.7,
+    "w": 112.2,
+    "h": 38
+   },
+   "quoteId": {
+    "x": 812,
+    "y": 385.4,
+    "w": 119.8,
+    "h": 17
+   },
+   "dialog": {
+    "x": 431,
+    "y": 238.3,
+    "w": 738,
+    "h": 86.5
+   }
+  }
+ },
+ "order-detail": {
+  "file": "assets/plates/order-detail.png",
+  "w": 1600,
+  "h": 900,
+  "full": true,
+  "anchors": {
+   "orderId": {
+    "x": 907.6,
+    "y": 237,
+    "w": 90.4,
+    "h": 16
+   },
+   "commercial": {
+    "x": 936.6,
+    "y": 348,
+    "w": 61.4,
+    "h": 16
+   },
+   "fulfillment": {
+    "x": 927.8,
+    "y": 385,
+    "w": 70.2,
+    "h": 16
+   },
+   "card": {
+    "x": 517,
+    "y": 505,
+    "w": 88.9,
+    "h": 20
+   }
+  }
+ },
+ "quotes-converted": {
+  "file": "assets/plates/quotes-converted.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 373.5,
+    "y": 353.5,
+    "w": 113.7,
+    "h": 16
+   },
+   "status": {
+    "x": 991.9,
+    "y": 358,
+    "w": 64.1,
+    "h": 20
+   }
+  }
+ },
+ "orders-processing": {
+  "file": "assets/plates/orders-processing.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 369.5,
+    "y": 353.5,
+    "w": 90.4,
+    "h": 16
+   },
+   "fulfillment": {
+    "x": 1161.6,
+    "y": 358,
+    "w": 67.3,
+    "h": 20
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   }
+  }
+ },
+ "orders-processing-menu": {
+  "file": "assets/plates/orders-processing-menu.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 369.5,
+    "y": 353.5,
+    "w": 90.4,
+    "h": 16
+   },
+   "fulfillment": {
+    "x": 1161.6,
+    "y": 358,
+    "w": 67.3,
+    "h": 20
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   },
+   "review": {
+    "x": 1358.6,
+    "y": 431,
+    "w": 165,
+    "h": 36
+   }
+  }
+ },
+ "fulfil-review": {
+  "file": "assets/plates/fulfil-review.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "action": {
+    "x": 995.6,
+    "y": 642.2,
+    "w": 149.4,
+    "h": 38
+   },
+   "outcome": {
+    "x": 455,
+    "y": 563.2,
+    "w": 690,
+    "h": 42
+   },
+   "dialog": {
+    "x": 431,
+    "y": 205.8,
+    "w": 738,
+    "h": 86.5
+   }
+  }
+ },
+ "orders-provisioned": {
+  "file": "assets/plates/orders-provisioned.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 369.5,
+    "y": 353.5,
+    "w": 90.4,
+    "h": 16
+   },
+   "fulfillment": {
+    "x": 1161.6,
+    "y": 358,
+    "w": 70.2,
+    "h": 20
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   }
+  }
+ },
+ "orders-provisioned-menu": {
+  "file": "assets/plates/orders-provisioned-menu.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 369.5,
+    "y": 353.5,
+    "w": 90.4,
+    "h": 16
+   },
+   "fulfillment": {
+    "x": 1161.6,
+    "y": 358,
+    "w": 70.2,
+    "h": 20
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   },
+   "viewSubs": {
+    "x": 1353.2,
+    "y": 431,
+    "w": 170.3,
+    "h": 36
+   }
+  }
+ },
+ "orders-provisioned-menu-hover": {
+  "file": "assets/plates/orders-provisioned-menu-hover.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "viewSubs": {
+    "x": 1353.2,
+    "y": 431,
+    "w": 170.3,
+    "h": 36
+   }
+  }
+ },
+ "subs-active": {
+  "file": "assets/plates/subs-active.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1473.1,
+    "h": 65
+   },
+   "product": {
+    "x": 401,
+    "y": 353.5,
+    "w": 207.1,
+    "h": 16
+   },
+   "licenses": {
+    "x": 1070.1,
+    "y": 359.5,
+    "w": 18.2,
+    "h": 17,
+    "cell": true
+   },
+   "billing": {
+    "x": 1249.8,
+    "y": 359.5,
+    "w": 53.5,
+    "h": 17,
+    "cell": true
+   },
+   "renews": {
+    "x": 1338.4,
+    "y": 359.5,
+    "w": 68.9,
+    "h": 17,
+    "cell": true
+   },
+   "status": {
+    "x": 1462.2,
+    "y": 362,
+    "w": 30.1,
+    "h": 12,
+    "cell": true
+   },
+   "hLicenses": {
+    "x": 1017.3,
+    "y": 306,
+    "w": 51,
+    "h": 15,
+    "cell": true
+   },
+   "hRenews": {
+    "x": 1338.4,
+    "y": 306,
+    "w": 62.8,
+    "h": 15,
+    "cell": true
+   }
+  }
+ },
+ "recon-google": {
+  "file": "assets/plates/recon-google.png",
+  "w": 1600,
+  "h": 900,
+  "full": true,
+  "anchors": {
+   "vendor": {
+    "x": 290,
+    "y": 216.6,
+    "w": 151,
+    "h": 43
+   },
+   "run": {
+    "x": 1377,
+    "y": 202,
+    "w": 190,
+    "h": 45
+   },
+   "mismatchCard": {
+    "x": 820.2,
+    "y": 419.7,
+    "w": 215.6,
+    "h": 20.3
+   },
+   "uploaded": {
+    "x": 658.6,
+    "y": 341.7,
+    "w": 181.2,
+    "h": 27
+   }
+  }
+ },
+ "recon-ms-ready": {
+  "file": "assets/plates/recon-ms-ready.png",
+  "w": 1600,
+  "h": 900,
+  "full": true,
+  "anchors": {
+   "vendor": {
+    "x": 290,
+    "y": 216.6,
+    "w": 151,
+    "h": 43
+   },
+   "run": {
+    "x": 1377,
+    "y": 202,
+    "w": 190,
+    "h": 45
+   },
+   "mismatchCard": {
+    "x": 820.2,
+    "y": 419.7,
+    "w": 215.6,
+    "h": 20.3
+   },
+   "uploaded": {
+    "x": 658.6,
+    "y": 341.7,
+    "w": 171,
+    "h": 27
+   }
+  }
+ },
+ "recon-ms-ready-hover": {
+  "file": "assets/plates/recon-ms-ready-hover.png",
+  "w": 1600,
+  "h": 900,
+  "full": true,
+  "anchors": {
+   "run": {
+    "x": 1377,
+    "y": 202,
+    "w": 190,
+    "h": 45
+   }
+  }
+ },
+ "recon-result": {
+  "file": "assets/plates/recon-result.png",
+  "w": 1600,
+  "h": 1000,
+  "full": true,
+  "anchors": {
+   "vendor": {
+    "x": 290,
+    "y": 216.6,
+    "w": 151,
+    "h": 43
+   },
+   "run": {
+    "x": 1377,
+    "y": 202,
+    "w": 190,
+    "h": 45
+   },
+   "mismatchCard": {
+    "x": 820.2,
+    "y": 419.7,
+    "w": 215.6,
+    "h": 20.3
+   },
+   "uploaded": {
+    "x": 658.6,
+    "y": 341.7,
+    "w": 171,
+    "h": 27
+   },
+   "row": {
+    "x": 273,
+    "y": 809.4,
+    "w": 1310,
+    "h": 65
+   },
+   "subId": {
+    "x": 290,
+    "y": 834.1,
+    "w": 82.4,
+    "h": 15,
+    "cell": true
+   },
+   "vendorQty": {
+    "x": 983.5,
+    "y": 833.1,
+    "w": 15.6,
+    "h": 16,
+    "cell": true
+   },
+   "racknapQty": {
+    "x": 1174.8,
+    "y": 833.1,
+    "w": 15.6,
+    "h": 16,
+    "cell": true
+   },
+   "result": {
+    "x": 1386.9,
+    "y": 836.4,
+    "w": 72.8,
+    "h": 11,
+    "cell": true
+   },
+   "hVendor": {
+    "x": 1013.5,
+    "y": 775.1,
+    "w": 84.7,
+    "h": 14,
+    "cell": true
+   },
+   "hRacknap": {
+    "x": 1204.8,
+    "y": 775.1,
+    "w": 96,
+    "h": 14,
+    "cell": true
+   }
+  }
+ },
+ "invoices-unpaid": {
+  "file": "assets/plates/invoices-unpaid.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 392,
+    "y": 353.5,
+    "w": 84.8,
+    "h": 16
+   },
+   "status": {
+    "x": 1341.4,
+    "y": 358,
+    "w": 48.1,
+    "h": 20
+   },
+   "due": {
+    "x": 1158.7,
+    "y": 359.5,
+    "w": 72.5,
+    "h": 17,
+    "cell": true
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   }
+  }
+ },
+ "invoice-detail": {
+  "file": "assets/plates/invoice-detail.png",
+  "w": 1600,
+  "h": 900,
+  "full": true,
+  "anchors": {
+   "number": {
+    "x": 833.2,
+    "y": 436,
+    "w": 84.8,
+    "h": 16
+   },
+   "status": {
+    "x": 873.3,
+    "y": 510,
+    "w": 44.8,
+    "h": 16
+   },
+   "due": {
+    "x": 1467.5,
+    "y": 399,
+    "w": 69.5,
+    "h": 16
+   },
+   "badge": {
+    "x": 1488.9,
+    "y": 188,
+    "w": 48.1,
+    "h": 20
+   }
+  }
+ },
+ "invoices-menu": {
+  "file": "assets/plates/invoices-menu.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 392,
+    "y": 353.5,
+    "w": 84.8,
+    "h": 16
+   },
+   "status": {
+    "x": 1341.4,
+    "y": 358,
+    "w": 48.1,
+    "h": 20
+   },
+   "due": {
+    "x": 1158.7,
+    "y": 359.5,
+    "w": 72.5,
+    "h": 17,
+    "cell": true
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   },
+   "review": {
+    "x": 1358.6,
+    "y": 431,
+    "w": 165,
+    "h": 36
+   }
+  }
+ },
+ "pay-review": {
+  "file": "assets/plates/pay-review.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "action": {
+    "x": 1007.4,
+    "y": 609.7,
+    "w": 137.6,
+    "h": 38
+   },
+   "dialog": {
+    "x": 431,
+    "y": 238.3,
+    "w": 738,
+    "h": 86.5
+   },
+   "amount": {
+    "x": 455,
+    "y": 420.5,
+    "w": 333,
+    "h": 73.8
+   }
+  }
+ },
+ "invoices-paid": {
+  "file": "assets/plates/invoices-paid.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "row": {
+    "x": 295,
+    "y": 335.5,
+    "w": 1262,
+    "h": 65
+   },
+   "id": {
+    "x": 392,
+    "y": 353.5,
+    "w": 84.8,
+    "h": 16
+   },
+   "status": {
+    "x": 1341.4,
+    "y": 358,
+    "w": 34.8,
+    "h": 20
+   },
+   "due": {
+    "x": 1158.7,
+    "y": 359.5,
+    "w": 72.5,
+    "h": 17,
+    "cell": true
+   },
+   "menu": {
+    "x": 1495.6,
+    "y": 351,
+    "w": 34,
+    "h": 34
+   }
+  }
+ },
+ "cust-invoices": {
+  "file": "assets/plates/cust-invoices.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "receiptsTab": {
+    "x": 301,
+    "y": 406,
+    "w": 170,
+    "h": 42
+   },
+   "invoicesTab": {
+    "x": 301,
+    "y": 316,
+    "w": 170,
+    "h": 42
+   },
+   "paid": {
+    "x": 1109.2,
+    "y": 334.5,
+    "w": 34.8,
+    "h": 20
+   }
+  }
+ },
+ "cust-receipts": {
+  "file": "assets/plates/cust-receipts.png",
+  "w": 1600,
+  "h": 900,
+  "full": false,
+  "anchors": {
+   "receiptsTab": {
+    "x": 301,
+    "y": 406,
+    "w": 170,
+    "h": 42
+   },
+   "row": {
+    "x": 517,
+    "y": 314.5,
+    "w": 1020,
+    "h": 60
+   },
+   "receipt": {
+    "x": 529,
+    "y": 337.3,
+    "w": 108.9,
+    "h": 16,
+    "cell": true
+   },
+   "amount": {
+    "x": 1282.4,
+    "y": 336.3,
+    "w": 56.2,
+    "h": 17,
+    "cell": true
+   }
+  }
+ }
+}

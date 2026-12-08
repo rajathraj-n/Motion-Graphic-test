@@ -1,0 +1,213 @@
+<template>
+  <style>
+
+@font-face{font-family:'Archivo';font-weight:500;src:url('assets/fonts/Archivo-500.ttf') format('truetype')}
+@font-face{font-family:'Archivo';font-weight:600;src:url('assets/fonts/Archivo-600.ttf') format('truetype')}
+
+#root{position:absolute;inset:0;overflow:hidden;background:#151413;font-family:'Open Sans','Roboto',sans-serif}
+#root .desk{position:absolute;inset:-200px;background:
+  radial-gradient(900px 620px at 22% 18%,rgba(214,160,72,.10),rgba(0,0,0,0) 70%),
+  radial-gradient(1400px 900px at 50% 50%,#2a2826 0%,#1c1b1a 55%,#121110 100%)}
+#root .stage{position:absolute;inset:0}
+#root .rig{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#root .tilt{position:absolute;inset:0;transform-origin:960px 540px}
+#root .scroll,#root .cscroll{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#root .win{position:absolute;background:#d8d3c6;border:1px solid #0e0d0c;box-shadow:9px 9px 0 rgba(8,7,7,.85),0 0 0 3px #3c3935;overflow:hidden;color:#2b2925;font-size:13px}
+#root .tbar{height:34px;background:linear-gradient(#4d4a46,#34312e);color:#d9d2c3;font:600 13px/34px 'Open Sans',sans-serif;padding-left:14px;display:flex;border-bottom:2px solid #1b1a18}
+#root .tbar span{flex:1}
+#root .tbar i{width:22px;height:18px;margin:8px 6px 0 0;background:#5c5853;border:1px solid #23211f;box-shadow:inset 1px 1px 0 #7a756e}
+#root .ribbon{height:44px;background:linear-gradient(#bdb6a7,#a9a293);border-bottom:1px solid #6f6a60;display:flex;gap:10px;padding:8px 12px}
+#root .ribbon b{width:28px;height:26px;background:#8f897d;border:1px solid #6b665d}
+#root .ribbon b.w{width:64px}
+#root .warnbar{height:22px;background:#4a3d22;color:#d9a648;font:600 12px/22px 'Open Sans';padding-left:12px}
+#root .fbar{height:26px;background:#cdc7b9;border-bottom:1px solid #8d877b;display:flex;align-items:center;gap:12px;padding-left:8px;font:13px 'Roboto'}
+#root .fbar .nm{width:58px;background:#e6e1d5;border:1px solid #8d877b;padding:1px 6px}
+#root .fbar .fx{font-style:italic;color:#6d675c}
+#root .grid{position:absolute;left:0;top:126px;right:0}
+#root .row{display:flex;height:24px}
+#root .row.hdr{height:22px;background:#bfb8aa}
+#root .rh{width:40px;flex:none;background:#bfb8aa;border-right:1px solid #8d877b;border-bottom:1px solid #a29b8d;font:11px/24px 'Roboto';text-align:center;color:#4b473f}
+#root .ch{flex:none;border-right:1px solid #8d877b;font:11px/22px 'Roboto';text-align:center;color:#4b473f}
+#root .cell{flex:none;border-right:1px solid #b2ab9c;border-bottom:1px solid #b2ab9c;padding:0 6px;font:13px/23px 'Roboto';white-space:nowrap;overflow:hidden;background:#e4dfd3}
+#root .cell.b{font-weight:700}
+#root .cell.num{text-align:right}
+#root .cell.warn{color:#a4671b;background:#e9dcc0}
+#root .sel{position:absolute;border:3px solid #1f6f43;box-shadow:0 0 0 1px #e4dfd3}
+#root .stabs{position:absolute;left:0;right:0;bottom:0;height:30px;background:#a9a293;border-top:1px solid #6f6a60;display:flex;gap:4px;padding-left:40px}
+#root .stab{font:12px/26px 'Roboto';text-align:center;background:#c4bdaf;border:1px solid #7a7468;border-top:none;color:#3e3a33}
+#root .stab.on{background:#e4dfd3;font-weight:700}
+#root .stab.wrong{position:relative}
+#root .tip{position:absolute;left:330px;bottom:40px;background:#2d2a26;color:#e0b25a;font:600 12px/1 'Open Sans';padding:8px 10px;border:1px solid #6e5a33;box-shadow:3px 3px 0 #0d0c0b;opacity:0}
+#root .btabs{height:40px;background:#2b2927;display:flex;gap:2px;padding:6px 8px 0}
+#root .btabs.alt{position:absolute;left:0;right:0;top:0;opacity:0}
+#root .btab{width:210px;height:34px;background:#3d3a37;color:#b9b2a5;font:12px/34px 'Open Sans';padding-left:12px;display:flex;justify-content:space-between;padding-right:10px;border:1px solid #1c1b19;border-bottom:none}
+#root .btab.on{background:#5a5651;color:#efe8db}
+#root .btab i{font-style:normal;color:#8a8379}
+#root .addr{height:40px;background:#5a5651;border-bottom:2px solid #1c1b19;position:relative}
+#root .addr span{position:absolute;left:12px;right:12px;top:7px;height:26px;background:#cbc5b8;color:#4d483f;font:13px/26px 'Roboto';padding-left:10px}
+#root .addr .alt{opacity:0}
+#root .bbody{position:absolute;left:0;right:0;top:80px;bottom:0;background:#bdb7aa;overflow:hidden}
+#root .banner{position:absolute;left:0;right:0;top:0;height:34px;background:#4a3d22;color:#e2ad4f;font:600 13px/34px 'Open Sans';padding-left:16px}
+#root .lcard{position:absolute;width:300px;height:330px;background:#ddd8cc;border:1px solid #57524a;box-shadow:7px 7px 0 rgba(10,9,8,.6);padding:22px}
+#root .lt{font:700 19px/1.2 'Open Sans';color:#2d2a25}
+#root .ls{font:12px/1.4 'Open Sans';color:#7a7368;margin:4px 0 18px}
+#root .lf{height:36px;border:1px solid #8a847a;background:#ece8de;margin-bottom:12px;font:12px/36px 'Roboto';color:#8d877c;padding-left:10px}
+#root .lb{height:38px;background:#59626f;color:#e8e4da;font:600 13px/38px 'Open Sans';text-align:center;margin-top:6px}
+#root .lk{font:11px/1 'Open Sans';color:#6d675c;margin-top:14px}
+#root .folders{position:absolute;left:0;top:34px;bottom:0;width:150px;background:#2c2a28;padding-top:10px}
+#root .folders p{font:13px/32px 'Open Sans';color:#b8b1a4;padding:0 14px;display:flex;justify-content:space-between}
+#root .folders p.on{background:#46423d;color:#efe8db}
+#root .folders b{color:#e0ac50}
+#root .mlist{position:absolute;left:150px;top:34px;bottom:0;width:370px;background:#cfc9bc;overflow:hidden;border-right:2px solid #5d584f}
+#root .msg{height:52px;border-bottom:1px solid #a39c8f;padding:7px 12px;background:#d9d3c6}
+#root .msg .mf{font:700 12px/1.3 'Open Sans';color:#38342e;display:flex;justify-content:space-between}
+#root .msg .ms{font:13px/1.5 'Open Sans';color:#4e4940;white-space:nowrap;overflow:hidden}
+#root .msg.tgt{background:#e8d8b6;border-left:5px solid #c08a2e}
+#root .msg em{font-style:normal}
+#root .read{position:absolute;left:520px;top:34px;right:0;bottom:0;background:#e2ddd1;padding:22px 26px}
+#root .rs{font:700 18px/1.3 'Open Sans';color:#2b2823}
+#root .rm{font:12px/1.4 'Open Sans';color:#7a7368;margin:4px 0 20px}
+#root .bar{height:10px;background:#c2bcaf;margin:10px 0}
+#root .attach{width:300px;height:56px;margin:22px 0;display:flex;gap:12px;align-items:center;padding:0 12px;background:#d2ccbf;border:1px solid #7e786d;box-shadow:3px 3px 0 #59544b}
+#root .pdf{width:32px;height:40px;background:#b9873a;color:#2b2217;font:700 11px/40px 'Open Sans';text-align:center}
+#root .an{font:600 13px/1.3 'Open Sans'}
+#root .as{font:11px/1.3 'Open Sans';color:#77705f}
+#root .prev,#root .w2,#root .w3{opacity:0}
+#root .pbody{position:absolute;left:0;right:0;top:34px;bottom:0;background:#cfc9bc;padding:22px}
+#root .load{font:600 13px/1 'Open Sans';color:#a4671b;margin-bottom:22px}
+#root .pbar{height:12px;background:#b5ae9f;margin:12px 0}
+#root .pbar.s{width:60%}
+#root .grain{position:absolute;inset:0;background:url('assets/textures/legacy-grain.png') center/100% 100%;mix-blend-mode:overlay;opacity:.9;pointer-events:none}
+#root .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1200px 760px at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#root .q{position:absolute;left:134px;top:86px;font:700 58px/1.1 'Montserrat',sans-serif;color:#EFE8DB;letter-spacing:-.02em;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#root .q span{display:inline-block;opacity:0}
+#root .qline{position:absolute;left:134px;top:162px;width:560px;height:4px;background:#b9873a;transform-origin:0 50%;transform:scaleX(0)}
+#root .cur{position:absolute;left:0;top:0;opacity:0}
+#root .cscale,#root .cpress{position:absolute;left:0;top:0;transform-origin:0 0}
+#root .arrow{position:absolute;left:-1px;top:-1px;overflow:visible}
+#root .arrow.legacy path{fill:#EDE6D8;stroke:#0f0e0d;stroke-width:1;stroke-linejoin:miter}
+#root .arrow.legacy{filter:drop-shadow(2.5px 2.5px 0 #0b0a0a)}
+#root .ring{display:none}
+</style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="desk"></div>
+    <div class="stage">
+      <div class="rig" id="s1-rig"><div class="tilt" id="s1-tilt"><div class="scroll" id="s1-scroll">
+        <div class="win w1" id="s1-w1" style="left:110px;top:90px;width:1080px;height:600px">
+    <div class="tbar"><span>Quote_v7.xlsx — Read-Only</span><i></i><i></i><i></i></div>
+    <div class="ribbon"><b></b><b></b><b></b><b class="w"></b><b></b><b></b><b class="w"></b><b></b></div>
+    <div class="warnbar">⚠ This file was changed by another user. Compare versions?</div>
+    <div class="fbar"><span class="nm" id="s1-nm">C5</span><span class="fx">fx</span><span id="s1-fx">30</span></div>
+    <div class="grid"><div class="row hdr"><div class="rh"></div><div class="ch" style="width:200px">A</div><div class="ch" style="width:240px">B</div><div class="ch" style="width:90px">C</div><div class="ch" style="width:100px">D</div><div class="ch" style="width:110px">E</div><div class="ch" style="width:300px">F</div></div><div class="row"><div class="rh">1</div><div class="cell b" style="width:200px">LAKESHORE REALTY — SEAT QUOTE</div><div class="cell b" style="width:240px"></div><div class="cell b" style="width:90px"></div><div class="cell b" style="width:100px"></div><div class="cell b" style="width:110px"></div><div class="cell b" style="width:300px"></div></div><div class="row"><div class="rh">2</div><div class="cell warn" style="width:200px">Prepared 11/17 · v7?</div><div class="cell warn" style="width:240px">see v6 for pricing??</div><div class="cell" style="width:90px"></div><div class="cell" style="width:100px"></div><div class="cell" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">3</div><div class="cell b" style="width:200px">Item</div><div class="cell b" style="width:240px">Plan</div><div class="cell b" style="width:90px">Seats</div><div class="cell b" style="width:100px">Unit $</div><div class="cell b" style="width:110px">Total $</div><div class="cell b" style="width:300px">Notes</div></div><div class="row"><div class="rh">4</div><div class="cell" style="width:200px">Existing</div><div class="cell" style="width:240px">M365 Business Premium</div><div class="cell num" style="width:90px">20</div><div class="cell num" style="width:100px">22.00</div><div class="cell num" style="width:110px">440.00</div><div class="cell" style="width:300px">renews 11/28</div></div><div class="row"><div class="rh">5</div><div class="cell" style="width:200px">Add-on</div><div class="cell" style="width:240px">M365 Business Premium</div><div class="cell num" style="width:90px">30</div><div class="cell num" style="width:100px">22.00</div><div class="cell num" style="width:110px">660.00</div><div class="cell" style="width:300px">per email thread</div></div><div class="row"><div class="rh">6</div><div class="cell" style="width:200px">Add-on (alt)</div><div class="cell" style="width:240px">M365 Business Standard</div><div class="cell num" style="width:90px">30</div><div class="cell num" style="width:100px">12.50</div><div class="cell num" style="width:110px">375.00</div><div class="cell warn" style="width:300px">OLD? check v6</div></div><div class="row"><div class="rh">7</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">8</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px">Subtotal</div><div class="cell warn num" style="width:110px">#REF!</div><div class="cell warn" style="width:300px">link broken</div></div><div class="row"><div class="rh">9</div><div class="cell warn" style="width:200px">Discount?</div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell warn num" style="width:110px">??</div><div class="cell" style="width:300px">ask vendor</div></div><div class="row"><div class="rh">10</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">11</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">12</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">13</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">14</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">15</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">16</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div><div class="row"><div class="rh">17</div><div class="cell" style="width:200px"></div><div class="cell" style="width:240px"></div><div class="cell num" style="width:90px"></div><div class="cell num" style="width:100px"></div><div class="cell num" style="width:110px"></div><div class="cell" style="width:300px"></div></div></div>
+    <div class="sel" id="s1-sel" style="left:479px;top:243px;width:92px;height:26px"></div>
+    <div class="stabs"><div class="stab " style="width:96px">Quote_v5</div><div class="stab " style="width:96px">Quote_v6</div><div class="stab on" style="width:96px">Quote_v7</div><div class="stab wrong" style="width:130px">Quote_v7_FINAL</div><div class="stab " style="width:150px">Quote_v7_FINAL (2)</div></div>
+    <div class="tip" id="s1-tip">Quote_v7_FINAL · edited 11/09 · 25 seats?</div>
+  </div>
+        <div class="win w2" id="s1-w2" style="left:720px;top:250px;width:1100px;height:640px">
+    <div class="btabs" id="s1-bt0"><div class="btab on">Vendor Portal — Sign in<i>×</i></div><div class="btab ">Distributor Console<i>×</i></div><div class="btab ">Licensing Center<i>×</i></div><div class="btab ">Partner Hub — Login<i>×</i></div><div class="btab ">Billing Portal<i>×</i></div></div><div class="btabs alt" id="s1-bt2"><div class="btab ">Vendor Portal — Sign in<i>×</i></div><div class="btab ">Distributor Console<i>×</i></div><div class="btab on">Licensing Center<i>×</i></div><div class="btab ">Partner Hub — Login<i>×</i></div><div class="btab ">Billing Portal<i>×</i></div></div>
+    <div class="addr"><span id="s1-url0">https://portal.vendor-a.example/signin</span><span id="s1-url2" class="alt">https://licensing.vendor-c.example/login?session=expired</span></div>
+    <div class="bbody">
+      <div class="banner">Your session has expired. Please sign in again.</div>
+      <div class="lcard" id="s1-lc1" style="left:70px;top:120px"><div class="lt">Vendor A Portal</div><div class="ls">Partner sign-in</div>
+      <div class="lf">Email or user name</div><div class="lf">Password</div><div class="lb">Sign in</div><div class="lk">Forgot password? · Need access?</div></div>
+      <div class="lcard" id="s1-lc2" style="left:380px;top:150px"><div class="lt">Distributor Console</div><div class="ls">Reseller access</div>
+      <div class="lf">Email or user name</div><div class="lf">Password</div><div class="lb">Sign in</div><div class="lk">Forgot password? · Need access?</div></div>
+      <div class="lcard" id="s1-lc3" style="left:690px;top:110px"><div class="lt">Licensing Center</div><div class="ls">Two-step verification required</div>
+      <div class="lf">Email or user name</div><div class="lf">Password</div><div class="lb">Sign in</div><div class="lk">Forgot password? · Need access?</div></div>
+    </div>
+  </div>
+        <div class="win w3" id="s1-w3" style="left:300px;top:470px;width:1020px;height:560px">
+    <div class="tbar"><span>Inbox (214) — Mail</span><i></i><i></i><i></i></div>
+    <div class="folders"><p class="on">Inbox <b>214</b></p><p>Sent</p><p>Drafts <b>3</b></p><p>Archive</p><p>Vendors</p><p>Quotes</p></div>
+    <div class="mlist"><div class="mscroll" id="s1-ml"><div class="msg " ><div class="mf">Sales Ops</div><div class="ms">RE: RE: Fwd: 30 more seats?</div></div><div class="msg " ><div class="mf">Vendor Portal</div><div class="ms">Your password expires in 3 days</div></div><div class="msg " ><div class="mf">Distributor</div><div class="ms">Order status: pending (ref 55102)</div></div><div class="msg " ><div class="mf">Sales Ops</div><div class="ms">Quote_v7 attached — use this one</div></div><div class="msg " ><div class="mf">Billing</div><div class="ms">Statement available</div></div><div class="msg " ><div class="mf">Lakeshore IT</div><div class="ms">Any update on the licenses?</div></div><div class="msg " ><div class="mf">Vendor Portal</div><div class="ms">New sign-in detected</div></div><div class="msg tgt" id="s1-tgt"><div class="mf">Finance<em>📎</em></div><div class="ms">Invoice attached — INV-1117</div></div><div class="msg " ><div class="mf">Distributor</div><div class="ms">Price list update (Dec)</div></div><div class="msg " ><div class="mf">Sales Ops</div><div class="ms">Fwd: Quote_v6 (old)</div></div><div class="msg " ><div class="mf">Licensing Center</div><div class="ms">Action required: verify account</div></div><div class="msg " ><div class="mf">Billing</div><div class="ms">Payment reminder</div></div><div class="msg " ><div class="mf">Distributor</div><div class="ms">RE: seat count mismatch?</div></div><div class="msg " ><div class="mf">Newsletter</div><div class="ms">Cloud pricing changes</div></div></div></div>
+    <div class="read"><div class="rs">Invoice attached — INV-1117</div><div class="rm">Finance · 11/17 · to: Sales Ops</div>
+      <div class="bar" style="width:84%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:76%"></div>
+      <div class="attach" id="s1-att"><div class="pdf">PDF</div><div><div class="an">Invoice_Lakeshore_1117.pdf</div><div class="as">148 KB</div></div></div>
+      <div class="bar" style="width:58%"></div><div class="bar" style="width:66%"></div>
+    </div>
+  </div>
+  <div class="win prev" id="s1-prev" style="left:1050px;top:520px;width:300px;height:360px">
+    <div class="tbar"><span>Invoice_Lakeshore_1117.pdf</span><i></i></div>
+    <div class="pbody"><div class="load">Loading preview…</div><div class="pbar"></div><div class="pbar s"></div><div class="pbar"></div><div class="pbar s"></div></div>
+  </div>
+      </div>
+      <div class="cscroll" id="s1-cscroll">
+        <div class="cur" id="s1-cur"><div class="cscale" id="s1-cs"><div class="ring" id="s1-ring"></div><div class="cpress" id="s1-press"><div id="s1-arrow"><svg class="arrow legacy" width="17" height="25" viewBox="0 0 17 25" aria-hidden="true"><path d="M1 1 L1 19.6 L5.7 15.5 L8.8 22.7 L12 21.3 L8.95 14.35 L15 14.35 Z"/></svg></div><div id="s1-ibeam"></div></div></div></div>
+      </div></div></div>
+    </div>
+    <div class="vig"></div>
+    <div class="grain"></div>
+    <div class="q"><span id="s1-q0">Where</span> <span id="s1-q1">does</span> <span id="s1-q2">the</span> <span id="s1-q3">deal</span> <span id="s1-q4">stand?</span></div><div class="qline" id="s1-ql"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set('#s1-rig',{"x":-906.75,"y":-468.9,"scale":2.85,"filter":"none"},0);
+      tl.set('#s1-tilt',{"rotationX":0,"rotationY":0,"z":0},0);
+      tl.set(['#s1-scroll','#s1-cscroll'],{"y":0},0);
+      tl.set('#s1-cs',{"scale":0.351},0);
+      tl.fromTo('#s1-rig',{"x":-906.75,"y":-468.9,"scale":2.85},{"x":-691,"y":-359.6,"scale":2.6,"duration":0.55,"ease":"expo.out"},0);
+      tl.fromTo('#s1-cs',{"scale":0.351},{"scale":0.385,"duration":0.55,"ease":"expo.out"},0);
+      tl.fromTo('#s1-rig',{"x":-691,"y":-359.6,"scale":2.6},{"x":-735.75,"y":-367.8,"scale":2.55,"duration":0.45,"ease":"power2.inOut"},0.55);
+      tl.fromTo('#s1-cs',{"scale":0.385},{"scale":0.392,"duration":0.45,"ease":"power2.inOut"},0.55);
+      tl.set('#s1-cur',{x:695,y:416},0.25);
+      tl.fromTo('#s1-cur',{opacity:0},{opacity:1,duration:0.18,ease:'power1.out'},0.25);
+      tl.fromTo('#s1-cur',{x:695,y:416},{x:649,y:368,duration:0.28,ease:'power2.out'},0.45);
+      tl.fromTo('#s1-cur',{x:649,y:368},{x:629,y:350,duration:0.12,ease:'power1.out'},0.76);
+      tl.to('#s1-press',{scale:0.84,duration:0.05,ease:'power2.out'},1);
+      tl.to('#s1-press',{scale:1,duration:0.1,ease:'power2.out'},1.06);
+      tl.fromTo('#s1-sel',{borderWidth:3},{borderWidth:4,duration:0.06},1);
+      tl.fromTo('#s1-rig',{"x":-735.75,"y":-367.8,"scale":2.55},{"x":14,"y":-771.5,"scale":2.15,"duration":0.38,"ease":"power3.inOut"},1.4);
+      tl.fromTo('#s1-cs',{"scale":0.392},{"scale":0.465,"duration":0.38,"ease":"power3.inOut"},1.4);
+      tl.fromTo('#s1-cur',{x:629,y:350},{x:555,y:645,duration:0.24,ease:'power2.out'},1.78);
+      tl.fromTo('#s1-cur',{x:555,y:645},{x:523,y:669,duration:0.18,ease:'power2.out'},2.06);
+      tl.fromTo('#s1-cur',{x:523,y:669},{x:513,y:677,duration:0.14,ease:'power1.out'},2.3);
+      tl.fromTo('#s1-tip',{opacity:0},{opacity:1,duration:0.1},2.6);tl.to('#s1-tip',{opacity:0,duration:0.12},3.45);
+      tl.fromTo('#s1-cur',{x:513,y:677},{x:518,y:675,duration:0.1,ease:'power1.inOut'},2.98);
+      tl.fromTo('#s1-cur',{x:518,y:675},{x:635,y:495,duration:0.3,ease:'power2.inOut'},3.4);
+      tl.fromTo('#s1-rig',{"x":14,"y":-771.5,"scale":2.15},{"x":-237,"y":-201,"scale":1.9,"duration":0.36,"ease":"power3.inOut"},3.42);
+      tl.fromTo('#s1-cs',{"scale":0.465},{"scale":0.526,"duration":0.36,"ease":"power3.inOut"},3.42);
+      tl.fromTo('#s1-w2',{opacity:0,scale:0.965,x:40},{opacity:1,scale:1,x:0,duration:0.22,ease:'power3.out'},3.98);
+      tl.fromTo('#s1-rig',{"x":-237,"y":-201,"scale":1.9},{"x":-1087.5,"y":-160,"scale":1.75,"duration":0.36,"ease":"power3.inOut"},4);
+      tl.fromTo('#s1-cs',{"scale":0.526},{"scale":0.571,"duration":0.36,"ease":"power3.inOut"},4);
+      tl.fromTo('#s1-cur',{x:635,y:495},{x:1282,y:295,duration:0.3,ease:'power2.out'},4.38);
+      tl.fromTo('#s1-cur',{x:1282,y:295},{x:1254,y:276,duration:0.14,ease:'power1.out'},4.7);
+      tl.to('#s1-press',{scale:0.84,duration:0.05,ease:'power2.out'},5);
+      tl.to('#s1-press',{scale:1,duration:0.1,ease:'power2.out'},5.06);
+      tl.set('#s1-bt2',{opacity:1},5.0);tl.set('#s1-url2',{opacity:1},5.0);tl.set('#s1-url0',{opacity:0},5.0);
+      tl.fromTo('#s1-rig',{"x":-1087.5,"y":-160,"scale":1.75},{"x":-1080,"y":-375,"scale":1.5,"duration":2.6,"ease":"power1.inOut"},5.25);
+      tl.fromTo('#s1-cs',{"scale":0.571},{"scale":0.667,"duration":2.6,"ease":"power1.inOut"},5.25);
+      tl.fromTo('#s1-lc1',{x:0},{x:-30,duration:3,ease:'none'},5.0);tl.fromTo('#s1-lc2',{x:0},{x:-80,duration:3,ease:'none'},5.0);tl.fromTo('#s1-lc3',{x:0},{x:-140,duration:3,ease:'none'},5.0);
+      tl.fromTo('#s1-cur',{x:1254,y:276},{x:1280,y:590,duration:0.35,ease:'power2.inOut'},6.5);
+      tl.fromTo('#s1-cur',{x:1280,y:590},{x:1268,y:602,duration:0.12,ease:'power1.out'},6.9);
+      tl.fromTo('#s1-w3',{opacity:0,scale:0.965,y:30},{opacity:1,scale:1,y:0,duration:0.22,ease:'power3.out'},7.98);
+      tl.fromTo('#s1-rig',{"x":-1080,"y":-375,"scale":1.5},{"x":-264,"y":-701,"scale":1.7,"duration":0.32,"ease":"power3.inOut"},8);
+      tl.fromTo('#s1-cs',{"scale":0.667},{"scale":0.588,"duration":0.32,"ease":"power3.inOut"},8);
+      tl.fromTo('#s1-ml',{y:0},{y:-250,duration:0.55,ease:'power2.inOut'},8.05);
+      tl.fromTo('#s1-rig',{"x":-264,"y":-701,"scale":1.7},{"x":-368.4,"y":-707.4,"scale":1.62,"duration":0.3,"ease":"power2.out"},8.32);
+      tl.fromTo('#s1-cs',{"scale":0.588},{"scale":0.617,"duration":0.3,"ease":"power2.out"},8.32);
+      tl.fromTo('#s1-cur',{x:1268,y:602},{x:876,y:645,duration:0.26,ease:'power2.out'},8.12);
+      tl.fromTo('#s1-cur',{x:876,y:645},{x:1000,y:711,duration:0.2,ease:'power2.out'},8.4);
+      tl.to('#s1-press',{scale:0.84,duration:0.05,ease:'power2.out'},8.7);
+      tl.to('#s1-press',{scale:1,duration:0.1,ease:'power2.out'},8.76);
+      tl.fromTo('#s1-prev',{opacity:0,scale:0.9},{opacity:1,scale:1,duration:0.16,ease:'power3.out'},8.76);
+      tl.fromTo('#s1-rig',{"x":-368.4,"y":-707.4,"scale":1.62},{"x":-606,"y":-460.5,"scale":1.45,"duration":0.32,"ease":"power3.inOut"},8.85);
+      tl.fromTo('#s1-cs',{"scale":0.617},{"scale":0.69,"duration":0.32,"ease":"power3.inOut"},8.85);
+      tl.fromTo('#s1-rig',{"x":-606,"y":-460.5,"scale":1.45},{"x":-690,"y":-510,"scale":1.5,"duration":0.25,"ease":"power2.out"},9.6);
+      tl.fromTo('#s1-cs',{"scale":0.69},{"scale":0.667,"duration":0.25,"ease":"power2.out"},9.6);
+      tl.fromTo('#s1-rig',{"x":-690,"y":-510,"scale":1.5},{"x":130.1,"y":58.4,"scale":0.86,"duration":0.4,"ease":"power3.out"},10.95);
+      tl.fromTo('#s1-cs',{"scale":0.667},{"scale":1.163,"duration":0.4,"ease":"power3.out"},10.95);
+      tl.fromTo('#s1-cur',{x:1000,y:711},{x:631,y:352,duration:0.5,ease:'power2.inOut'},10.95);
+      tl.fromTo('#s1-rig',{"x":130.1,"y":58.4,"scale":0.86},{"x":166.25,"y":107.5,"scale":1.25,"duration":0.36,"ease":"power3.inOut"},11.5);
+      tl.fromTo('#s1-cs',{"scale":1.163},{"scale":0.8,"duration":0.36,"ease":"power3.inOut"},11.5);
+      tl.fromTo('#s1-q0',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},9.92);
+      tl.fromTo('#s1-q1',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},10.13);
+      tl.fromTo('#s1-q2',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},10.32);
+      tl.fromTo('#s1-q3',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},10.46);
+      tl.fromTo('#s1-q4',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},10.65);
+      tl.fromTo('#s1-ql',{scaleX:0},{scaleX:1,duration:0.4,ease:'power3.out'},10.8);
+      tl.set({}, {}, 12.3);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

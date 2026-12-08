@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>RackNap Easy — Thirty Seats</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #211E1E; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #211E1E; }
+      #root > .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="105" data-fps="30" data-width="1920" data-height="1080">
+      <div id="s1" class="scene" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="12.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="rv" class="scene" data-composition-id="rv" data-composition-src="compositions/rv.html" data-start="12" data-duration="0.3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="s2" class="scene" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="12.3" data-duration="9.7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s3" class="scene" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="22" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s4" class="scene" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="37" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s5" class="scene" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="51" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s6" class="scene" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="64" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s7" class="scene" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="79" data-duration="17" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="s8" class="scene" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="96" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="captions" class="scene" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="105" data-track-index="3" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index:8"></div>
+
+      <!-- VO (centered, lane 20) -->
+      <audio id="vo01" class="clip" src="assets/voice/vo01.wav" data-start="0.25" data-duration="10.752" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo02" class="clip" src="assets/voice/vo02.wav" data-start="12.55" data-duration="8.448" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo03" class="clip" src="assets/voice/vo03.wav" data-start="23.66" data-duration="10.837" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo04" class="clip" src="assets/voice/vo04.wav" data-start="39.45" data-duration="8.555" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo05" class="clip" src="assets/voice/vo05.wav" data-start="52.08" data-duration="10.709" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo06" class="clip" src="assets/voice/vo06.wav" data-start="67.41" data-duration="11.776" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo07" class="clip" src="assets/voice/vo07.wav" data-start="81.84" data-duration="11.776" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo08a" class="clip" src="assets/voice/vo08a.wav" data-start="96.35" data-duration="1.877" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo08b" class="clip" src="assets/voice/vo08b.wav" data-start="99.35" data-duration="2.688" data-track-index="20" data-volume="1"></audio>
+      <!-- Cue A: 00:00–00:12, hard cut at 12.000 (lane 21) -->
+      <audio id="cueA" class="clip" src="assets/music/cueA_mix.wav" data-start="0" data-duration="12" data-track-index="21" data-volume="0.62"></audio>
+      <!-- 00:12.20 three-frame sweep under the orange wipe, after six frames of silence (lane 23) -->
+      <audio id="sweep" class="clip" src="assets/music/sweep.wav" data-start="12.2" data-duration="0.12" data-track-index="23" data-volume="0.5"></audio>
+      <!-- Cue B: first clean downbeat on frame 369 (12.30), silence at 105 (lane 22) -->
+      <audio id="cueB" class="clip" src="assets/music/cueB_mix.wav" data-start="12.3" data-duration="92.7" data-track-index="22" data-volume="0.5"></audio>
+      <!-- Effects (lanes 23–24) -->
+      <audio id="fx-key" class="clip" src="assets/sfx/key-press.mp3" data-start="1" data-duration="0.43" data-track-index="23" data-volume="0.55"></audio>
+      <audio id="fx-tab" class="clip" src="assets/sfx/click.mp3" data-start="5" data-duration="0.37" data-track-index="23" data-volume="0.5"></audio>
+      <audio id="fx-mail" class="clip" src="assets/sfx/notification.mp3" data-start="8" data-duration="2.46" data-track-index="23" data-volume="0.38"></audio>
+      <audio id="fx-c1" class="clip" src="assets/sfx/click-soft.mp3" data-start="21.6" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-c2" class="clip" src="assets/sfx/click-soft.mp3" data-start="35.5" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-c3" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.2" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-ok1" class="clip" src="assets/sfx/pop.mp3" data-start="44.92" data-duration="0.72" data-track-index="23" data-volume="0.32"></audio>
+      <audio id="fx-c4" class="clip" src="assets/sfx/click-soft.mp3" data-start="47.2" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-c5" class="clip" src="assets/sfx/click-soft.mp3" data-start="49.2" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-c6" class="clip" src="assets/sfx/click-soft.mp3" data-start="57.2" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-c7" class="clip" src="assets/sfx/click-soft.mp3" data-start="70.6" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-acc" class="clip" src="assets/music/accent_two_note.wav" data-start="73.53" data-duration="1.4" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="fx-c8" class="clip" src="assets/sfx/click-soft.mp3" data-start="81.15" data-duration="0.37" data-track-index="23" data-volume="0.6"></audio>
+      <audio id="fx-c9" class="clip" src="assets/sfx/click-soft.mp3" data-start="89.8" data-duration="0.37" data-track-index="23" data-volume="0.7"></audio>
+      <audio id="fx-ok2" class="clip" src="assets/sfx/pop.mp3" data-start="89.86" data-duration="0.72" data-track-index="24" data-volume="0.32"></audio>
+      <audio id="fx-c10" class="clip" src="assets/sfx/click-soft.mp3" data-start="94" data-duration="0.37" data-track-index="23" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 105);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

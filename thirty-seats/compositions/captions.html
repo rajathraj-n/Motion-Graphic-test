@@ -1,0 +1,108 @@
+<template>
+  <style>
+
+@font-face{font-family:'Archivo';font-weight:500;src:url('assets/fonts/Archivo-500.ttf') format('truetype')}
+@font-face{font-family:'Archivo';font-weight:600;src:url('assets/fonts/Archivo-600.ttf') format('truetype')}
+
+    #root{position:absolute;inset:0;pointer-events:none}
+    #root .cap{position:absolute;left:0;right:0;bottom:92px;text-align:center;opacity:0}
+    #root .cap span{display:inline-block;max-width:1500px;font:500 36px/1.3 'Archivo',sans-serif;color:#211E1E;
+      background:rgba(255,253,249,.93);padding:9px 22px 11px;border-radius:12px;box-shadow:0 6px 22px rgba(20,18,18,.16)}
+    #root .cap.dark span{color:#EFE8DB;background:rgba(18,17,17,.80);box-shadow:none}
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div class="cap dark" id="cap0"><span>A customer asks for 30 more</span></div>
+    <div class="cap dark" id="cap1"><span>cloud seats.</span></div>
+    <div class="cap dark" id="cap2"><span>The quote’s in a spreadsheet.</span></div>
+    <div class="cap dark" id="cap3"><span>The order details are spread across</span></div>
+    <div class="cap dark" id="cap4"><span>vendor portals.</span></div>
+    <div class="cap dark" id="cap5"><span>The invoice is buried in email.</span></div>
+    <div class="cap " id="cap6"><span>Here’s that same deal in RackNap</span></div>
+    <div class="cap " id="cap7"><span>Easy.</span></div>
+    <div class="cap " id="cap8"><span>From Business overview,</span></div>
+    <div class="cap " id="cap9"><span>the team can see what’s renewing</span></div>
+    <div class="cap " id="cap10"><span>and what needs attention.</span></div>
+    <div class="cap " id="cap11"><span>Let’s build the quote.</span></div>
+    <div class="cap " id="cap12"><span>For Lakeshore Realty,</span></div>
+    <div class="cap " id="cap13"><span>we’ll add Microsoft 365 Business Premium.</span></div>
+    <div class="cap " id="cap14"><span>Set the quantity to 30 and</span></div>
+    <div class="cap " id="cap15"><span>check the billing cycle.</span></div>
+    <div class="cap " id="cap16"><span>The quote total updates</span></div>
+    <div class="cap " id="cap17"><span>as you go.</span></div>
+    <div class="cap " id="cap18"><span>Sales reviews and sends the quote</span></div>
+    <div class="cap " id="cap19"><span>once it’s approved.</span></div>
+    <div class="cap " id="cap20"><span>When Lakeshore says yes,</span></div>
+    <div class="cap " id="cap21"><span>record their acceptance and turn that</span></div>
+    <div class="cap " id="cap22"><span>same quote into a linked order.</span></div>
+    <div class="cap " id="cap23"><span>Now operations can see where fulfillment</span></div>
+    <div class="cap " id="cap24"><span>stands.</span></div>
+    <div class="cap " id="cap25"><span>Once the service is provisioned,</span></div>
+    <div class="cap " id="cap26"><span>the active subscription shows what Lakeshore</span></div>
+    <div class="cap " id="cap27"><span>has, how often it’s billed,</span></div>
+    <div class="cap " id="cap28"><span>and when it renews.</span></div>
+    <div class="cap " id="cap29"><span>Here’s the check that matters before</span></div>
+    <div class="cap " id="cap30"><span>the next bill.</span></div>
+    <div class="cap " id="cap31"><span>The vendor shows 29 licenses.</span></div>
+    <div class="cap " id="cap32"><span>RackNap shows 30.</span></div>
+    <div class="cap " id="cap33"><span>Reconciliation brings that difference into view</span></div>
+    <div class="cap " id="cap34"><span>so the team can investigate.</span></div>
+    <div class="cap " id="cap35"><span>Finance opens Lakeshore’s invoice and checks</span></div>
+    <div class="cap " id="cap36"><span>the amount and due date.</span></div>
+    <div class="cap " id="cap37"><span>When the payment comes in,</span></div>
+    <div class="cap " id="cap38"><span>they record it here.</span></div>
+    <div class="cap " id="cap39"><span>The invoice shows paid,</span></div>
+    <div class="cap " id="cap40"><span>and the receipt is right there</span></div>
+    <div class="cap " id="cap41"><span>in the customer’s workspace.</span></div>
+    
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#cap0',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},0.2);tl.to('#cap0',{opacity:0,duration:0.1,ease:'power2.in'},1.99);tl.set('#cap0',{opacity:0,visibility:'hidden'},2.09);
+      tl.fromTo('#cap1',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},2.11);tl.to('#cap1',{opacity:0,duration:0.1,ease:'power2.in'},3.04);tl.set('#cap1',{opacity:0,visibility:'hidden'},3.14);
+      tl.fromTo('#cap2',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},3.16);tl.to('#cap2',{opacity:0,duration:0.1,ease:'power2.in'},4.68);tl.set('#cap2',{opacity:0,visibility:'hidden'},4.78);
+      tl.fromTo('#cap3',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},4.8);tl.to('#cap3',{opacity:0,duration:0.1,ease:'power2.in'},6.54);tl.set('#cap3',{opacity:0,visibility:'hidden'},6.64);
+      tl.fromTo('#cap4',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},6.66);tl.to('#cap4',{opacity:0,duration:0.1,ease:'power2.in'},7.6);tl.set('#cap4',{opacity:0,visibility:'hidden'},7.7);
+      tl.fromTo('#cap5',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},7.72);tl.to('#cap5',{opacity:0,duration:0.1,ease:'power2.in'},10.04);tl.set('#cap5',{opacity:0,visibility:'hidden'},10.14);
+      tl.fromTo('#cap6',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},12.57);tl.to('#cap6',{opacity:0,duration:0.1,ease:'power2.in'},14.7);tl.set('#cap6',{opacity:0,visibility:'hidden'},14.8);
+      tl.fromTo('#cap7',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},14.82);tl.to('#cap7',{opacity:0,duration:0.1,ease:'power2.in'},15.25);tl.set('#cap7',{opacity:0,visibility:'hidden'},15.35);
+      tl.fromTo('#cap8',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},15.37);tl.to('#cap8',{opacity:0,duration:0.1,ease:'power2.in'},16.27);tl.set('#cap8',{opacity:0,visibility:'hidden'},16.37);
+      tl.fromTo('#cap9',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},16.39);tl.to('#cap9',{opacity:0,duration:0.1,ease:'power2.in'},18.13);tl.set('#cap9',{opacity:0,visibility:'hidden'},18.23);
+      tl.fromTo('#cap10',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},18.25);tl.to('#cap10',{opacity:0,duration:0.1,ease:'power2.in'},19.85);tl.set('#cap10',{opacity:0,visibility:'hidden'},19.95);
+      tl.fromTo('#cap11',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},19.97);tl.to('#cap11',{opacity:0,duration:0.1,ease:'power2.in'},21.3);tl.set('#cap11',{opacity:0,visibility:'hidden'},21.4);
+      tl.fromTo('#cap12',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},23.68);tl.to('#cap12',{opacity:0,duration:0.1,ease:'power2.in'},24.98);tl.set('#cap12',{opacity:0,visibility:'hidden'},25.08);
+      tl.fromTo('#cap13',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},25.1);tl.to('#cap13',{opacity:0,duration:0.1,ease:'power2.in'},29.02);tl.set('#cap13',{opacity:0,visibility:'hidden'},29.12);
+      tl.fromTo('#cap14',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},29.14);tl.to('#cap14',{opacity:0,duration:0.1,ease:'power2.in'},30.71);tl.set('#cap14',{opacity:0,visibility:'hidden'},30.81);
+      tl.fromTo('#cap15',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},30.83);tl.to('#cap15',{opacity:0,duration:0.1,ease:'power2.in'},32.42);tl.set('#cap15',{opacity:0,visibility:'hidden'},32.52);
+      tl.fromTo('#cap16',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},32.54);tl.to('#cap16',{opacity:0,duration:0.1,ease:'power2.in'},33.78);tl.set('#cap16',{opacity:0,visibility:'hidden'},33.88);
+      tl.fromTo('#cap17',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},33.9);tl.to('#cap17',{opacity:0,duration:0.1,ease:'power2.in'},34.76);tl.set('#cap17',{opacity:0,visibility:'hidden'},34.86);
+      tl.fromTo('#cap18',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},39.5);tl.to('#cap18',{opacity:0,duration:0.1,ease:'power2.in'},41.13);tl.set('#cap18',{opacity:0,visibility:'hidden'},41.23);
+      tl.fromTo('#cap19',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},41.25);tl.to('#cap19',{opacity:0,duration:0.1,ease:'power2.in'},42.66);tl.set('#cap19',{opacity:0,visibility:'hidden'},42.76);
+      tl.fromTo('#cap20',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},42.78);tl.to('#cap20',{opacity:0,duration:0.1,ease:'power2.in'},44.03);tl.set('#cap20',{opacity:0,visibility:'hidden'},44.13);
+      tl.fromTo('#cap21',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},44.15);tl.to('#cap21',{opacity:0,duration:0.1,ease:'power2.in'},46.08);tl.set('#cap21',{opacity:0,visibility:'hidden'},46.18);
+      tl.fromTo('#cap22',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},46.2);tl.to('#cap22',{opacity:0,duration:0.1,ease:'power2.in'},48.29);tl.set('#cap22',{opacity:0,visibility:'hidden'},48.39);
+      tl.fromTo('#cap23',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},52.05);tl.to('#cap23',{opacity:0,duration:0.1,ease:'power2.in'},54.65);tl.set('#cap23',{opacity:0,visibility:'hidden'},54.75);
+      tl.fromTo('#cap24',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},54.77);tl.to('#cap24',{opacity:0,duration:0.1,ease:'power2.in'},55.29);tl.set('#cap24',{opacity:0,visibility:'hidden'},55.39);
+      tl.fromTo('#cap25',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},55.41);tl.to('#cap25',{opacity:0,duration:0.1,ease:'power2.in'},57.25);tl.set('#cap25',{opacity:0,visibility:'hidden'},57.35);
+      tl.fromTo('#cap26',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},57.37);tl.to('#cap26',{opacity:0,duration:0.1,ease:'power2.in'},59.4);tl.set('#cap26',{opacity:0,visibility:'hidden'},59.5);
+      tl.fromTo('#cap27',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},59.52);tl.to('#cap27',{opacity:0,duration:0.1,ease:'power2.in'},61.71);tl.set('#cap27',{opacity:0,visibility:'hidden'},61.81);
+      tl.fromTo('#cap28',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},61.83);tl.to('#cap28',{opacity:0,duration:0.1,ease:'power2.in'},63.05);tl.set('#cap28',{opacity:0,visibility:'hidden'},63.15);
+      tl.fromTo('#cap29',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},67.43);tl.to('#cap29',{opacity:0,duration:0.1,ease:'power2.in'},69.09);tl.set('#cap29',{opacity:0,visibility:'hidden'},69.19);
+      tl.fromTo('#cap30',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},69.21);tl.to('#cap30',{opacity:0,duration:0.1,ease:'power2.in'},70.09);tl.set('#cap30',{opacity:0,visibility:'hidden'},70.19);
+      tl.fromTo('#cap31',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},70.21);tl.to('#cap31',{opacity:0,duration:0.1,ease:'power2.in'},72.81);tl.set('#cap31',{opacity:0,visibility:'hidden'},72.91);
+      tl.fromTo('#cap32',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},72.93);tl.to('#cap32',{opacity:0,duration:0.1,ease:'power2.in'},74.81);tl.set('#cap32',{opacity:0,visibility:'hidden'},74.91);
+      tl.fromTo('#cap33',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},74.93);tl.to('#cap33',{opacity:0,duration:0.1,ease:'power2.in'},77.46);tl.set('#cap33',{opacity:0,visibility:'hidden'},77.56);
+      tl.fromTo('#cap34',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},77.61);tl.to('#cap34',{opacity:0,duration:0.1,ease:'power2.in'},79.44);tl.set('#cap34',{opacity:0,visibility:'hidden'},79.54);
+      tl.fromTo('#cap35',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},81.88);tl.to('#cap35',{opacity:0,duration:0.1,ease:'power2.in'},84.36);tl.set('#cap35',{opacity:0,visibility:'hidden'},84.46);
+      tl.fromTo('#cap36',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},84.48);tl.to('#cap36',{opacity:0,duration:0.1,ease:'power2.in'},86.12);tl.set('#cap36',{opacity:0,visibility:'hidden'},86.22);
+      tl.fromTo('#cap37',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},86.24);tl.to('#cap37',{opacity:0,duration:0.1,ease:'power2.in'},87.4);tl.set('#cap37',{opacity:0,visibility:'hidden'},87.5);
+      tl.fromTo('#cap38',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},87.52);tl.to('#cap38',{opacity:0,duration:0.1,ease:'power2.in'},89.02);tl.set('#cap38',{opacity:0,visibility:'hidden'},89.12);
+      tl.fromTo('#cap39',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},89.14);tl.to('#cap39',{opacity:0,duration:0.1,ease:'power2.in'},90.5);tl.set('#cap39',{opacity:0,visibility:'hidden'},90.6);
+      tl.fromTo('#cap40',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},90.62);tl.to('#cap40',{opacity:0,duration:0.1,ease:'power2.in'},91.89);tl.set('#cap40',{opacity:0,visibility:'hidden'},91.99);
+      tl.fromTo('#cap41',{opacity:0},{opacity:1,duration:0.12,ease:'power2.out'},92.01);tl.to('#cap41',{opacity:0,duration:0.1,ease:'power2.in'},93.91);tl.set('#cap41',{opacity:0,visibility:'hidden'},94.01);
+      
+      tl.set({}, {}, 105);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

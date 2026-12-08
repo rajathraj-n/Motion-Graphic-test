@@ -1,0 +1,81 @@
+<template>
+  <style>
+
+@font-face{font-family:'Archivo';font-weight:500;src:url('assets/fonts/Archivo-500.ttf') format('truetype')}
+@font-face{font-family:'Archivo';font-weight:600;src:url('assets/fonts/Archivo-600.ttf') format('truetype')}
+
+    #root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 760px at 50% 44%,#FCFAF6 0%,#F6F1E9 52%,#E9E2D6 100%)}
+    #root .recap{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 50%}
+    #root .pl{position:absolute;border-radius:10px;background:#fff;box-shadow:0 18px 34px -14px rgba(20,18,18,.35),0 2px 6px rgba(20,18,18,.10);transform-style:preserve-3d}
+    #root .crop{position:absolute;inset:0;overflow:hidden;border-radius:10px;border:1px solid #e5e8ed}
+    #root .crop img{position:absolute}
+    #root .lab{position:absolute;font:600 17px/22px 'Archivo',sans-serif;letter-spacing:.2em;color:#6d655b;text-align:right;white-space:nowrap}
+    #root .h1{position:absolute;left:0;right:0;top:160px;text-align:center;font:700 64px/1.1 'Montserrat',sans-serif;letter-spacing:-.025em;color:#211E1E}
+    #root .h1 span,#root .tag span{display:inline-block;opacity:0}
+    #root .line{position:absolute;left:361.14px;top:725.6px;width:1337.72px;height:6px;border-radius:3px;background:#F06023;transform-origin:0 50%;box-shadow:0 0 16px rgba(240,96,35,.5)}
+    #root .frame{position:absolute;inset:0;--f:18px;box-shadow:inset 0 0 0 var(--f) #211E1E;pointer-events:none}
+    #root .logo{position:absolute;left:50%;top:268px;width:560px;margin-left:-280px;opacity:0}
+    #root .tag{position:absolute;left:0;right:0;top:610px;text-align:center;font:600 60px/1.1 'Montserrat',sans-serif;letter-spacing:-.02em;color:#F7F2EA}
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="h1" id="s8-h1"><span id="s8-a0">One</span> <span id="s8-a1">deal.</span> <span id="s8-a2">Every</span> <span id="s8-a3">step</span> <span id="s8-a4">in</span> <span id="s8-a5">view.</span></div>
+    <div class="recap" id="s8-recap">
+      <div class="pl" id="s8-pl0" style="left:361.14px;top:352px;width:1337.72px;height:68.9px">
+        <div class="crop"><img src="assets/plates/quotes-converted.png" alt="" style="width:1696px;left:-312.7px;top:-356.16px"></div>
+      </div>
+      <div class="lab" id="s8-lab0" style="top:375.45px;right:1584.86px">QUOTE</div>
+      <div class="pl" id="s8-pl1" style="left:361.14px;top:444.9px;width:1337.72px;height:68.9px">
+        <div class="crop"><img src="assets/plates/orders-provisioned.png" alt="" style="width:1696px;left:-312.7px;top:-356.16px"></div>
+      </div>
+      <div class="lab" id="s8-lab1" style="top:468.35px;right:1584.86px">ORDER</div>
+      <div class="pl" id="s8-pl2" style="left:361.14px;top:537.8px;width:1337.72px;height:68.9px">
+        <div class="crop"><img src="assets/plates/subs-active.png" alt="" style="width:1696px;left:-312.7px;top:-356.16px"></div>
+      </div>
+      <div class="lab" id="s8-lab2" style="top:561.25px;right:1584.86px">SUBSCRIPTION</div>
+      <div class="pl" id="s8-pl3" style="left:361.14px;top:630.7px;width:1337.72px;height:68.9px">
+        <div class="crop"><img src="assets/plates/invoices-paid.png" alt="" style="width:1696px;left:-312.7px;top:-356.16px"></div>
+      </div>
+      <div class="lab" id="s8-lab3" style="top:654.15px;right:1584.86px">INVOICE</div>
+    </div>
+    <div class="frame" id="s8-frame"></div>
+    <div class="line" id="s8-line"></div>
+    <img class="logo" id="s8-logo" src="assets/brand/racknap-easy-logo-light.png" alt="RackNap Easy">
+    <div class="tag" id="s8-tag"><span id="s8-b0">Quote</span> <span id="s8-b1">to</span> <span id="s8-b2">cash.</span> <span id="s8-b3">Made</span> <span id="s8-b4">easy.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#s8-pl0',{x:260,z:-180,rotationY:-16,opacity:0},{x:0,z:-39,rotationY:-5,opacity:1,duration:0.75,ease:'expo.out'},0.05);
+      tl.to('#s8-pl0',{z:0,rotationY:0,duration:0.6,ease:'power2.inOut'},1.05);
+      tl.fromTo('#s8-lab0',{opacity:0,x:-10},{opacity:1,x:0,duration:0.3,ease:'power3.out'},0.35);
+      tl.fromTo('#s8-pl1',{x:320,z:-110,rotationY:-16,opacity:0},{x:0,z:-13,rotationY:-5,opacity:1,duration:0.75,ease:'expo.out'},0.17);
+      tl.to('#s8-pl1',{z:0,rotationY:0,duration:0.6,ease:'power2.inOut'},1.1);
+      tl.fromTo('#s8-lab1',{opacity:0,x:-10},{opacity:1,x:0,duration:0.3,ease:'power3.out'},0.47);
+      tl.fromTo('#s8-pl2',{x:380,z:-40,rotationY:-16,opacity:0},{x:0,z:13,rotationY:-5,opacity:1,duration:0.75,ease:'expo.out'},0.29);
+      tl.to('#s8-pl2',{z:0,rotationY:0,duration:0.6,ease:'power2.inOut'},1.15);
+      tl.fromTo('#s8-lab2',{opacity:0,x:-10},{opacity:1,x:0,duration:0.3,ease:'power3.out'},0.59);
+      tl.fromTo('#s8-pl3',{x:440,z:30,rotationY:-16,opacity:0},{x:0,z:39,rotationY:-5,opacity:1,duration:0.75,ease:'expo.out'},0.41);
+      tl.to('#s8-pl3',{z:0,rotationY:0,duration:0.6,ease:'power2.inOut'},1.2);
+      tl.fromTo('#s8-lab3',{opacity:0,x:-10},{opacity:1,x:0,duration:0.3,ease:'power3.out'},0.71);
+      tl.fromTo('#s8-a0',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},0.39);
+      tl.fromTo('#s8-a1',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},0.57);
+      tl.fromTo('#s8-a2',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},1.13);
+      tl.fromTo('#s8-a3',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},1.36);
+      tl.fromTo('#s8-a4',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},1.66);
+      tl.fromTo('#s8-a5',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},1.79);
+      tl.fromTo('#s8-line',{scaleX:0},{scaleX:1,duration:0.7,ease:'power3.inOut'},1.55);
+      tl.to(['#s8-recap','#s8-h1'],{scale:0.94,opacity:0,filter:'blur(8px)',duration:0.5,ease:'power2.in'},2.55);
+      tl.fromTo('#s8-frame',{'--f':'18px'},{'--f':'560px',duration:0.65,ease:'power3.inOut'},2.6);
+      tl.fromTo('#s8-line',{x:0,y:0,width:1337.72},{x:268.86,y:-19.6,width:660,duration:0.65,ease:'power3.inOut'},2.65);
+      tl.fromTo('#s8-logo',{opacity:0,scale:0.965,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.55,ease:'expo.out'},3.2);
+      tl.fromTo('#s8-b0',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},4.62);
+      tl.fromTo('#s8-b1',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},4.91);
+      tl.fromTo('#s8-b2',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},5.04);
+      tl.fromTo('#s8-b3',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},5.3);
+      tl.fromTo('#s8-b4',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},5.56);
+      
+      tl.set({}, {}, 9);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>
