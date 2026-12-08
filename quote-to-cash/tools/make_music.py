@@ -12,7 +12,7 @@ THE TURN (logo): a riser into that silence, then a deep impact on the logo
 ONE PLATFORM (logo → end):
   · Cue B (MusicGen sections, crossfaded): modern product-launch bed, 118 BPM
   · held under a low-pass while the logo is on screen, opening fully as the platform window appears
-  · ducked about 8 dB under the voice, released between lines
+  · ducked about 11 dB under the voice (9 dB in the opening), released between lines
   · rings out under the end line and fades by the last frame
 usage: python3 tools/make_music.py [A-candidate]  (default A2: darker, and it builds)"""
 import glob, json, subprocess, sys, numpy as np
@@ -73,7 +73,7 @@ idx = np.clip(np.arange(nA) - wob * SR, 0, nA - 1)
 a = np.stack([np.interp(idx, np.arange(nA), a[:, c]) for c in range(2)], 1)
 a = filt(a, 'band', [120, 4000])
 a = a.mean(1, keepdims=True) * 0.7 + a * 0.3
-a *= 10 ** ((-21 - rms_db(a)) / 20)
+a *= 10 ** ((-22.5 - rms_db(a)) / 20)
 crk = np.zeros(nA)
 p = rng.integers(0, nA, int(END_A * 16))
 crk[p] = rng.normal(0, 0.16, len(p))
@@ -82,7 +82,7 @@ a += filt(st(crk), 'band', [900, 7000]) + filt(rng.normal(0, 0.0025, (nA, 2)), '
 dr = (np.sin(2 * np.pi * 73.42 * ta) * 0.5 + np.sin(2 * np.pi * 110.4 * ta + 1) * 0.28
       + np.sin(2 * np.pi * 36.71 * ta) * 0.45 + np.sin(2 * np.pi * 77.8 * ta) * 0.12)  # the E♭ rub is the unease
 dr *= 0.5 + 0.5 * np.sin(2 * np.pi * 0.22 * ta) ** 2
-a += st(dr) * (0.012 + 0.05 * ramp(1.0, END_A, ta) ** 1.6)[:, None]
+a += st(dr) * (0.012 + 0.036 * ramp(1.0, END_A, ta) ** 1.6)[:, None]
 # clock: 70 → 140 BPM
 tk_t, tt_ = [], 0.35
 while tt_ < END_A - 0.1:
@@ -96,7 +96,7 @@ for k, x in enumerate(tk_t):
 # a low thud as each tool lands
 thud = filt(load('assets/sfx/impact-bass-2.mp3'), 'low', 160)
 thud = thud[: int(1.6 * SR)] * (1 - ramp(1.0, 1.6, np.arange(int(1.6 * SR)) / SR))[:, None]
-for h, g in [(HIT['cell'], -24), (HIT['portal'], -18), (HIT['mail'], -17)]:
+for h, g in [(HIT['cell'], -24), (HIT['portal'], -20), (HIT['mail'], -21)]:
     place(a, thud, h - 0.02, 10 ** (g / 20))
 a *= (ramp(0, 0.5, ta) * (1 - ramp(END_A - 0.12, END_A, ta)))[:, None]
 place(out, a, 0)
@@ -104,8 +104,8 @@ place(out, a, 0)
 # ── THE TURN ─────────────────────────────────────────────────────────────────
 r = load('assets/sfx/riser.mp3')[: int(3.5 * SR)]
 r *= (1 - ramp(3.2, 3.5, np.arange(len(r)) / SR))[:, None]
-place(out, r, END_A - 3.5, 10 ** (-13 / 20))  # peaks, then the suck-out
-place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.02, 10 ** (-8 / 20))
+place(out, r, END_A - 3.5, 10 ** (-16 / 20))  # peaks, then the suck-out
+place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.02, 10 ** (-10 / 20))
 
 # ── ONE PLATFORM ─────────────────────────────────────────────────────────────
 def beat_grid(x):
@@ -131,7 +131,7 @@ for f in sorted(glob.glob('assets/music/v4/B[0-9].wav')):
     x = x[int(ph * SR):]  # each section starts on a beat
     nb = int((len(x) / SR - 0.5) / P)  # whole beats only
     x = x[: int(nb * P * SR)]
-    secs.append((x * 10 ** ((-18 - rms_db(x)) / 20), P))
+    secs.append((x * 10 ** ((-19 - rms_db(x)) / 20), P))
     print(f, 'beat', round(P, 3), 's (', round(60 / P, 1), 'BPM ), phase', ph)
 order = list(range(len(secs))) + [1]  # the second section returns as the closing section
 
@@ -161,7 +161,7 @@ place(out, b, L)
 # ── voice ducking, end, level ────────────────────────────────────────────────
 duck = np.ones(n)
 for v in TL['vo']:
-    depth = 5 if v['id'].startswith('i') else 8
+    depth = 9 if v['id'].startswith('i') else 11
     s0, s1 = v['start'] - 0.2, v['start'] + v['dur'] + 0.12
     w = ramp(s0, s0 + 0.2) * (1 - ramp(s1, s1 + 0.45))
     duck = np.minimum(duck, 1 - w * (1 - 10 ** (-depth / 20)))
