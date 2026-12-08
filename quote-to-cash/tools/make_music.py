@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v5 score → assets/music/music.wav (48 kHz stereo, the film's length).
+"""v5 score (Envato Elements tracks, licensed by the user; see assets/music/envato/CREDITS.md) → assets/music/music.wav (48 kHz stereo, the film's length).
 Two licensed tracks from the HeyGen music library (assets/music/v5/), cut to picture.
 Cut points and hit points come from data/timeline.json (written by build.mjs).
 
@@ -28,8 +28,8 @@ DUR, L, HIT = TL['duration'], TL['logo'], TL['hits']
 n = int(round(SR * DUR))
 t = np.arange(n) / SR
 rng = np.random.default_rng(5)
-CHAOS, CHAOS_PEAK = 'assets/music/v5/chaos-tick.mp3', 25.0  # the track is loudest at 25 s
-PLATFORM, PLATFORM_IN = 'assets/music/v5/platform-150.mp3', 3.0  # its outro lands after the film ends
+CHAOS, CHAOS_PEAK = 'assets/music/envato/chaos-blockbuster-suspense.wav', 59.86  # its build hits at 60.16 s: lands on the logo
+PLATFORM, PLATFORM_DROP = 'assets/music/envato/platform-upbeat-corporate-technology.wav', 19.48  # main section starts here
 
 
 def load(path):
@@ -68,7 +68,7 @@ c = load(CHAOS)
 i0 = int((CHAOS_PEAK - END_A) * SR)
 a = c[i0:i0 + nA]
 a = filt(a, 'band', [90, 6500])
-a *= 10 ** ((-20 - rms_db(a[-int(4 * SR):])) / 20)  # its loudest last 4 s sit at -20 dBFS
+a *= 10 ** ((-18 - rms_db(a[-int(4 * SR):])) / 20)  # its loudest last 4 s sit at -20 dBFS
 crk = np.zeros(nA)
 p = rng.integers(0, nA, int(END_A * 9))
 crk[p] = rng.normal(0, 0.1, len(p))
@@ -88,6 +88,7 @@ place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.02, 10 ** (-10 / 20))
 
 # ── ONE PLATFORM ─────────────────────────────────────────────────────────────
 lenB = n - int(L * SR)
+PLATFORM_IN = PLATFORM_DROP - (HIT['window'] - L)  # the main section kicks in with the product window
 b = load(PLATFORM)[int(PLATFORM_IN * SR):][:lenB]
 if len(b) < lenB:
     b = np.concatenate([b, np.zeros((lenB - len(b), 2))])
@@ -108,7 +109,7 @@ for v in TL['vo']:
     w = ramp(s0, s0 + 0.2) * (1 - ramp(s1, s1 + 0.45))
     duck = np.minimum(duck, 1 - w * (1 - 10 ** (-depth / 20)))
 out *= duck[:, None]
-out *= (1 - ramp(HIT['endline'] + 0.8, DUR - 0.05))[:, None]
+out *= (1 - ramp(DUR - 1.2, DUR - 0.05))[:, None]  # the track's own ending lands on the end line
 out *= 10 ** (-1.0 / 20)
 pk = np.abs(out).max()
 if pk > 0.93:
