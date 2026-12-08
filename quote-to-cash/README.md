@@ -1,44 +1,51 @@
-# Quote to Cash: RackNap Easy walkthrough (v2)
+# Quote to Cash: RackNap Easy walkthrough (v3)
 
-This version is 120 s, 30 fps, 16:9. It is authored at 1920×1080 and rendered at 3840×2160.
+This version runs 151 s at 30 fps in 16:9. It is authored at 1920×1080 and rendered at 3840×2160.
 
-It revises "Thirty Seats" in the style of the self-service billing film: a charcoal and orange stage, a 3D browser window, floating cards and a step progress rail.
+It keeps the look of the self-service billing film: a charcoal and orange stage, a 3D browser window, floating cards, step headings and a progress rail.
 
-## What changed from v1
+## What changed from v2
 
-| Feedback | v2 |
+| Feedback | v3 |
 | --- | --- |
-| Show a heading at each process step and say it in the voiceover | Eight numbered step headings (Quote, Approve & send, Order, Provisioning, Subscription, Reconciliation, Invoice, Payment). The voiceover says each one ("Step seven. The invoice."). A progress rail across the top lights up the current step and ticks off the finished ones. |
-| The screen jumps and flickers | There are no camera cuts and no crop zooms. Every window move is a tween. Page changes crossfade: the new page fades in on top, then the old one is hidden underneath. Scrolling never overlaps a page change. Only transforms, opacity and clip-path animate. |
-| The opening looks old | The opening is now in modern, real colours: a green spreadsheet (ribbon, formula bar, sheet tabs, the active cell C5 = 30), a vendor portal in a current browser, and a blue mail client. The windows stack on depth planes, the open questions pile up, and everything collapses into one RackNap Easy window. |
-| Show the full screen | The whole page is always visible inside the browser window. Key values are lifted out on floating cards beside it. |
-| End on the quote-to-cash line | The film ends with the logo above "Quote to cash. Made easy.", with the orange line drawn under the tagline and held to the last frame. |
-| Change the music | The bed is the Corporate Loop from the self-service film, extended to 120 s. It is muffled under the chaotic opening, opens up at the platform reveal, and ducks under the voice. |
+| Show only the logo at about 12 s, as in the earlier film | At 12.4 s the chaos collapses and the RackNap Easy logo appears alone on the dark stage, with a glow and a light sweep. The voice says "Meet RackNap Easy. The whole deal, on one platform." The window then rises in. |
+| Remove the voiceover subtitles | There are no captions. On-screen text is limited to the step headings, highlight labels and value cards. |
+| Different music for the chaos (worried, tense, old) | Cue A, generated with MusicGen, is a nervous minor piano over low strings. It is band-limited, with tape wobble, vinyl crackle and a clock ticking at 80 BPM. |
+| Show the music transition from chaos to one platform | Cue A drains away under a riser. A low impact lands on the logo, and Cue B, a bright modern corporate bed also generated with MusicGen, opens up over 1.6 s. |
+| Different music overall | Both cues are new. The Corporate Loop is no longer used. |
+| A viewable, readable walkthrough; it can run past 2 minutes | The film now runs 151 s. Each voice sentence is tied to the action it describes, and the film holds on a result until the sentence finishes (`holds` in `data/timeline.json`). The window is larger (98 % page scale) and the highlight labels are larger. |
+| End on the quote-to-cash line | The film ends on the logo above "Quote to cash. Made easy.", with the orange line held to the last frame. |
 
 ## Timeline
 
 | Time | Section |
 | --- | --- |
-| 0–13.7 s | Spreadsheet, vendor portal, inbox. "Where does the deal stand?" The "One platform" chip opens into the window. |
-| 13.7–24 s | Business overview: renewal outlook, needs your attention, Create quote |
-| 24–40 s | Step 1, Quote: Lakeshore Realty, Microsoft 365 Business Premium, Qty 30, total $660.00, Save (Draft) |
-| 40–52 s | Step 2, Approve & send: request approval, approve, preview and send, record acceptance (Accepted) |
-| 52–60 s | Step 3, Order: Convert to order, then Create order. The linked order is ORD-7928662. |
-| 60–69 s | Step 4, Provisioning: Processing, Review fulfillment, Provisioned |
-| 69–77 s | Step 5, Subscription: 30 licenses, Monthly, renews 11/17/2027 |
-| 77–92 s | Step 6, Reconciliation: Microsoft vendor file, Run, Vendor 29 against RackNap 30, Field mismatch |
-| 92–100 s | Step 7, Invoice: INV-7936856, $660.00, Unpaid, due 12/17/2026 |
-| 100–108.5 s | Step 8, Payment: Review payment, Record payment, Paid, then the receipt in the customer view |
-| 108.5–120 s | Recap of the four records on one orange line, then the end card |
+| 0–12.4 s | Spreadsheet, vendor portal, inbox. "Where does the deal stand?" |
+| 12.4–16 s | The logo alone, then the platform window rises in |
+| 16–28.9 s | Business overview: what's renewing, what needs attention, Create quote |
+| 28.9 s | Step 1, the quote: Lakeshore Realty, Microsoft 365 Business Premium, Qty 30, $660.00, saved as Draft |
+| 50.9 s | Step 2, approve and send: approval, preview, send, customer acceptance |
+| 66.8 s | Step 3, the order: Convert to order, linked order ORD-7928662 |
+| 76.4 s | Step 4, provisioning: Processing, Review fulfillment, Provisioned |
+| 89.3 s | Step 5, the subscription: 30 licenses, monthly billing, renewal date |
+| 100.1 s | Step 6, reconciliation: Microsoft, vendor 29 against RackNap 30, Field mismatch |
+| 118.2 s | Step 7, the invoice: INV-7936856, status, due date |
+| 127.9 s | Step 8, payment: Record payment, Paid, receipt in the customer workspace |
+| 140.5 s | Recap: "One deal. Every step. One platform." |
+| 144.9–151.3 s | End card: "RackNap Easy. Quote to cash. Made easy." |
 
 ## Build and render
 
 ```bash
-python3 tools/make_music.py
+python3 tools/gen_music.py 150
 ```
 
 ```bash
 node tools/build.mjs
+```
+
+```bash
+python3 tools/make_music.py
 ```
 
 ```bash
@@ -49,16 +56,21 @@ npx hyperframes lint
 npx hyperframes render --resolution landscape-4k --quality delivery -o renders/quote-to-cash-4k.mp4
 ```
 
+`build.mjs` writes `data/timeline.json`, which holds the duration, the logo time and where each voice line sits. `make_music.py` reads that file, so run it after every build that changes the timing.
+
 | Path | Contents |
 | --- | --- |
-| `tools/build.mjs` | Every shot, cursor move, heading, card, caption and sound cue, in time order |
+| `tools/build.mjs` | Every shot, cursor move, heading, card and sound cue. The choreography is on the v2 clock, and `SCHED`, `M()` and the holds map it onto the v3 clock. |
 | `tools/intro.mjs` | The spreadsheet, portal and mail windows |
-| `data/plates.json`, `data/ids.json` | Product captures from `../capture/capture.js` and the record IDs |
-| `data/vo.json`, `data/words-*.json` | Voiceover placement and word timings, which drive captions and cues |
-| `vo-lines.json` | The voiceover script |
+| `tools/gen_music.py` | MusicGen (`facebook/musicgen-small`, run locally on the CPU) for Cue A and Cue B |
+| `tools/make_music.py` | Ageing of Cue A, the riser and impact transition, bloom, ducking and the final fade |
+| `vo-lines.json`, `assets/voice3/` | The voiceover script, one clip per sentence |
+| `data/plates.json`, `data/ids.json` | Product captures and record IDs |
 
 ## Notes
 
-- **Voiceover:** Kokoro TTS (`af_heart`). Replace it with a recorded read before release. The timings come from `data/vo.json`.
+- **Voiceover:** Kokoro TTS (`af_heart`, speed 0.95). Replace it with a recorded read before release.
+- **Music:** generated locally with MusicGen small. Meta released the model weights under CC-BY-NC 4.0, a non-commercial licence. Before a commercial release, have legal confirm the music can be used, or replace it with a licensed track; the mix script will take any two files as `cueA_raw.wav` and `cueB_raw.wav`.
+- **SFX:** the Pixabay set, including the riser, the bass impact and the whoosh (`assets/sfx/CREDITS.md`).
 - **Reconciliation data:** the vendor discrepancy (29 against 30) is illustrative sample data.
-- **Opening windows:** the spreadsheet, portal and mail windows are generic and carry no third-party logos.
+- **Mix:** checked by meter, not by ear.

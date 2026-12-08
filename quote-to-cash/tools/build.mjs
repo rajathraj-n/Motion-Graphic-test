@@ -13,8 +13,6 @@ import { introMarkup, INTRO_CSS } from './intro.mjs';
 const ROOT = new URL('..', import.meta.url).pathname;
 const P = JSON.parse(fs.readFileSync(ROOT + 'data/plates.json'));
 const IDS = JSON.parse(fs.readFileSync(ROOT + 'data/ids.json'));
-const VO = JSON.parse(fs.readFileSync(ROOT + 'data/vo.json'));
-const DUR = 120;
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const A = (plate, key) => {
   const b = P[plate]?.anchors?.[key];
@@ -22,16 +20,59 @@ const A = (plate, key) => {
   return b;
 };
 const ctr = (b) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
-const W = (id, i) => VO.find((v) => v.id === id).words[i];
+
+// ── v3 clock ──────────────────────────────────────────────────────────────────
+// The choreography below is written on the v2 clock. Each voiceover sentence is tied to the
+// moment its action starts (holdAt, v2 clock). Where a sentence would start before the previous
+// one has finished, the film holds still at that point until it can. Everything after 13.7 s is
+// also slowed a little (K) so the walkthrough reads comfortably. M() maps v2 → v3 times.
+const K = 1.1, GAP = 0.32, GAP_STEP = 0.7;
+const H = [24.29, 40.29, 52.29, 60.3, 69.29, 77.3, 92.34, 100.35]; // heading starts (v2)
+const SCHED = [
+  ['i1', 0.1], ['i2', 2.6], ['i3', 3.95], ['i4', 6.8], ['i5', 9.45],
+  ['p1', 11.95, 0.05],
+  ['d1', 13.0, 0.35], ['d2', 17.8], ['d3', 18.95], ['d4', 21.2],
+  ['s1a', 26.1], ['s1b', 28.05], ['s1c', 30.6], ['s1d', 33.15], ['s1e', 34.65],
+  ['s2a', 42.4], ['s2b', 44.0], ['s2c', 45.65],
+  ['s3a', 54.1], ['s3b', 55.75],
+  ['s4a', 62.45], ['s4b', 62.7],
+  ['s5a', 71.5], ['s5b', 72.4], ['s5c', 73.6],
+  ['s6a', 79.45], ['s6b', 82.5], ['s6c', 84.2], ['s6d', 85.5],
+  ['s7a', 94.25], ['s7b', 95.85],
+  ['s8a', 101.75], ['s8b', 103.75], ['s8c', 105.0],
+  ['e1', 110.3, 0.1],
+  ['e2', 113.9, 0.55],
+];
+H.forEach((h, i) => SCHED.push([`s${i + 1}h`, r3(h - 0.16), 0.45, true]));
+SCHED.sort((a, b) => a[1] - b[1]);
+const voDur = (id) => Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${ROOT}assets/voice3/${id}.wav"`).toString());
+const holds = [];
+const base = (t) => (t <= 13.7 ? t : 13.7 + (t - 13.7) * K);
+const M = (t) => r3(base(t) + holds.reduce((a, [at, h]) => a + (t >= at - 1e-9 ? h : 0), 0));
+const VO3 = [];
+{
+  let prevEnd = -1;
+  for (const [id, at, off = 0, step = false] of SCHED) {
+    const want = M(at) + off;
+    const start = Math.max(want, prevEnd + (step ? GAP_STEP : at < 11 ? 0.2 : GAP));
+    if (start > want + 1e-6) holds.push([at, r3(start - want)]);
+    const d = voDur(id);
+    VO3.push({ id, start: r3(start), dur: r3(d) });
+    prevEnd = start + d;
+  }
+}
+const VOT = (id) => VO3.find((v) => v.id === id);
+const DUR = r3(VOT('e2').start + VOT('e2').dur + 3.6);
 
 // ── window geometry ───────────────────────────────────────────────────────────
-const WX = 216, WY = 124, WW = 1488, CH = 44, S = 0.93, WH = CH + Math.round(900 * S);
+const WX = 176, WY = 116, WW = 1568, CH = 44, S = 0.98, WH = CH + Math.round(900 * S);
 
 // ── timeline accumulator ──────────────────────────────────────────────────────
 const js = [];
 const push = (s) => js.push(s);
+const pushA = (s) => js.push('/*A*/' + s); // already on the v3 clock
 const sfx = [];
-const addSfx = (t, file, vol) => sfx.push({ t: r3(t), file, vol });
+const addSfx = (t, file, vol, abs = false) => sfx.push({ t: r3(t), file, vol, abs });
 let ovHtml = '';
 let hid = 0;
 
@@ -114,10 +155,10 @@ function hl(t0, t1, b, { p = 6, r = 9, label = null, side = 'top' } = {}) {
   push(`tl.fromTo('#${id}',{opacity:0,scale:1.06},{opacity:1,scale:1,duration:0.24,ease:'power3.out'},${r3(t0)});`);
   push(`tl.to('#${id}',{opacity:0,duration:0.25,ease:'power1.in'},${r3(t1)});`);
   if (label) {
-    const pos = side === 'top' ? `left:${r3(x)}px;top:${r3(y - 36)}px`
+    const pos = side === 'top' ? `left:${r3(x)}px;top:${r3(y - 42)}px`
       : side === 'bottom' ? `left:${r3(x)}px;top:${r3(y + h + 8)}px`
-      : side === 'left' ? `left:${r3(x - 12)}px;top:${r3(y + h / 2 - 15)}px;transform:translateX(-100%)`
-      : `left:${r3(x + w + 12)}px;top:${r3(y + h / 2 - 15)}px`;
+      : side === 'left' ? `left:${r3(x - 12)}px;top:${r3(y + h / 2 - 18)}px;transform:translateX(-100%)`
+      : `left:${r3(x + w + 12)}px;top:${r3(y + h / 2 - 18)}px`;
     ovHtml += `<div class="lab" id="${id}l" style="${pos}">${label}</div>`;
     push(`tl.fromTo('#${id}l',{opacity:0},{opacity:1,duration:0.2,ease:'power2.out'},${r3(t0 + 0.08)});`);
     push(`tl.to('#${id}l',{opacity:0,duration:0.2,ease:'power1.in'},${r3(t1)});`);
@@ -136,7 +177,7 @@ function menu(t0, t1, anchor, items, onIndex, selIndex = -1) {
 // ── window poses (one tween at a time; a log guards against overlaps) ─────────
 const POSES = {
   FULL: { x: 0, y: 0, rotationY: 0, rotationX: 0, scale: 1 },
-  LEFT: { x: -238, y: 16, rotationY: 9, rotationX: 0, scale: 0.78 },
+  LEFT: { x: -250, y: 14, rotationY: 9, rotationX: 0, scale: 0.76 },
 };
 const poseLog = [];
 function pose(t, d, name, ease = 'power2.inOut') {
@@ -153,7 +194,7 @@ function card(t0, t1, id, inner, cls = 'o') {
   cardsHtml += `<div class="fc ${cls}" id="${id}">${inner}</div>`;
   pose(t0, 0.85, 'LEFT');
   push(`tl.fromTo('#${id}',{opacity:0,x:70,rotationY:-16},{opacity:1,x:0,rotationY:-6,duration:0.7,ease:'expo.out'},${r3(t0 + 0.35)});`);
-  push(`tl.to('#${id}',{y:-10,duration:${r3(t1 - t0 - 1.5)},ease:'sine.inOut'},${r3(t0 + 1.05)});`);
+  push(`tl.to('#${id}',{y:-10,duration:DUR[${r3(t0 + 1.05)},${r3(t1 - 0.45)}],ease:'sine.inOut'},${r3(t0 + 1.05)});`);
   push(`tl.to('#${id}',{opacity:0,x:50,duration:0.35,ease:'power2.in'},${r3(t1 - 0.45)});`);
   pose(r3(t1 - 0.4), 0.85, 'FULL');
 }
@@ -205,7 +246,7 @@ const intro = introMarkup();
 {
   const xl = { x: 300, y: 150 }, br = { x: 560, y: 250 }, ml = { x: 180, y: 300 };
   const cell = { x: xl.x + intro.cell.x + intro.cell.w / 2, y: xl.y + 200 + intro.cell.y + 13 };
-  push(`tl.fromTo('#intro',{scale:1},{scale:1.035,duration:11,ease:'none'},0);`);
+  push(`tl.fromTo('#intro',{scale:1},{scale:1.035,duration:DUR[0,11.2],ease:'none'},0);`);
   push(`tl.fromTo('#xl',{opacity:1,scale:0.965,rotationY:-4},{opacity:1,scale:1,rotationY:0,duration:1.2,ease:'expo.out'},0);`);
   // cursor: click the cell (00:01), hover the wrong version tab (00:02.6)
   push(`tl.set('#icur',{x:1180,y:780},0.45);tl.to('#icur',{opacity:1,duration:0.2},0.45);`);
@@ -263,22 +304,23 @@ const intro = introMarkup();
   push(`tl.to('#intro',{scale:0.9,duration:0.9,ease:'power2.in'},11.2);`);
   addSfx(11.3, 'roll.wav', 0.35);
 }
-// the platform chip opens into the RackNap Easy window
-push(`tl.fromTo('#chip',{opacity:0,scale:0.86},{opacity:1,scale:1,duration:0.6,ease:'expo.out'},11.85);`);
-push(`tl.fromTo('#chip-in',{opacity:0,y:8},{opacity:1,y:0,duration:0.4,ease:'power2.out'},12.0);`);
-addSfx(11.9, 'connect.wav', 0.4);
-push(`tl.to('#chip-in',{opacity:0,duration:0.22,ease:'power1.in'},12.95);`);
-push(`tl.fromTo('#chip-sh',{clipPath:'inset(380.5px 424px 380.5px 424px round 60px)'},{clipPath:'inset(0px 0px 0px 0px round 14px)',duration:0.75,ease:'power3.inOut'},12.95);`);
-push(`tl.set(['#win','#ghosts'],{opacity:1},13.7);`);
-push(`tl.to('#chip',{opacity:0,duration:0.45,ease:'power1.inOut'},13.72);`);
-push(`tl.fromTo('#ghosts',{scale:0.97},{scale:1,duration:1.2,ease:'power2.out'},13.7);`);
-push(`tl.fromTo('#rail',{opacity:0,y:-22},{opacity:1,y:0,duration:0.6,ease:'power3.out'},14.0);`);
-for (let i = 1; i <= 8; i++) push(`tl.fromTo('#rs${i}',{opacity:0,y:-6},{opacity:1,y:0,duration:0.3,ease:'power2.out'},${r3(14.15 + i * 0.06)});`);
+// only the logo, on the dark stage; then the RackNap Easy window rises in
+push(`tl.fromTo('#lglow',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:1.4,ease:'power2.out'},11.8);`);
+push(`tl.fromTo('#logo',{opacity:0,scale:0.88},{opacity:1,scale:1,duration:1.0,ease:'expo.out'},11.95);`);
+push(`tl.fromTo('#lsweep',{x:0},{x:1000,duration:1.2,ease:'power2.inOut'},12.45);`);
+push(`tl.fromTo('#logo',{y:0},{y:-6,duration:DUR[12.95,13.0],ease:'sine.inOut'},12.95);`);
+push(`tl.to('#logo',{opacity:0,scale:0.9,y:-40,duration:0.55,ease:'power2.in'},13.0);`);
+push(`tl.to('#lglow',{opacity:0,duration:0.8,ease:'power1.inOut'},13.05);`);
+push(`tl.fromTo('#win',{opacity:0,scale:0.9,y:40},{opacity:1,scale:1,y:0,duration:0.95,ease:'power3.out'},13.3);`);
+push(`tl.fromTo('#ghosts',{opacity:0,scale:0.9,y:40},{opacity:1,scale:1,y:0,duration:1.1,ease:'power3.out'},13.32);`);
+addSfx(13.3, 'whoosh.wav', 0.3);
+push(`tl.fromTo('#rail',{opacity:0,y:-22},{opacity:1,y:0,duration:0.6,ease:'power3.out'},13.9);`);
+for (let i = 1; i <= 8; i++) push(`tl.fromTo('#rs${i}',{opacity:0,y:-6},{opacity:1,y:0,duration:0.3,ease:'power2.out'},${r3(14.05 + i * 0.06)});`);
 
 // ═════════════════════════════════════════════════════════════════════════════
 // 00:13.7–00:24  BUSINESS OVERVIEW
 // ═════════════════════════════════════════════════════════════════════════════
-page(13.7, 'overview', 0.01);
+page(13.3, 'overview', 0.01);
 hl(17.9, 19.0, { x: 1090, y: 360, w: 467, h: 210 }, { p: 0, r: 14, label: 'Renewal outlook' });
 scrollTo(19.0, 0.9, 250);
 hl(19.75, 20.9, A('overview', 'attention'), { p: 10, label: 'Needs your attention' });
@@ -296,7 +338,7 @@ scrollTo(20.95, 0.8, 0);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 1 · QUOTE
 // ═════════════════════════════════════════════════════════════════════════════
-heading(1, W('v04', 0).s - 0.1, 25.95);
+heading(1, H[0], 25.95);
 {
   const acc = A('quote-empty', 'account');
   curShow(26.25, 700, 470);
@@ -346,7 +388,7 @@ heading(1, W('v04', 0).s - 0.1, 25.95);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 2 · APPROVE & SEND
 // ═════════════════════════════════════════════════════════════════════════════
-heading(2, W('v05', 0).s - 0.1, 42.25);
+heading(2, H[1], 42.25);
 page(40.95, 'q-draft', 0.3);
 {
   const act = (p) => A(p, 'action');
@@ -393,7 +435,7 @@ page(40.95, 'q-draft', 0.3);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 3 · ORDER
 // ═════════════════════════════════════════════════════════════════════════════
-heading(3, W('v06', 0).s - 0.1, 53.95);
+heading(3, H[2], 53.95);
 {
   let a = A('q-accepted', 'action');
   curShow(54.2, a.x + 60, a.y - 80);
@@ -416,7 +458,7 @@ heading(3, W('v06', 0).s - 0.1, 53.95);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 4 · PROVISIONING
 // ═════════════════════════════════════════════════════════════════════════════
-heading(4, W('v07', 0).s - 0.1, 62.15);
+heading(4, H[3], 62.15);
 page(60.95, 'orders-processing', 0.3);
 {
   const proc = A('orders-processing', 'fulfillment');
@@ -447,7 +489,7 @@ page(60.95, 'orders-processing', 0.3);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 5 · SUBSCRIPTION
 // ═════════════════════════════════════════════════════════════════════════════
-heading(5, W('v08', 0).s - 0.1, 71.15);
+heading(5, H[4], 71.15);
 page(69.95, 'subs-active', 0.3);
 {
   hl(71.6, 72.55, A('subs-active', 'licenses'), { p: 8, label: 'Licenses', side: 'top' });
@@ -465,7 +507,7 @@ page(69.95, 'subs-active', 0.3);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 6 · RECONCILIATION
 // ═════════════════════════════════════════════════════════════════════════════
-heading(6, W('v09', 0).s - 0.1, 79.15);
+heading(6, H[5], 79.15);
 page(77.95, 'recon-google', 0.3);
 {
   const ven = A('recon-google', 'vendor');
@@ -488,8 +530,8 @@ page(77.95, 'recon-google', 0.3);
   const pad = (b) => ({ x: b.x - 22, y: b.y - 10, w: b.w + 44, h: b.h + 20 });
   const h1 = pad(v), h2 = pad(rq);
   ovHtml += `<div class="hl" id="trav" style="left:${h1.x}px;top:${h1.y}px;width:${h1.w}px;height:${h1.h}px"></div>
-    <div class="lab" id="travl1" style="left:${h1.x}px;top:${h1.y - 36}px">Vendor · 29</div>
-    <div class="lab" id="travl2" style="left:${h2.x}px;top:${h2.y - 36}px">RackNap · 30</div>`;
+    <div class="lab" id="travl1" style="left:${h1.x}px;top:${h1.y - 42}px">Vendor · 29</div>
+    <div class="lab" id="travl2" style="left:${h2.x}px;top:${h2.y - 42}px">RackNap · 30</div>`;
   push(`tl.fromTo('#trav',{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.28,ease:'power3.out'},82.55);`);
   push(`tl.fromTo('#travl1',{opacity:0},{opacity:1,duration:0.2},82.62);`);
   addSfx(82.6, 'pop.mp3', 0.3);
@@ -507,7 +549,7 @@ page(77.95, 'recon-google', 0.3);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 7 · INVOICE
 // ═════════════════════════════════════════════════════════════════════════════
-heading(7, W('v10', 0).s - 0.1, 94.15);
+heading(7, H[6], 94.15);
 page(92.95, 'invoices-unpaid', 0.3);
 {
   const id = A('invoices-unpaid', 'id');
@@ -527,7 +569,7 @@ page(92.95, 'invoices-unpaid', 0.3);
 // ═════════════════════════════════════════════════════════════════════════════
 // STEP 8 · PAYMENT
 // ═════════════════════════════════════════════════════════════════════════════
-heading(8, W('v11', 0).s - 0.1, 101.75);
+heading(8, H[7], 101.75);
 page(100.95, 'invoices-unpaid', 0.3);
 {
   const mn = A('invoices-unpaid', 'menu');
@@ -584,73 +626,34 @@ RECAP.forEach(([k, id, s, st, cls], i) => {
 });
 push(`tl.fromTo('#rline',{scaleX:0},{scaleX:1,duration:1.6,ease:'power1.inOut'},110.35);`);
 const RW = ['One', 'deal.', 'Every', 'step.', 'One', 'platform.'];
-RW.forEach((_, i) => push(`tl.fromTo('#rw${i}',{opacity:0,y:12},{opacity:1,y:0,duration:0.22,ease:'power2.out'},${r3(W('v12', i).s - 0.04)});`));
+const E1W = [0.05, 0.3, 0.7, 1.18, 1.75, 1.99], E2W = [1.32, 1.6, 1.71, 1.96, 2.21];
+RW.forEach((_, i) => pushA(`tl.fromTo('#rw${i}',{opacity:0,y:12},{opacity:1,y:0,duration:0.22,ease:'power2.out'},${r3(VOT('e1').start + E1W[i] - 0.05)});`));
 push(`tl.to(['#recap','#rhead','#rail'],{opacity:0,scale:0.97,duration:0.5,ease:'power2.in'},113.35);`);
 // end card: logo, then "Quote to cash. Made easy." with the orange line under it, held to the last frame
 push(`tl.fromTo('#endglow',{opacity:0},{opacity:1,duration:1.2,ease:'power1.out'},113.9);`);
 push(`tl.fromTo('#endcard',{opacity:0,scale:0.96},{opacity:1,scale:1,duration:0.8,ease:'expo.out'},114.1);`);
 push(`tl.fromTo('#sweep',{x:0},{x:1000,duration:1.1,ease:'power2.inOut'},114.7);`);
 const EW = ['Quote', 'to', 'cash.', 'Made', 'easy.'];
-EW.forEach((_, i) => push(`tl.fromTo('#ew${i}',{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:'power2.out'},${r3(W('v13', i + 2).s - 0.05)});`));
-push(`tl.fromTo('#eline',{scaleX:0},{scaleX:1,duration:0.7,ease:'power3.inOut'},116.95);`);
-addSfx(117.15, 'sonic-logo.wav', 0.6);
-
-// ═════════════════════════════════════════════════════════════════════════════
-// CAPTIONS (the read, grouped into short phrases; step titles are on screen, so they're skipped)
-// ═════════════════════════════════════════════════════════════════════════════
-const SKIP = { v01: [27, 99], v04: [0, 4], v05: [0, 5], v06: [0, 4], v07: [0, 3], v08: [0, 4], v09: [0, 3], v10: [0, 4], v11: [0, 3] };
-const NOCAP = new Set(['v12', 'v13']);
-let capHtml = '';
-let ci = 0;
-const caps = [];
-for (const v of VO) {
-  if (NOCAP.has(v.id)) continue;
-  let words = v.words.map((w) => ({ ...w }));
-  // spell the product name the brand way
-  for (let i = 0; i < words.length; i++) {
-    if (/^rac$/i.test(words[i].t) && words[i + 1] && /^nap/i.test(words[i + 1].t)) {
-      words[i].t = 'RackNap' + words[i + 1].t.replace(/^nap/i, '');
-      words[i].e = words[i + 1].e;
-      words.splice(i + 1, 1);
-    }
-    words[i].t = words[i].t.replace(/^racknap/i, 'RackNap');
-    if (i > 0 && words[i - 1].t === 'RackNap' && /^easy/i.test(words[i].t)) words[i].t = 'E' + words[i].t.slice(1);
-  }
-  const sk = SKIP[v.id];
-  words = words.filter((_, i) => !sk || i < sk[0] || i >= sk[1]);
-  // phrases: break after punctuation, or at 7 words
-  let ph = [];
-  const flush = () => {
-    if (!ph.length) return;
-    const t0 = ph[0].s, t1 = ph[ph.length - 1].e;
-    const id = `cap${ci++}`;
-    capHtml += `<div class="cap" id="${id}">${ph.map((w) => w.t).join(' ')}</div>`;
-    caps.push({ id, t0, t1 });
-    ph = [];
-  };
-  words.forEach((w) => {
-    ph.push(w);
-    if (/[.,?!]$/.test(w.t) && ph.length >= 3) flush();
-    else if (ph.length >= 7) flush();
-  });
-  flush();
-}
-// each caption leaves before the next one arrives: never two on screen
-caps.forEach((c, i) => {
-  const next = caps[i + 1];
-  const show = r3(c.t0 - 0.06);
-  let hide = r3(c.t1 + 0.18);
-  if (next) hide = Math.min(hide, r3(next.t0 - 0.06 - 0.12));
-  push(`tl.fromTo('#${c.id}',{opacity:0},{opacity:1,duration:0.12,ease:'none'},${show});`);
-  push(`tl.to('#${c.id}',{opacity:0,duration:0.12,ease:'none'},${hide});`);
-});
+EW.forEach((_, i) => pushA(`tl.fromTo('#ew${i}',{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:'power2.out'},${r3(VOT('e2').start + E2W[i] - 0.06)});`));
+pushA(`tl.fromTo('#eline',{scaleX:0},{scaleX:1,duration:0.7,ease:'power3.inOut'},${r3(VOT('e2').start + 2.6)});`);
+addSfx(r3(VOT('e2').start + 2.75), 'sonic-logo.wav', 0.6, true);
 
 // ═════════════════════════════════════════════════════════════════════════════
 // AUDIO
 // ═════════════════════════════════════════════════════════════════════════════
 const dur = (f) => Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${ROOT}${f}"`).toString());
+// map the whole timeline onto the v3 clock
+const mapped = js.map((line) => {
+  if (line.startsWith('/*A*/')) return line.slice(5);
+  return line
+    .replace(/DUR\[([\d.]+),([\d.]+)\]/g, (_, a, b) => String(Math.max(0.05, r3(M(+b) - M(+a)))))
+    .replace(/,(-?\d+(?:\.\d+)?)\);/g, (_, t) => `,${M(+t)});`);
+});
+for (const s of sfx) if (!s.abs) s.t = M(s.t);
+const LOGO_T = M(11.95);
+fs.writeFileSync(ROOT + 'data/timeline.json', JSON.stringify({ duration: DUR, logo: LOGO_T, holds, vo: VO3 }, null, 1));
 let audio = `<audio id="music" class="clip" src="assets/music/music.wav" data-start="0" data-duration="${DUR}" data-track-index="10" data-volume="1"></audio>\n`;
-for (const v of VO) audio += `<audio id="vo-${v.id}" class="clip" src="assets/voice/${v.id}.wav" data-start="${v.start}" data-duration="${r3(dur(`assets/voice/${v.id}.wav`))}" data-track-index="11" data-volume="1"></audio>\n`;
+for (const v of VO3) audio += `<audio id="vo-${v.id}" class="clip" src="assets/voice3/${v.id}.wav" data-start="${v.start}" data-duration="${v.dur}" data-track-index="11" data-volume="1"></audio>\n`;
 const lanes = {};
 sfx.sort((a, b) => a.t - b.t).forEach((s, i) => {
   const d = r3(dur(`assets/sfx/${s.file}`));
@@ -669,7 +672,7 @@ const plates = Object.entries(P)
   .map(([n, p]) => `<img class="pl" id="${pid(n)}" src="${p.file}" alt="" style="height:${p.h}px">`)
   .join('\n          ');
 const urlHtml = urls.map((u, i) => `<span class="ly" id="url${i}"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><em>RackNap Easy</em><i>/</i><b>${u}</b></span>`).join('');
-const railHtml = STEPS.map(([lbl], i) => `<div class="rs" id="rs${i + 1}" style="left:${18 + i * 182}px"><div class="n"><i class="f"></i><i class="dn"><svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></i><em>${i + 1}</em></div><b>${lbl}</b></div>`).join('');
+const railHtml = STEPS.map(([lbl], i) => `<div class="rs" id="rs${i + 1}" style="left:${18 + i * 192}px"><div class="n"><i class="f"></i><i class="dn"><svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></i><em>${i + 1}</em></div><b>${lbl}</b></div>`).join('');
 
 const CSS = `
 @font-face{font-family:"Montserrat";src:url("assets/fonts/Montserrat-Variable.ttf") format("truetype");font-weight:100 900;font-display:block}
@@ -706,14 +709,12 @@ ${INTRO_CSS}
 .mask{position:relative;display:inline-block;padding:4px 26px 12px}
 .mask .blk{position:absolute;inset:0;border-radius:14px;background:linear-gradient(120deg,#ff7a3d,#F06023 60%,#e2551a);transform-origin:0 50%;box-shadow:0 18px 50px rgba(240,96,35,.35);transform:scaleX(0)}
 .mask .txt{position:relative;display:inline-block;color:#fff;clip-path:inset(0 100% 0 0)}
-/* platform chip → window */
-#chip{position:absolute;left:${WX}px;top:${WY}px;width:${WW}px;height:${WH}px;opacity:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4));z-index:6}
-#chip-sh{position:absolute;inset:0;background:#fff;clip-path:inset(380.5px 424px 380.5px 424px round 60px)}
-#chip-in{position:absolute;left:${WW / 2 - 300}px;top:${WH / 2 - 44}px;width:600px;height:88px;display:flex;align-items:center;gap:22px;padding:0 34px;opacity:0}
-#chip-in img{height:54px;width:auto;display:block}
-#chip-in span{width:1px;height:40px;background:#e3e7ec}
-#chip-in b{font:700 21px/1.2 "Montserrat",sans-serif;color:#211E1E;letter-spacing:-.01em}
-#chip-in b small{display:block;font:600 14px/1.3 Inter,sans-serif;color:#9b370d;letter-spacing:.02em}
+/* logo moment */
+#lglow{position:absolute;left:460px;top:240px;width:1000px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.32),rgba(240,96,35,.08) 55%,rgba(240,96,35,0));opacity:0;z-index:5}
+#logo{position:absolute;left:630px;top:405px;width:660px;height:252px;opacity:0;transform-origin:50% 50%;z-index:6}
+#logo img{position:absolute;inset:0;width:100%;height:100%}
+.gleam{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("assets/brand/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat;mask:url("assets/brand/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat}
+.sweep,#sweep{position:absolute;top:-80px;left:-260px;width:160px;height:420px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,220,.95) 50%,rgba(255,255,255,0))}
 /* window */
 #stage{position:absolute;inset:0;perspective:2400px;perspective-origin:960px 520px}
 #ghosts{position:absolute;left:${WX}px;top:${WY}px;width:${WW}px;height:${WH}px;opacity:0;transform-origin:50% 50%}
@@ -740,7 +741,7 @@ ${INTRO_CSS}
 #ov{position:absolute;left:0;top:0;width:1600px;height:1300px;z-index:900}
 #wdim{position:absolute;inset:0;border-radius:14px;background:#120f0f;opacity:0;z-index:950;pointer-events:none}
 .hl{position:absolute;border:2.5px solid #F06023;box-shadow:0 0 0 4px rgba(240,96,35,.16),0 0 18px rgba(240,96,35,.35);opacity:0}
-.lab{position:absolute;white-space:nowrap;font:600 14px/1 "Archivo",sans-serif;letter-spacing:.02em;color:#F7F2EA;background:#211E1E;padding:8px 11px 8px 22px;border-radius:7px;opacity:0;box-shadow:0 6px 14px rgba(20,18,18,.28)}
+.lab{position:absolute;white-space:nowrap;font:600 17px/1 "Archivo",sans-serif;letter-spacing:.02em;color:#F7F2EA;background:#211E1E;padding:9px 13px 9px 25px;border-radius:7px;opacity:0;box-shadow:0 6px 14px rgba(20,18,18,.28)}
 .lab::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#F06023}
 .menu{position:absolute;background:#fff;border:1px solid #cfd4dc;border-radius:8px;box-shadow:0 14px 30px rgba(20,37,59,.18);font:400 14px/1 Inter,sans-serif;color:#202b3b;padding:5px 0;opacity:0;transform-origin:50% 0}
 .menu div{padding:0 12px;height:26px;display:flex;align-items:center}
@@ -758,7 +759,7 @@ ${INTRO_CSS}
 #rail{position:absolute;left:${WX}px;top:26px;width:${WW}px;height:72px;border-radius:18px;background:linear-gradient(160deg,rgba(52,45,44,.92),rgba(28,24,24,.94));border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 44px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;z-index:30}
 #track{position:absolute;left:18px;right:18px;bottom:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
 #track i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#ff8a52,#F06023);transform-origin:0 50%;transform:scaleX(0)}
-.rs{position:absolute;top:0;width:182px;height:64px;display:flex;align-items:center;gap:11px;--o:0}
+.rs{position:absolute;top:0;width:192px;height:64px;display:flex;align-items:center;gap:11px;--o:0}
 .rs .n{position:relative;width:30px;height:30px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 13px/1 "Montserrat",sans-serif;color:rgba(255,255,255,.75);border:2px solid rgba(255,255,255,.16);background:#2a2423}
 .rs .n .f{position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a52,#F06023 60%,#c9480f);box-shadow:0 8px 20px rgba(240,96,35,.45);opacity:0}
 .rs .n .dn{position:absolute;inset:-2px;border-radius:50%;background:#2a2423;border:2px solid #F06023;opacity:0;display:grid;place-items:center}
@@ -767,7 +768,7 @@ ${INTRO_CSS}
 .rs b{font:650 15px/1.1 "Montserrat",sans-serif;color:rgba(255,255,255,calc(.5 + .5 * var(--o)));white-space:nowrap}
 /* floating cards */
 #cards{position:absolute;inset:0;perspective:2000px;perspective-origin:1500px 540px;z-index:35}
-.fc{position:absolute;left:1336px;top:300px;width:520px;border-radius:22px;background:#fff;box-shadow:0 34px 80px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.22);font-family:Inter,sans-serif;color:#202b3b;padding:30px 32px 28px;opacity:0;overflow:hidden}
+.fc{position:absolute;left:1352px;top:300px;width:500px;border-radius:22px;background:#fff;box-shadow:0 34px 80px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.22);font-family:Inter,sans-serif;color:#202b3b;padding:30px 32px 28px;opacity:0;overflow:hidden}
 .fc::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:#F06023}
 .fc.g::before{background:#137a55}
 .fc .k{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7585}
@@ -795,8 +796,6 @@ ${INTRO_CSS}
 .fc .cmp span{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7585}
 .fc .cmp b{display:block;font-size:56px;font-weight:780;line-height:1;margin-top:8px}
 .fc .cmp em{font-style:normal;font-size:40px;color:#b4232c;font-weight:700}
-/* captions */
-.cap{position:absolute;left:160px;right:160px;top:1022px;text-align:center;font:500 25px/1.3 Inter,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);opacity:0;z-index:45}
 /* recap */
 #recap{position:absolute;inset:0;perspective:2000px;transform-origin:960px 600px}
 #rline{position:absolute;left:150px;top:640px;width:1620px;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff8a52,#F06023);box-shadow:0 0 20px rgba(240,96,35,.55);transform-origin:0 50%;transform:scaleX(0)}
@@ -813,8 +812,6 @@ ${INTRO_CSS}
 #endglow{position:absolute;left:560px;top:247px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
 #endcard{position:absolute;left:660px;top:300px;width:600px;height:229px;opacity:0;transform-origin:50% 50%}
 #endcard img{position:absolute;inset:0;width:100%;height:100%}
-#endcard .gleam{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("assets/brand/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat;mask:url("assets/brand/racknap-easy-logo-white.png") 0 0/100% 100% no-repeat}
-#sweep{position:absolute;top:-80px;left:-260px;width:160px;height:400px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,220,.95) 50%,rgba(255,255,255,0))}
 #endline{position:absolute;left:0;top:612px;width:1920px;text-align:center;font:700 62px/1 "Montserrat",sans-serif;color:#fff;letter-spacing:-.02em}
 #endline .w{display:inline-block;opacity:0}
 #eline{position:absolute;left:660px;top:702px;width:600px;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff8a52,#F06023);box-shadow:0 0 22px rgba(240,96,35,.55);transform-origin:50% 50%;transform:scaleX(0)}
@@ -851,7 +848,8 @@ const html = `<!doctype html>
       </div>
     </div>
   </div>
-  <div id="chip"><div id="chip-sh"></div><div id="chip-in"><img src="assets/brand/racknap-easy-logo.png" alt="RackNap Easy"><span></span><b>One platform<small>QUOTE TO CASH</small></b></div></div>
+  <div id="lglow"></div>
+  <div id="logo"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="lsweep" class="sweep"></div></div></div>
   <div id="cards">${cardsHtml}</div>
   ${headHtml}
   <div id="rail"><div id="track"><i></i></div>${railHtml}</div>
@@ -861,13 +859,12 @@ const html = `<!doctype html>
   <div id="endcard"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="sweep"></div></div></div>
   <div id="endline">${EW.map((w, i) => `<span class="w" id="ew${i}">${w}</span>`).join(' ')}</div>
   <div id="eline"></div>
-  ${capHtml}
   ${audio}
 </div>
 <script>
 (function () {
   const tl = gsap.timeline({ paused: true });
-  ${js.join('\n  ')}
+  ${mapped.join('\n  ')}
   tl.set({}, {}, ${DUR});
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
@@ -877,4 +874,4 @@ const html = `<!doctype html>
 </html>
 `;
 fs.writeFileSync(ROOT + 'index.html', html);
-console.log(`index.html: ${js.length} timeline calls, ${sfx.length} sfx, ${ci} captions`);
+console.log(`index.html: ${DUR}s, ${js.length} timeline calls, ${sfx.length} sfx, logo at ${LOGO_T}s, ${holds.length} holds`);
