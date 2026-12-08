@@ -89,7 +89,18 @@ imp = load('assets/sfx/impact-bass-1.mp3')
 place(out, imp, L - 0.02, 10 ** (-9 / 20))
 
 # ── Cue B: one platform (logo → end) ─────────────────────────────────────────
-b = load('assets/music/cueB_raw.wav')
+# sections cueB_0..3, each made level-matched and joined with 2.5 s equal-power crossfades
+import glob
+secs = []
+for f in sorted(glob.glob('assets/music/cueB_[0-9].wav')):
+    x = load(f)
+    x = x[: len(x) - int(0.3 * SR)]  # MusicGen endings can tail off; trim a little
+    secs.append(x * 10 ** ((-19 - rms_db(x)) / 20))
+xf = int(2.5 * SR)
+w = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]
+b = secs[0]
+for x in secs[1:]:
+    b = np.concatenate([b[:-xf], b[-xf:] * np.cos(np.linspace(0, np.pi / 2, xf))[:, None] + x[:xf] * w, x[xf:]])
 lenB = n - int(L * SR)
 if len(b) < lenB:  # crossfade-loop the tail if MusicGen came up short
     xf = int(2.0 * SR)

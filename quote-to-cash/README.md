@@ -37,8 +37,14 @@ It keeps the look of the self-service billing film: a charcoal and orange stage,
 ## Build and render
 
 ```bash
-python3 tools/gen_music.py 150
+python3 tools/gen_music.py 30
 ```
+
+```bash
+python3 tools/gen_music_b.py
+```
+
+`gen_music.py` makes Cue A and the first Cue B section; keep its first 46 s as `cueB_0.wav`. `gen_music_b.py` makes three more Cue B sections, which `make_music.py` joins with crossfades.
 
 ```bash
 node tools/build.mjs
@@ -62,7 +68,7 @@ npx hyperframes render --resolution landscape-4k --quality delivery -o renders/q
 | --- | --- |
 | `tools/build.mjs` | Every shot, cursor move, heading, card and sound cue. The choreography is on the v2 clock, and `SCHED`, `M()` and the holds map it onto the v3 clock. |
 | `tools/intro.mjs` | The spreadsheet, portal and mail windows |
-| `tools/gen_music.py` | MusicGen (`facebook/musicgen-small`, run locally on the CPU) for Cue A and Cue B |
+| `tools/gen_music.py`, `tools/gen_music_b.py` | MusicGen (`facebook/musicgen-small`, run locally on the CPU) for Cue A and the Cue B sections |
 | `tools/make_music.py` | Ageing of Cue A, the riser and impact transition, bloom, ducking and the final fade |
 | `vo-lines.json`, `assets/voice3/` | The voiceover script, one clip per sentence |
 | `data/plates.json`, `data/ids.json` | Product captures and record IDs |
