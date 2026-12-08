@@ -304,6 +304,8 @@ const intro = introMarkup();
   push(`tl.to('#intro',{scale:0.9,duration:0.9,ease:'power2.in'},11.2);`);
   addSfx(11.3, 'roll.wav', 0.35);
 }
+// the cold room lifts away, revealing the warm stage behind the logo
+push(`tl.to('#oldbg',{opacity:0,duration:1.0,ease:'power1.inOut'},11.55);`);
 // only the logo, on the dark stage; then the RackNap Easy window rises in
 push(`tl.fromTo('#lglow',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:1.4,ease:'power2.out'},11.8);`);
 push(`tl.fromTo('#logo',{opacity:0,scale:0.88},{opacity:1,scale:1,duration:1.0,ease:'expo.out'},11.95);`);
@@ -696,6 +698,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
 #grain{position:absolute;inset:0;background:url("assets/brand/grain.png") 0 0/256px 256px repeat;opacity:.045;mix-blend-mode:overlay}
 #vignette{position:absolute;inset:0;background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
 ${INTRO_CSS}
+/* the old way: a cold, near-black room, washed-out windows; it lifts away at the logo */
+#oldbg{position:absolute;inset:0;overflow:hidden}
+#oldbg .ob{position:absolute;inset:0;background:radial-gradient(75% 65% at 50% 38%,#1d2025 0%,#101215 55%,#060607 100%)}
+#oldbg .haze{position:absolute;left:-200px;top:-300px;width:1400px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,165,185,.10),rgba(150,165,185,0))}
+#oldgrain{position:absolute;inset:0;background:url("assets/brand/grain.png") 0 0/220px 220px repeat;opacity:.11;mix-blend-mode:overlay}
+#oldvig{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+#intro{filter:saturate(.5) sepia(.16) brightness(.84) contrast(.97)}
 .icur{position:absolute;left:0;top:0;opacity:0;z-index:50}
 .cur svg path{fill:#fff;stroke:#211E1E;stroke-width:1.4;stroke-linejoin:round}
 .cur svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(10,8,8,.35))}
@@ -829,6 +838,7 @@ const html = `<!doctype html>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="1920" data-height="1080" data-fps="30">
   <div id="bg"><div class="base"></div><div class="amb" id="amb1"></div><div class="amb" id="amb2"></div><div class="beam"></div><div id="grid"></div><div id="grain"></div><div id="vignette"></div></div>
+  <div id="oldbg"><div class="ob"></div><div class="haze"></div><div id="oldgrain"></div><div id="oldvig"></div></div>
   ${intro.html}
   <div id="stage">
     <div id="ghosts"><i></i><i></i></div>

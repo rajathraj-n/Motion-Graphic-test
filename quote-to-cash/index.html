@@ -165,6 +165,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
 .ihead{position:absolute;left:0;top:930px;width:1920px;text-align:center;opacity:0}
 .ihead .h1{font-size:64px}
 
+/* the old way: a cold, near-black room, washed-out windows; it lifts away at the logo */
+#oldbg{position:absolute;inset:0;overflow:hidden}
+#oldbg .ob{position:absolute;inset:0;background:radial-gradient(75% 65% at 50% 38%,#1d2025 0%,#101215 55%,#060607 100%)}
+#oldbg .haze{position:absolute;left:-200px;top:-300px;width:1400px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,165,185,.10),rgba(150,165,185,0))}
+#oldgrain{position:absolute;inset:0;background:url("assets/brand/grain.png") 0 0/220px 220px repeat;opacity:.11;mix-blend-mode:overlay}
+#oldvig{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+#intro{filter:saturate(.5) sepia(.16) brightness(.84) contrast(.97)}
 .icur{position:absolute;left:0;top:0;opacity:0;z-index:50}
 .cur svg path{fill:#fff;stroke:#211E1E;stroke-width:1.4;stroke-linejoin:round}
 .cur svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(10,8,8,.35))}
@@ -289,6 +296,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="151.313" data-width="1920" data-height="1080" data-fps="30">
   <div id="bg"><div class="base"></div><div class="amb" id="amb1"></div><div class="amb" id="amb2"></div><div class="beam"></div><div id="grid"></div><div id="grain"></div><div id="vignette"></div></div>
+  <div id="oldbg"><div class="ob"></div><div class="haze"></div><div id="oldgrain"></div><div id="oldvig"></div></div>
   <div id="intro">
   <div class="iw" id="xl">
     <div class="xl-title">
@@ -621,6 +629,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
   tl.to('#br',{scale:0.3,opacity:0,duration:0.7,ease:'power3.in'},11.961);
   tl.to('#xl',{scale:0.3,opacity:0,duration:0.7,ease:'power3.in'},12.011);
   tl.to('#intro',{scale:0.9,duration:0.9,ease:'power2.in'},11.611);
+  tl.to('#oldbg',{opacity:0,duration:1.0,ease:'power1.inOut'},11.961);
   tl.fromTo('#lglow',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:1.4,ease:'power2.out'},12.211);
   tl.fromTo('#logo',{opacity:0,scale:0.88},{opacity:1,scale:1,duration:1.0,ease:'expo.out'},12.361);
   tl.fromTo('#lsweep',{x:0},{x:1000,duration:1.2,ease:'power2.inOut'},12.861);
