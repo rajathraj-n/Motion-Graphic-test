@@ -28,8 +28,8 @@ DUR, L, HIT = TL['duration'], TL['logo'], TL['hits']
 n = int(round(SR * DUR))
 t = np.arange(n) / SR
 rng = np.random.default_rng(5)
-CHAOS, CHAOS_PEAK = 'assets/music/envato/chaos-blockbuster-suspense.wav', 59.86  # its build hits at 60.16 s: lands on the logo
-PLATFORM, PLATFORM_DROP = 'assets/music/envato/platform-upbeat-corporate-technology.wav', 19.48  # main section starts here
+CHAOS = 'assets/music/envato/chaos-blockbuster-suspense.wav'
+PLATFORM = 'assets/music/envato/platform-upbeat-corporate-technology.wav'
 
 
 def load(path):
@@ -61,45 +61,77 @@ def filt(x, kind, f, order=4):
 out = np.zeros((n, 2))
 END_A = L - 0.3  # silence from here until the impact
 
-# ── THE OLD WAY ──────────────────────────────────────────────────────────────
-nA = int(END_A * SR)
+# ── one key, one tempo, one beat grid ────────────────────────────────────────
+# Measured: chaos track ~119.76 BPM, centred on D; platform track 116.73 BPM, E minor.
+# The chaos excerpt is time-stretched to 116.73 BPM and shifted up 2 semitones to E (rubberband),
+# and placed so its beat grid runs straight on into the platform's.
+BEAT = 60 / 116.73                       # one beat of the shared grid (s)
+BAR = 4 * BEAT
+CHAOS_BPM, CHAOS_HIT = 119.76, 60.166    # the chaos build's hit (on its beat grid)
+STRETCH = 116.73 / CHAOS_BPM
+PLAT_DROP = 19.482                       # the platform's main section (a downbeat)
+PLAT_AT_LOGO = PLAT_DROP - 2 * BAR       # two bars of its intro play under the logo
+import os
+cache = 'assets/music/envato/.chaos-E-116.73.wav'
+if not os.path.exists(cache):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', CHAOS, '-af',
+                    f'rubberband=tempo={STRETCH:.6f}:pitch={2 ** (2 / 12):.6f}:transients=crisp', cache], check=True)
+
+# ── THE OLD WAY (0 → logo) ───────────────────────────────────────────────────
+BRK = L - BEAT / 2                       # an eighth-note break right before the downbeat
+nA = int(BRK * SR)
 ta = np.arange(nA) / SR
-c = load(CHAOS)
-i0 = int((CHAOS_PEAK - END_A) * SR)
+c = load(cache)
+hit = CHAOS_HIT / STRETCH                # where the hit sits in the stretched file
+i0 = int((hit - L) * SR)                 # the hit lands on the logo downbeat
 a = c[i0:i0 + nA]
 a = filt(a, 'band', [90, 6500])
-a *= 10 ** ((-18 - rms_db(a[-int(4 * SR):])) / 20)  # its loudest last 4 s sit at -20 dBFS
+a *= 10 ** ((-18 - rms_db(a[-int(4 * SR):])) / 20)
 crk = np.zeros(nA)
-p = rng.integers(0, nA, int(END_A * 9))
+p = rng.integers(0, nA, int(BRK * 9))
 crk[p] = rng.normal(0, 0.1, len(p))
 a += filt(np.stack([crk, crk], 1), 'band', [1200, 7000])
+# over the last two bars the chaos thins out (a high-pass sweep) while the platform rises under it
+hp = filt(a, 'high', 1400)
+w = ramp(L - 2 * BAR, BRK - 0.05, ta)[:, None]
+a = a * (1 - w) + hp * w * 1.15
 thud = filt(load('assets/sfx/impact-bass-2.mp3'), 'low', 160)
 thud = thud[: int(1.6 * SR)] * (1 - ramp(1.0, 1.6, np.arange(int(1.6 * SR)) / SR))[:, None]
 for h, g in [(HIT['cell'], -26), (HIT['portal'], -21), (HIT['mail'], -21)]:
     place(a, thud, h - 0.02, 10 ** (g / 20))
-a *= (ramp(0, 0.6, ta) * (1 - ramp(END_A - 0.1, END_A, ta)))[:, None]
+a *= (ramp(0, 0.6, ta) * (1 - ramp(BRK - 0.04, BRK, ta)))[:, None]
 place(out, a, 0)
 
-# ── THE TURN ─────────────────────────────────────────────────────────────────
+# ── THE TURN: the platform's intro rises under the last two bars, a short break, then the downbeat ──
+plat = load(PLATFORM)
+pre_t0 = L - 2 * BAR
+pre = plat[int((PLAT_AT_LOGO - 2 * BAR) * SR): int((PLAT_AT_LOGO - BEAT / 2) * SR)]
+pre *= 10 ** ((-21.5 - rms_db(plat[int(20 * SR): int(80 * SR)])) / 20)
+tp = np.arange(len(pre)) / SR + pre_t0
+lo2 = filt(pre, 'low', 500)
+pw = ramp(pre_t0, BRK, tp)[:, None]
+pre = (lo2 * (1 - pw) + filt(pre, 'low', 2500) * pw) * (0.15 + 0.75 * ramp(pre_t0, BRK, tp) ** 1.5)[:, None]
+pre *= (1 - ramp(BRK - 0.04, BRK, tp))[:, None]
+place(out, pre, pre_t0)
 r = load('assets/sfx/riser.mp3')[: int(3.5 * SR)]
 r *= (1 - ramp(3.2, 3.5, np.arange(len(r)) / SR))[:, None]
-place(out, r, END_A - 3.5, 10 ** (-17 / 20))
-place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.02, 10 ** (-10 / 20))
+place(out, r, BRK - 3.5, 10 ** (-19 / 20))
+place(out, load('assets/sfx/impact-bass-1.mp3'), L - 0.01, 10 ** (-11 / 20))
 
-# ── ONE PLATFORM ─────────────────────────────────────────────────────────────
+# ── ONE PLATFORM (logo → end): two bars of intro opening up, then the drop ──
 lenB = n - int(L * SR)
-PLATFORM_IN = PLATFORM_DROP - (HIT['window'] - L)  # the main section kicks in with the product window
-b = load(PLATFORM)[int(PLATFORM_IN * SR):][:lenB]
+b = plat[int(PLAT_AT_LOGO * SR):][:lenB]
 if len(b) < lenB:
     b = np.concatenate([b, np.zeros((lenB - len(b), 2))])
-b *= 10 ** ((-21.5 - rms_db(b[: int(60 * SR)])) / 20)
+b *= 10 ** ((-21.5 - rms_db(plat[int(20 * SR): int(80 * SR)])) / 20)
 tb = np.arange(lenB) / SR + L
-lo = filt(b, 'low', 600)
-op = (0.15 + 0.85 * ramp(HIT['window'] - 0.6, HIT['window'] + 0.6, tb))[:, None]
+DROP = L + 2 * BAR
+lo = filt(b, 'low', 900)
+op = ramp(L + BAR, DROP - 0.02, tb)[:, None]
 b = lo * (1 - op) + b * op
-b *= (0.55 + 0.45 * ramp(HIT['window'] - 0.6, HIT['window'] + 0.6, tb))[:, None]
-b *= ramp(L, L + 0.08, tb)[:, None]
+b *= (0.8 + 0.2 * ramp(L, DROP, tb))[:, None]
 place(out, b, L)
+print('drop at', round(DROP, 3), 's (window at', HIT['window'], 's)')
 
 # ── voice ducking, end, level ────────────────────────────────────────────────
 duck = np.ones(n)

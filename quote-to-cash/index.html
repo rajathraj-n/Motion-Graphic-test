@@ -295,6 +295,44 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
 #endline{position:absolute;left:0;top:612px;width:1920px;text-align:center;font:700 62px/1 "Montserrat",sans-serif;color:#fff;letter-spacing:-.02em}
 #endline .w{display:inline-block;opacity:0}
 #eline{position:absolute;left:660px;top:702px;width:600px;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff8a52,#F06023);box-shadow:0 0 22px rgba(240,96,35,.55);transform-origin:50% 50%;transform:scaleX(0)}
+
+#root{background:#f4f1ee}
+#bg{background:#f4f1ee}
+#bg .base{background:radial-gradient(90% 70% at 72% 28%,#fff6f0 0%,rgba(255,246,240,0) 60%),radial-gradient(80% 80% at 18% 92%,#efe7e1 0%,rgba(239,231,225,0) 62%),linear-gradient(155deg,#fbfaf9 0%,#f3f0ed 50%,#e9e4df 100%)}
+#amb1{background:radial-gradient(closest-side,rgba(240,96,35,.16),rgba(240,96,35,.05) 55%,rgba(240,96,35,0))}
+#amb2{background:radial-gradient(closest-side,rgba(240,96,35,.10),rgba(240,96,35,0))}
+#bg .beam{display:none}
+#grid{opacity:.10;background-image:radial-gradient(rgba(33,30,30,.55) 1px,transparent 1.3px)}
+#grain{opacity:.03}
+#vignette{background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,0) 60%,rgba(60,40,30,.10) 100%)}
+#ghosts i{background:rgba(33,30,30,.04);border:1px solid rgba(33,30,30,.08)}
+#wshadow{background:radial-gradient(50% 50% at 50% 54%,rgba(60,40,30,.20) 0%,rgba(60,40,30,.10) 62%,rgba(0,0,0,0) 100%)}
+#wframe{box-shadow:0 0 0 1px rgba(33,30,30,.10)}
+#wdim{background:#fbf9f7}
+.head .h1,#rhead .h1,#endline{color:#211E1E}
+.mask .txt{color:#fff}
+.hsub{color:#4a4444}
+#rail{background:linear-gradient(160deg,#ffffff,#f7f4f1);border:1px solid rgba(33,30,30,.08);box-shadow:0 14px 34px rgba(60,40,30,.10)}
+#track{background:rgba(33,30,30,.10)}
+.rs .n{color:#211E1E;border-color:rgba(33,30,30,.16);background:#f3efeb}
+.rs .n .dn{background:#fff}
+.rs .n em{color:#211E1E}
+.rs b{color:rgba(33,30,30,calc(.45 + .55 * var(--o)))}
+.fc{box-shadow:0 26px 60px rgba(60,40,30,.16),0 6px 16px rgba(60,40,30,.08);border:1px solid rgba(33,30,30,.06)}
+.rc{box-shadow:0 22px 50px rgba(60,40,30,.14);border:1px solid rgba(33,30,30,.06)}
+.rc .node{border-color:#f4f1ee}
+#lglow,#endglow{opacity:0}
+.gleam{-webkit-mask-image:url("assets/brand/racknap-easy-logo.png");mask-image:url("assets/brand/racknap-easy-logo.png")}
+.sweep,#sweep{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 50%,rgba(255,255,255,0))}
+
+#oldbg .ob{background:radial-gradient(75% 65% at 50% 38%,#eef0f2 0%,#dfe2e6 55%,#c9ced4 100%)}
+#oldbg .haze{background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0))}
+#oldgrain{opacity:.09;mix-blend-mode:multiply}
+#oldvig{background:radial-gradient(120% 95% at 50% 45%,rgba(0,0,0,0) 50%,rgba(70,80,95,.28) 100%)}
+#intro{filter:saturate(.35) sepia(.22) brightness(.97) contrast(.9)}
+#hscrim{background:radial-gradient(60% 55% at 50% 50%,rgba(250,250,251,.9) 0%,rgba(250,250,251,.72) 60%,rgba(250,250,251,.4) 100%)}
+#ihead .h1{color:#211E1E;text-shadow:none}
+#ihead .mask .txt{color:#fff}
 </style>
 </head>
 <body>
@@ -432,7 +470,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
     </div>
   </div>
   <div id="lglow"></div>
-  <div id="logo"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="lsweep" class="sweep"></div></div></div>
+  <div id="logo"><img src="assets/brand/racknap-easy-logo.png" alt="RackNap Easy"><div class="gleam"><div id="lsweep" class="sweep"></div></div></div>
   <div id="cards"><div class="fc o" id="c1"><div class="k">Quote · Lakeshore Realty</div><div class="id">QT-b7dfab2aad7b</div>
     <div class="v">$660.00<small>/ month</small></div><div class="s">30 × Microsoft 365 Business Premium · $22.00</div>
     <div class="ft"><span class="pill p-off">Draft</span><span class="mut">12 months · Monthly billing</span></div></div><div class="fc o" id="c2"><div class="k">Quote status · QT-b7dfab2aad7b</div>
@@ -468,7 +506,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#211E1E}
   <div id="recap"><div id="rline"></div><div class="rc" id="rc0" style="left:150px"><div class="k">Quote</div><b>QT-b7dfab2aad7b</b><small>Lakeshore Realty · 30 seats</small><span class="pill p-ok" id="rcp0">Converted</span><i class="node" id="rcn0"></i></div><div class="rc" id="rc1" style="left:570px"><div class="k">Order</div><b>ORD-7928662</b><small>Microsoft 365 Business Premium</small><span class="pill p-ok" id="rcp1">Provisioned</span><i class="node" id="rcn1"></i></div><div class="rc" id="rc2" style="left:990px"><div class="k">Subscription</div><b>SUB-7936856</b><small>30 licenses · renews 11/17/2027</small><span class="pill p-ok" id="rcp2">Active</span><i class="node" id="rcn2"></i></div><div class="rc" id="rc3" style="left:1410px"><div class="k">Invoice</div><b>INV-7936856</b><small>$660.00 · receipt issued</small><span class="pill p-ok" id="rcp3">Paid</span><i class="node" id="rcn3"></i></div></div>
   <div id="rhead"><div class="h1"><span class="w" id="rw0">One</span> <span class="w" id="rw1">deal.</span> <span class="w" id="rw2">Every</span> <span class="w" id="rw3">step.</span> <span class="w" id="rw4">One</span> <span class="w" id="rw5">platform.</span></div></div>
   <div id="endglow"></div>
-  <div id="endcard"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="sweep"></div></div></div>
+  <div id="endcard"><img src="assets/brand/racknap-easy-logo.png" alt="RackNap Easy"><div class="gleam"><div id="sweep"></div></div></div>
   <div id="endline"><span class="w" id="ew0">Quote</span> <span class="w" id="ew1">to</span> <span class="w" id="ew2">cash.</span> <span class="w" id="ew3">Made</span> <span class="w" id="ew4">easy.</span></div>
   <div id="eline"></div>
   <audio id="music" class="clip" src="assets/music/music.wav" data-start="0" data-duration="151.863" data-track-index="10" data-volume="1"></audio>
