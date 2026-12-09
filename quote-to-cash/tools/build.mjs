@@ -11,6 +11,11 @@ import { execSync } from 'child_process';
 import { introMarkup, INTRO_CSS } from './intro.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
+// THEME=dark (default) | light | hybrid
+//   dark   charcoal and orange stage; the chaos part in a cold, near-black room
+//   light  warm white stage; the chaos part in a pale, faded grey room
+//   hybrid the dark, old chaos room, then the light stage from the logo on
+const THEME = process.env.THEME || 'dark';
 const P = JSON.parse(fs.readFileSync(ROOT + 'data/plates.json'));
 const IDS = JSON.parse(fs.readFileSync(ROOT + 'data/ids.json'));
 const r3 = (v) => Math.round(v * 1000) / 1000;
@@ -838,6 +843,48 @@ ${INTRO_CSS}
 #eline{position:absolute;left:660px;top:702px;width:600px;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff8a52,#F06023);box-shadow:0 0 22px rgba(240,96,35,.55);transform-origin:50% 50%;transform:scaleX(0)}
 `;
 
+// light stage (light + hybrid)
+const LIGHT_CSS = `
+#root{background:#f4f1ee}
+#bg{background:#f4f1ee}
+#bg .base{background:radial-gradient(90% 70% at 72% 28%,#fff6f0 0%,rgba(255,246,240,0) 60%),radial-gradient(80% 80% at 18% 92%,#efe7e1 0%,rgba(239,231,225,0) 62%),linear-gradient(155deg,#fbfaf9 0%,#f3f0ed 50%,#e9e4df 100%)}
+#amb1{background:radial-gradient(closest-side,rgba(240,96,35,.16),rgba(240,96,35,.05) 55%,rgba(240,96,35,0))}
+#amb2{background:radial-gradient(closest-side,rgba(240,96,35,.10),rgba(240,96,35,0))}
+#bg .beam{display:none}
+#grid{opacity:.10;background-image:radial-gradient(rgba(33,30,30,.55) 1px,transparent 1.3px)}
+#grain{opacity:.03}
+#vignette{background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,0) 60%,rgba(60,40,30,.10) 100%)}
+#ghosts i{background:rgba(33,30,30,.04);border:1px solid rgba(33,30,30,.08)}
+#wshadow{background:radial-gradient(50% 50% at 50% 54%,rgba(60,40,30,.20) 0%,rgba(60,40,30,.10) 62%,rgba(0,0,0,0) 100%)}
+#wframe{box-shadow:0 0 0 1px rgba(33,30,30,.10)}
+#wdim{background:#fbf9f7}
+.head .h1,#rhead .h1,#endline{color:#211E1E}
+.mask .txt{color:#fff}
+.hsub{color:#4a4444}
+#rail{background:linear-gradient(160deg,#ffffff,#f7f4f1);border:1px solid rgba(33,30,30,.08);box-shadow:0 14px 34px rgba(60,40,30,.10)}
+#track{background:rgba(33,30,30,.10)}
+.rs .n{color:#211E1E;border-color:rgba(33,30,30,.16);background:#f3efeb}
+.rs .n .dn{background:#fff}
+.rs .n em{color:#211E1E}
+.rs b{color:rgba(33,30,30,calc(.45 + .55 * var(--o)))}
+.fc{box-shadow:0 26px 60px rgba(60,40,30,.16),0 6px 16px rgba(60,40,30,.08);border:1px solid rgba(33,30,30,.06)}
+.rc{box-shadow:0 22px 50px rgba(60,40,30,.14);border:1px solid rgba(33,30,30,.06)}
+.rc .node{border-color:#f4f1ee}
+#lglow,#endglow{opacity:0}
+.gleam{-webkit-mask-image:url("assets/brand/racknap-easy-logo.png");mask-image:url("assets/brand/racknap-easy-logo.png")}
+.sweep,#sweep{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 50%,rgba(255,255,255,0))}
+`;
+// the chaos part, light version: a pale, faded grey room
+const LIGHT_CHAOS_CSS = `
+#oldbg .ob{background:radial-gradient(75% 65% at 50% 38%,#eef0f2 0%,#dfe2e6 55%,#c9ced4 100%)}
+#oldbg .haze{background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0))}
+#oldgrain{opacity:.09;mix-blend-mode:multiply}
+#oldvig{background:radial-gradient(120% 95% at 50% 45%,rgba(0,0,0,0) 50%,rgba(70,80,95,.28) 100%)}
+#intro{filter:saturate(.35) sepia(.22) brightness(.97) contrast(.9)}
+#hscrim{background:radial-gradient(60% 55% at 50% 50%,rgba(250,250,251,.9) 0%,rgba(250,250,251,.72) 60%,rgba(250,250,251,.4) 100%)}
+#ihead .h1{color:#211E1E;text-shadow:none}
+#ihead .mask .txt{color:#fff}
+`;
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -845,7 +892,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=1920, height=1080">
 <title>RackNap Easy · Quote to Cash</title>
 <script src="assets/vendor/gsap.min.js"></script>
-<style>${CSS}</style>
+<style>${CSS}${THEME !== 'dark' ? LIGHT_CSS : ''}${THEME === 'light' ? LIGHT_CHAOS_CSS : ''}</style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="1920" data-height="1080" data-fps="30">
@@ -897,5 +944,8 @@ const html = `<!doctype html>
 </body>
 </html>
 `;
-fs.writeFileSync(ROOT + 'index.html', html);
+const out = THEME === 'dark' ? html
+  : html.replace(/(<div id="(?:logo|endcard)"><img src=")assets\/brand\/racknap-easy-logo-white\.png/g, '$1assets/brand/racknap-easy-logo.png');
+fs.writeFileSync(ROOT + 'index.html', out);
+console.log('theme', THEME);
 console.log(`index.html: ${DUR}s, ${js.length} timeline calls, ${sfx.length} sfx, logo at ${LOGO_T}s, ${holds.length} holds`);
