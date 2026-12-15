@@ -1,14 +1,28 @@
-# RackNap Easy · Browsing the marketplace: 43 s 2.5D SaaS demo film (HyperFrames)
+# RackNap Easy · Browsing the marketplace: 2.5D SaaS demo film (HyperFrames)
 
-This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 43.0 s** with a synced
-soundtrack. It uses the same stage (charcoal + orange), type, premium cursor, bottom-left captions and end card as the
+This is an editable HyperFrames project. It uses the same stage (charcoal + orange), type and premium cursor as the
 page-builder film.
+
+## Delivered files: house format
+
+The delivered films follow the house format of the other RackNap films:
+
+* **No headlines, lower thirds (captions) or eyebrow labels.** The composition variable `text` defaults to `"hide"`;
+  pass `{"text":"show"}` to bring them back.
+* **The RackNap logo sting at the start and at the end**, joined to the film with 0.7 s dips through white
+  (`tools/bookend.sh`, sting in `assets/video/racknap-logo-sting.mp4`). The film is cut at 38.75 s, before its own end
+  card, so the logo sting is the ending.
+* **3840×2160 · 60 fps · about 45.4 s** (4 s sting + 38.75 s film + 4 s sting − two 0.7 s cross-fades).
+
+`tools/render-all.sh` renders each text-free master to `renders/work/` and bookends it.
 
 | Version | File |
 |---|---|
 | Standard (charcoal + orange) | `renders/racknap-marketplace-demo-4k.mp4` |
 | Light | `renders/racknap-marketplace-demo-4k-light.mp4` |
 | Dark | `renders/racknap-marketplace-demo-4k-dark.mp4` |
+
+Scene times below are on the 43 s composition timeline (add about 3.3 s for the delivered files).
 
 | Scene | Time | What happens |
 |---|---|---|
@@ -38,7 +52,7 @@ Products, SKUs and prices come from the RackNap Easy dashboard catalog. The mont
 | Captions covering what the cursor uses | Captions sit bottom-left; every camera framing was checked so no clicked control falls under them; they never overlap in time. |
 | UI cropped awkwardly / too small to read | Live HTML at 15 px base; camera works at 1.2–1.4× during each action, framed to whole cards and panels. |
 | End card off-centre / closing line too short | Logo centred with the line centred beneath; closing headline ~3.5 s, end card ~4 s. |
-| Repo file-size limit | Rendered at 16 Mbps so the 4K file stays under GitHub's 100 MB limit. |
+| Repo file-size limit | Masters at 16 Mbps, final files at 14 Mbps, so the 4K file stays under GitHub's 100 MB limit. |
 
 QA: `npm run check` (0 lint errors) and `python3 tools/scan-flicker.py renders/racknap-marketplace-demo-4k.mp4`.
 
@@ -50,8 +64,7 @@ npm run audio                 # regenerate the score + SFX (tools/make-audio.cjs
 npx hyperframes preview       # scrub the timeline in HyperFrames Studio
 npm run check
 export PRODUCER_HEADLESS_SHELL_PATH=/path/to/chrome-headless-shell
-npx hyperframes render -q delivery --video-bitrate 16M -o renders/racknap-marketplace-demo-4k.mp4
-npx hyperframes render -q delivery --video-bitrate 16M --variables '{"theme":"light"}' -o renders/racknap-marketplace-demo-4k-light.mp4
+tools/render-all.sh standard light dark   # text-free masters + logo bookends → renders/
 python3 tools/scan-flicker.py renders/racknap-marketplace-demo-4k.mp4
 ```
 
