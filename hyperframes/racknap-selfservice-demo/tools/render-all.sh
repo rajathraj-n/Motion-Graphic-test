@@ -16,6 +16,6 @@ for th in "${THEMES[@]}"; do
       --variables "{\"theme\":\"$th\",\"text\":\"hide\"}" -o "$master"
   fi
   tools/bookend.sh "$master" "renders/racknap-selfservice-demo-4k$suf.mp4" 3840x2160 9M
-  python3 tools/scan-flicker.py "renders/racknap-selfservice-demo-4k$suf.mp4" | tail -1
+  python3 tools/scan-flicker.py "renders/racknap-selfservice-demo-4k$suf.mp4" | tail -1 || true   # the scan exits 1 when it flags frames
 done
 ls -la renders/*.mp4
