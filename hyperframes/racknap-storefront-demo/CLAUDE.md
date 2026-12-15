@@ -1,3 +1,11 @@
+# Project rules (read first)
+
+**House format for this film** — follow it for every render unless the person says otherwise:
+no headlines, lower thirds or eyebrow labels (clean plate for editor templates); the RackNap logo
+sting (`assets/video/racknap-logo-sting.mp4`) at the start and end via `tools/bookend.sh`; three 4K60
+versions (standard, light, dark) under 100 MB each via `npm run render:final`; send a 1080p preview
+for approval before rendering 4K. Details: README.md → "House format".
+
 # HyperFrames Composition Project
 
 This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS and seekable

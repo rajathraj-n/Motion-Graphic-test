@@ -1,4 +1,4 @@
-# RackNap Easy · Branded storefront: 73 s 2.5D SaaS demo film (HyperFrames)
+# RackNap Easy · Branded storefront: 75.6 s 2.5D SaaS demo film (HyperFrames)
 
 An MSP (Great Lakes Cloud) connects **Microsoft, AWS, Azure and Acronis**, pulls every SKU into one catalog, sets its
 markup, brands and publishes its own storefront, and a customer (Lakeshore Realty) buys from all four vendors in one
@@ -29,6 +29,17 @@ Numbers are consistent everywhere: sell price = vendor cost × (1 + markup), rou
 Microsoft 365 Business Premium $22 × 1.20 = $26.40 × 25 users, AWS Business Support $100 × 1.15 = $115.00,
 Azure plan $850 × 1.12 = $952.00, Acronis Cyber Protect Cloud $9 × 1.35 = $12.15 × 25 workloads.
 
+## House format (default for every render)
+
+These are the agreed delivery rules for this film. They are the project defaults, so `npm run render:final` produces them:
+
+1. **No on-screen text**: no opening headline, no lower-third captions, no closing headline, no eyebrow labels. The film is a clean plate; titles and lower thirds are added later in an editor with templates or presets.
+2. **Logo sting at both ends**: `assets/video/racknap-logo-sting.mp4` (4 s) opens the film and closes it, joined with a 0.7 s dip through white (`tools/bookend.sh`). It replaces the built-in logo end card; the film is cut at 69.0 s.
+3. **Three versions, 4K60**: standard (charcoal + orange), light and dark, each under GitHub's 100 MB limit (16 Mbps master, final encode 9 Mbps).
+4. **Preview before 4K**: a 1080p preview is sent for approval before the final 4K renders.
+
+To bring the text back: `--variables '{"text":"show","eyebrow":"show"}'`.
+
 ## Mistakes from the earlier films, avoided here
 
 | Problem in an earlier film | How this one avoids it |
@@ -54,6 +65,7 @@ QA: `npm run check` (0 errors), key-frame snapshots, and `python3 tools/scan-fli
 ## Editing
 
 ```bash
+npm run render:final          # house format: all three 4K versions, text off, logo sting at both ends
 npm run build                 # after editing src/index.src.html
 npm run audio                 # regenerate the score + SFX (tools/make-audio.cjs)
 npx hyperframes preview       # scrub the timeline in HyperFrames Studio

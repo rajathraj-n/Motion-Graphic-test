@@ -7,6 +7,7 @@
     "audio": "node tools/make-audio.cjs",
     "dev": "npx --yes hyperframes@0.10.10 preview",
     "check": "npx --yes hyperframes@0.10.10 check",
-    "render": "npx --yes hyperframes@0.10.10 render"
+    "render": "npx --yes hyperframes@0.10.10 render",
+    "render:final": "tools/render-all.sh"
   }
 }
