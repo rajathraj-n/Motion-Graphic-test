@@ -42,3 +42,11 @@ npx hyperframes render -q delivery --video-bitrate 16M --variables '{"theme":"li
 npx hyperframes render -q delivery --video-bitrate 16M --variables '{"theme":"dark"}' -o renders/racknap-dashboard-metrics-demo-c-4k-dark.mp4
 python3 tools/scan-flicker.py renders/racknap-dashboard-metrics-demo-c-4k.mp4
 ```
+
+## Logo-only version (current)
+
+The film opens and closes on the RackNap Easy logo, with the same reveal as the page-builder film: blur-in, orange glow, light sweep across the logo, slow push.
+
+- 0.0–2.2 s: the logo reveal, then the dashboard sheet rises from depth into the window.
+- 37.6–43.0 s: the exported dashboard sheet falls away, and the logo resolves and holds to the end.
+- There are no headlines, caption lower thirds or eyebrow labels anywhere in the film.
