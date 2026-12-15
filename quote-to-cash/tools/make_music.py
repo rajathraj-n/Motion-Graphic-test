@@ -107,7 +107,9 @@ thud = filt(load('assets/sfx/impact-bass-2.mp3'), 'low', 160)
 thud = thud[: int(1.6 * SR)] * (1 - ramp(1.0, 1.6, np.arange(int(1.6 * SR)) / SR))[:, None]
 for h, g in [(HIT['cell'], -28), (HIT['portal'], -24), (HIT['mail'], -24)]:
     place(a, thud, h - 0.02, 10 ** (g / 20))
-a *= ramp(0, 1.2, ta)[:, None]
+# the brand opener plays over silence and its sonic logo; the old way fades in as the frame opens
+OPEN = TL.get('open', 0)
+a *= ramp(max(0, OPEN - 1.7), OPEN + 0.4, ta)[:, None]
 place(out, a, 0)
 
 # ── ONE PLATFORM: one continuous take from two bars before the logo to the end ──

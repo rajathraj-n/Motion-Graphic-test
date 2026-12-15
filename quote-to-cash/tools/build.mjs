@@ -68,6 +68,9 @@ const VO3 = [];
 }
 const VOT = (id) => VO3.find((v) => v.id === id);
 const DUR = r3(VOT('e2').start + VOT('e2').dur + 3.6);
+// the brand opener (as in the Thirty Seats end card) plays before the film proper; everything above is shifted by OPEN
+const OPEN = 3.0;
+const TOTAL = r3(DUR + OPEN);
 
 // ── window geometry ───────────────────────────────────────────────────────────
 const WX = 176, WY = 116, WW = 1568, CH = 44, S = 0.98, WH = CH + Math.round(900 * S);
@@ -159,15 +162,6 @@ function hl(t0, t1, b, { p = 6, r = 9, label = null, side = 'top' } = {}) {
   ovHtml += `<div class="hl" id="${id}" style="left:${r3(x)}px;top:${r3(y)}px;width:${r3(w)}px;height:${r3(h)}px;border-radius:${r}px"></div>`;
   push(`tl.fromTo('#${id}',{opacity:0,scale:1.06},{opacity:1,scale:1,duration:0.24,ease:'power3.out'},${r3(t0)});`);
   push(`tl.to('#${id}',{opacity:0,duration:0.25,ease:'power1.in'},${r3(t1)});`);
-  if (label) {
-    const pos = side === 'top' ? `left:${r3(x)}px;top:${r3(y - 42)}px`
-      : side === 'bottom' ? `left:${r3(x)}px;top:${r3(y + h + 8)}px`
-      : side === 'left' ? `left:${r3(x - 12)}px;top:${r3(y + h / 2 - 18)}px;transform:translateX(-100%)`
-      : `left:${r3(x + w + 12)}px;top:${r3(y + h / 2 - 18)}px`;
-    ovHtml += `<div class="lab" id="${id}l" style="${pos}">${label}</div>`;
-    push(`tl.fromTo('#${id}l',{opacity:0},{opacity:1,duration:0.2,ease:'power2.out'},${r3(t0 + 0.08)});`);
-    push(`tl.to('#${id}l',{opacity:0,duration:0.2,ease:'power1.in'},${r3(t1)});`);
-  }
   return id;
 }
 function menu(t0, t1, anchor, items, onIndex, selIndex = -1) {
@@ -217,23 +211,7 @@ const STEPS = [
 ];
 let headHtml = '';
 function heading(n, t, tOut) {
-  tOut = r3(tOut + 0.3);
   // n = 1..8; the window dims and settles back while the title holds; the next page is swapped in underneath
-  const [, title, sub] = STEPS[n - 1];
-  const id = `h${n}`;
-  headHtml += `<div class="head" id="${id}"><div class="eyebrow c">Step ${String(n).padStart(2, '0')} <i>/</i> 08</div>
-    <div class="h1"><span class="mask"><span class="blk" id="${id}b"></span><span class="txt" id="${id}t">${title}</span></span></div>
-    <div class="hsub" id="${id}s">${sub}</div></div>`;
-  push(`tl.to('#wdim',{opacity:0.7,duration:0.4,ease:'power2.inOut'},${r3(t - 0.15)});`);
-  push(`tl.to('#wz',{scale:0.955,duration:0.5,ease:'power2.inOut'},${r3(t - 0.15)});`);
-  push(`tl.fromTo('#${id}',{opacity:0,y:18},{opacity:1,y:0,duration:0.4,ease:'power3.out'},${r3(t)});`);
-  push(`tl.fromTo('#${id}b',{scaleX:0},{scaleX:1,duration:0.4,ease:'expo.out'},${r3(t + 0.12)});`);
-  push(`tl.fromTo('#${id}t',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.5,ease:'power3.out'},${r3(t + 0.26)});`);
-  push(`tl.fromTo('#${id}s',{opacity:0,y:10},{opacity:1,y:0,duration:0.35,ease:'power2.out'},${r3(t + 0.35)});`);
-  push(`tl.to('#${id}',{opacity:0,y:-16,duration:0.35,ease:'power2.in'},${r3(tOut)});`);
-  push(`tl.to('#wdim',{opacity:0,duration:0.45,ease:'power2.inOut'},${r3(tOut + 0.1)});`);
-  push(`tl.to('#wz',{scale:1,duration:0.55,ease:'power2.inOut'},${r3(tOut + 0.1)});`);
-  addSfx(t, 'whoosh.wav', 0.22);
   // rail: this step lights up, the previous one is marked done, the track fills
   push(`tl.to('#rs${n} .f',{opacity:1,duration:0.3,ease:'power2.out'},${r3(t + 0.1)});`);
   push(`tl.to('#rs${n}',{'--o':1,duration:0.3,ease:'none'},${r3(t + 0.1)});`);
@@ -301,16 +279,6 @@ const IHEAD_RE = /<div class="ihead" id="ihead">.*?<\/span><\/span><\/div><\/div
     push(`tl.fromTo('#qb${i}',{opacity:0,y:24,scale:0.94},{opacity:1,y:0,scale:1,duration:0.4,ease:'back.out(1.6)'},${t});`);
     addSfx(t, 'notification.mp3', 0.16);
   });
-  // 00:11 the question pops up in the centre, in the brand colour, over a dark scrim
-  push(`tl.fromTo('#hscrim',{opacity:0},{opacity:1,duration:0.45,ease:'power1.out'},10.45);`);
-  push(`tl.fromTo('#ihglow',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.7,ease:'power2.out'},10.55);`);
-  push(`tl.fromTo('#ihead',{opacity:0,scale:0.72},{opacity:1,scale:1,duration:0.5,ease:'back.out(1.8)'},10.6);`);
-  push(`tl.fromTo('#ih-blk',{scaleX:0},{scaleX:1,duration:0.4,ease:'expo.out'},10.82);`);
-  push(`tl.fromTo('#ih-txt',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.4,ease:'power3.out'},10.92);`);
-  addSfx(10.6, 'pop.mp3', 0.45);
-  push(`tl.to('#ihead',{scale:1.025,duration:DUR[11.1,11.95],ease:'sine.inOut'},11.1);`);
-  push(`tl.to(['#ihead','#ihglow'],{opacity:0,scale:1.1,duration:0.35,ease:'power2.in'},11.95);`);
-  push(`tl.to('#hscrim',{opacity:0,duration:0.5,ease:'power1.inOut'},11.95);`);
   // everything collapses into one platform, behind the question
   const parts = ['#qb0', '#qb1', '#qb2', '#qb3', '#ml', '#br', '#xl'];
   parts.forEach((p, i) => push(`tl.to('${p}',{scale:0.3,opacity:0,duration:0.7,ease:'power3.in'},${r3(11.25 + i * 0.05)});`));
@@ -544,16 +512,12 @@ page(77.95, 'recon-google', 0.3);
   const v = A('recon-result', 'vendorQty'), rq = A('recon-result', 'racknapQty');
   const pad = (b) => ({ x: b.x - 22, y: b.y - 10, w: b.w + 44, h: b.h + 20 });
   const h1 = pad(v), h2 = pad(rq);
-  ovHtml += `<div class="hl" id="trav" style="left:${h1.x}px;top:${h1.y}px;width:${h1.w}px;height:${h1.h}px"></div>
-    <div class="lab" id="travl1" style="left:${h1.x}px;top:${h1.y - 42}px">Vendor · 29</div>
-    <div class="lab" id="travl2" style="left:${h2.x}px;top:${h2.y - 42}px">RackNap · 30</div>`;
+  ovHtml += `<div class="hl" id="trav" style="left:${h1.x}px;top:${h1.y}px;width:${h1.w}px;height:${h1.h}px"></div>`;
   push(`tl.fromTo('#trav',{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.28,ease:'power3.out'},82.55);`);
-  push(`tl.fromTo('#travl1',{opacity:0},{opacity:1,duration:0.2},82.62);`);
   addSfx(82.6, 'pop.mp3', 0.3);
   push(`tl.to('#trav',{x:${h2.x - h1.x},duration:0.5,ease:'power3.inOut'},84.25);`);
-  push(`tl.fromTo('#travl2',{opacity:0},{opacity:1,duration:0.2},84.6);`);
   addSfx(84.3, 'pop.mp3', 0.3);
-  push(`tl.to(['#trav','#travl1','#travl2'],{opacity:0,duration:0.25},85.45);`);
+  push(`tl.to('#trav',{opacity:0,duration:0.25},85.45);`);
   hl(85.55, 87.3, A('recon-result', 'result'), { p: 9, label: 'Field mismatch', side: 'top' });
   curHide(86.4, 0.3);
   card(87.15, 92.25, 'c6', `<div class="k">Vendor reconciliation · ${IDS.subscription}</div>
@@ -640,17 +604,14 @@ RECAP.forEach(([k, id, s, st, cls], i) => {
   push(`tl.fromTo('#rcn${i}',{scale:0},{scale:1,duration:0.25,ease:'back.out(2)'},${r3(110.45 + i * 0.42)});`);
 });
 push(`tl.fromTo('#rline',{scaleX:0},{scaleX:1,duration:1.6,ease:'power1.inOut'},110.35);`);
-const RW = ['One', 'deal.', 'Every', 'step.', 'One', 'platform.'];
-const E1W = [0.05, 0.3, 0.7, 1.18, 1.75, 1.99], E2W = [1.32, 1.6, 1.71, 1.96, 2.21];
-RW.forEach((_, i) => pushA(`tl.fromTo('#rw${i}',{opacity:0,y:12},{opacity:1,y:0,duration:0.22,ease:'power2.out'},${r3(VOT('e1').start + E1W[i] - 0.05)});`));
-push(`tl.to(['#recap','#rhead','#rail'],{opacity:0,scale:0.97,duration:0.5,ease:'power2.in'},113.35);`);
-// end card: logo, then "Quote to cash. Made easy." with the orange line under it, held to the last frame
-push(`tl.fromTo('#endglow',{opacity:0},{opacity:1,duration:1.2,ease:'power1.out'},113.9);`);
-push(`tl.fromTo('#endcard',{opacity:0,scale:0.96},{opacity:1,scale:1,duration:0.8,ease:'expo.out'},114.1);`);
-push(`tl.fromTo('#sweep',{x:0},{x:1000,duration:1.1,ease:'power2.inOut'},114.7);`);
-const EW = ['Quote', 'to', 'cash.', 'Made', 'easy.'];
-EW.forEach((_, i) => pushA(`tl.fromTo('#ew${i}',{opacity:0,y:14},{opacity:1,y:0,duration:0.25,ease:'power2.out'},${r3(VOT('e2').start + E2W[i] - 0.06)});`));
-pushA(`tl.fromTo('#eline',{scaleX:0},{scaleX:1,duration:0.7,ease:'power3.inOut'},${r3(VOT('e2').start + 2.6)});`);
+push(`tl.to(['#recap','#rail'],{scale:0.94,opacity:0,filter:'blur(8px)',duration:0.5,ease:'power2.in'},113.35);`);
+// end card, as in the Thirty Seats close: the charcoal frame comes forward, the orange line draws,
+// the logo resolves out of a blur, then "Quote to cash. Made easy." word by word, held to the last frame
+push(`tl.fromTo('#eframe',{'--f':'0px'},{'--f':'560px',duration:0.65,ease:'power3.inOut'},113.4);`);
+push(`tl.fromTo('#eline',{scaleX:0},{scaleX:1,duration:0.7,ease:'power3.inOut'},113.6);`);
+push(`tl.fromTo('#endcard',{opacity:0,scale:0.965,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.55,ease:'expo.out'},114.1);`);
+const EW = ['Quote', 'to', 'cash.', 'Made', 'easy.'], E2W = [1.32, 1.6, 1.71, 1.96, 2.21];
+EW.forEach((_, i) => pushA(`tl.fromTo('#ew${i}',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:0.14,ease:'power2.out'},${r3(VOT('e2').start + E2W[i] - 0.06)});`));
 addSfx(r3(VOT('e2').start + 2.75), 'sonic-logo.wav', 0.6, true);
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -658,17 +619,28 @@ addSfx(r3(VOT('e2').start + 2.75), 'sonic-logo.wav', 0.6, true);
 // ═════════════════════════════════════════════════════════════════════════════
 const dur = (f) => Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${ROOT}${f}"`).toString());
 // map the whole timeline onto the v3 clock
+const shift = (line) => line.replace(/,(-?\d+(?:\.\d+)?)\);/g, (_, t) => `,${r3(+t + OPEN)});`);
 const mapped = js.map((line) => {
-  if (line.startsWith('/*A*/')) return line.slice(5);
-  return line
+  if (line.startsWith('/*A*/')) return shift(line.slice(5));
+  return shift(line
     .replace(/DUR\[([\d.]+),([\d.]+)\]/g, (_, a, b) => String(Math.max(0.05, r3(M(+b) - M(+a)))))
-    .replace(/,(-?\d+(?:\.\d+)?)\);/g, (_, t) => `,${M(+t)});`);
+    .replace(/,(-?\d+(?:\.\d+)?)\);/g, (_, t) => `,${M(+t)});`));
 });
-for (const s of sfx) if (!s.abs) s.t = M(s.t);
+for (const s of sfx) s.t = r3((s.abs ? s.t : M(s.t)) + OPEN);
+// the brand opener, on the final clock: charcoal, the orange line draws, the logo resolves; then the frame opens onto the old way
+const OPENER = [
+  `tl.fromTo('#oline',{scaleX:0},{scaleX:1,duration:0.7,ease:'power3.inOut'},0.25);`,
+  `tl.fromTo('#ologo',{opacity:0,scale:0.965,filter:'blur(10px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:0.55,ease:'expo.out'},0.55);`,
+  `tl.to('#ologo',{opacity:0,scale:1.03,filter:'blur(8px)',duration:0.45,ease:'power2.in'},2.1);`,
+  `tl.to('#oline',{scaleX:0,duration:0.45,ease:'power2.in'},2.15);`,
+  `tl.fromTo('#oframe',{'--f':'560px'},{'--f':'0px',duration:0.75,ease:'power3.inOut'},2.35);`,
+];
+sfx.push({ t: 0.5, file: 'sonic-logo.wav', vol: 0.6, abs: true });
+const VOF = VO3.map((v) => ({ ...v, start: r3(v.start + OPEN) }));
 const LOGO_T = M(12.3);
-fs.writeFileSync(ROOT + 'data/timeline.json', JSON.stringify({ duration: DUR, logo: LOGO_T, hits: { cell: M(1.0), portal: M(3.55), mail: M(6.75), questions: [9.3, 9.5, 9.7, 9.9].map(M), collapse: M(11.25), window: M(13.3), endline: r3(VOT('e2').start + 2.6) }, holds, vo: VO3 }, null, 1));
-let audio = `<audio id="music" class="clip" src="assets/music/music.wav" data-start="0" data-duration="${DUR}" data-track-index="10" data-volume="1"></audio>\n`;
-for (const v of VO3) audio += `<audio id="vo-${v.id}" class="clip" src="assets/voice3/${v.id}.wav" data-start="${v.start}" data-duration="${v.dur}" data-track-index="11" data-volume="1"></audio>\n`;
+fs.writeFileSync(ROOT + 'data/timeline.json', JSON.stringify({ duration: TOTAL, open: OPEN, logo: r3(LOGO_T + OPEN), hits: Object.fromEntries(Object.entries({ cell: M(1.0), portal: M(3.55), mail: M(6.75), questions: [9.3, 9.5, 9.7, 9.9].map(M), collapse: M(11.25), window: M(13.3), endline: r3(VOT('e2').start + 2.6) }).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => r3(x + OPEN)) : r3(v + OPEN)])), holds, vo: VOF }, null, 1));
+let audio = `<audio id="music" class="clip" src="assets/music/music.wav" data-start="0" data-duration="${TOTAL}" data-track-index="10" data-volume="1"></audio>\n`;
+for (const v of VOF) audio += `<audio id="vo-${v.id}" class="clip" src="assets/voice3/${v.id}.wav" data-start="${v.start}" data-duration="${v.dur}" data-track-index="11" data-volume="1"></audio>\n`;
 const lanes = {};
 sfx.sort((a, b) => a.t - b.t).forEach((s, i) => {
   const d = r3(dur(`assets/sfx/${s.file}`));
@@ -835,12 +807,16 @@ ${INTRO_CSS}
 #rhead .h1{font-size:68px}
 #rhead .w{display:inline-block;opacity:0}
 /* end card */
-#endglow{position:absolute;left:560px;top:247px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
-#endcard{position:absolute;left:660px;top:300px;width:600px;height:229px;opacity:0;transform-origin:50% 50%}
-#endcard img{position:absolute;inset:0;width:100%;height:100%}
-#endline{position:absolute;left:0;top:612px;width:1920px;text-align:center;font:700 62px/1 "Montserrat",sans-serif;color:#fff;letter-spacing:-.02em}
+/* brand open and close (the Thirty Seats end card): a charcoal frame, the logo, an orange line */
+.bframe{position:absolute;inset:0;--f:0px;box-shadow:inset 0 0 0 var(--f) #211E1E;pointer-events:none;z-index:60}
+#oframe{--f:560px}
+.blogo{position:absolute;left:680px;top:282px;width:560px;height:214px;opacity:0;transform-origin:50% 50%;z-index:61}
+.blogo img{position:absolute;inset:0;width:100%;height:100%}
+#ologo{top:340px}
+#endline{position:absolute;left:0;top:600px;width:1920px;text-align:center;font:600 60px/1.1 "Montserrat",sans-serif;color:#F7F2EA;letter-spacing:-.02em;z-index:61}
 #endline .w{display:inline-block;opacity:0}
-#eline{position:absolute;left:660px;top:702px;width:600px;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff8a52,#F06023);box-shadow:0 0 22px rgba(240,96,35,.55);transform-origin:50% 50%;transform:scaleX(0)}
+.bline{position:absolute;left:630px;top:706px;width:660px;height:6px;border-radius:3px;background:#F06023;box-shadow:0 0 16px rgba(240,96,35,.5);transform-origin:50% 50%;transform:scaleX(0);z-index:61}
+#oline{top:618px}
 `;
 
 // light stage (light + hybrid)
@@ -858,7 +834,7 @@ const LIGHT_CSS = `
 #wshadow{background:radial-gradient(50% 50% at 50% 54%,rgba(60,40,30,.20) 0%,rgba(60,40,30,.10) 62%,rgba(0,0,0,0) 100%)}
 #wframe{box-shadow:0 0 0 1px rgba(33,30,30,.10)}
 #wdim{background:#fbf9f7}
-.head .h1,#rhead .h1,#endline{color:#211E1E}
+.head .h1{color:#211E1E}
 .mask .txt{color:#fff}
 .hsub{color:#4a4444}
 #rail{background:linear-gradient(160deg,#ffffff,#f7f4f1);border:1px solid rgba(33,30,30,.08);box-shadow:0 14px 34px rgba(60,40,30,.10)}
@@ -870,7 +846,7 @@ const LIGHT_CSS = `
 .fc{box-shadow:0 26px 60px rgba(60,40,30,.16),0 6px 16px rgba(60,40,30,.08);border:1px solid rgba(33,30,30,.06)}
 .rc{box-shadow:0 22px 50px rgba(60,40,30,.14);border:1px solid rgba(33,30,30,.06)}
 .rc .node{border-color:#f4f1ee}
-#lglow,#endglow{opacity:0}
+#lglow{opacity:0}
 .gleam{-webkit-mask-image:url("assets/brand/racknap-easy-logo.png");mask-image:url("assets/brand/racknap-easy-logo.png")}
 .sweep,#sweep{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9) 50%,rgba(255,255,255,0))}
 `;
@@ -895,12 +871,10 @@ const html = `<!doctype html>
 <style>${CSS}${THEME !== 'dark' ? LIGHT_CSS : ''}${THEME === 'light' ? LIGHT_CHAOS_CSS : ''}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="1920" data-height="1080" data-fps="30">
+<div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1920" data-height="1080" data-fps="30">
   <div id="bg"><div class="base"></div><div class="amb" id="amb1"></div><div class="amb" id="amb2"></div><div class="beam"></div><div id="grid"></div><div id="grain"></div><div id="vignette"></div></div>
   <div id="oldbg"><div class="ob"></div><div class="haze"></div><div id="oldgrain"></div><div id="oldvig"></div></div>
   ${intro.html.replace(IHEAD_RE, '')}
-  <div id="hscrim"></div><div id="ihglow"></div>
-  ${intro.html.match(IHEAD_RE)[0]}
   <div id="stage">
     <div id="ghosts"><i></i><i></i></div>
     <div id="win">
@@ -921,22 +895,25 @@ const html = `<!doctype html>
   </div>
   <div id="lglow"></div>
   <div id="logo"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="lsweep" class="sweep"></div></div></div>
-  <div id="cards">${cardsHtml}</div>
+  <div id="cards">${cardsHtml.replace(/<div class="k">.*?<\/div>/g, '')}</div>
   ${headHtml}
   <div id="rail"><div id="track"><i></i></div>${railHtml}</div>
-  <div id="recap"><div id="rline"></div>${recapHtml}</div>
-  <div id="rhead"><div class="h1">${RW.map((w, i) => `<span class="w" id="rw${i}">${w}</span>`).join(' ')}</div></div>
-  <div id="endglow"></div>
-  <div id="endcard"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"><div class="gleam"><div id="sweep"></div></div></div>
+  <div id="recap"><div id="rline"></div>${recapHtml.replace(/<div class="k">.*?<\/div>/g, '')}</div>
+  <div id="eframe" class="bframe"></div>
+  <div id="endcard" class="blogo"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"></div>
   <div id="endline">${EW.map((w, i) => `<span class="w" id="ew${i}">${w}</span>`).join(' ')}</div>
-  <div id="eline"></div>
+  <div id="eline" class="bline"></div>
+  <div id="oframe" class="bframe"></div>
+  <div id="ologo" class="blogo"><img src="assets/brand/racknap-easy-logo-white.png" alt="RackNap Easy"></div>
+  <div id="oline" class="bline"></div>
   ${audio}
 </div>
 <script>
 (function () {
   const tl = gsap.timeline({ paused: true });
+  ${OPENER.join('\n  ')}
   ${mapped.join('\n  ')}
-  tl.set({}, {}, ${DUR});
+  tl.set({}, {}, ${TOTAL});
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
 })();
@@ -945,7 +922,7 @@ const html = `<!doctype html>
 </html>
 `;
 const out = THEME === 'dark' ? html
-  : html.replace(/(<div id="(?:logo|endcard)"><img src=")assets\/brand\/racknap-easy-logo-white\.png/g, '$1assets/brand/racknap-easy-logo.png');
+  : html.replace(/(<div id="(?:logo)"><img src=")assets\/brand\/racknap-easy-logo-white\.png/g, '$1assets/brand/racknap-easy-logo.png');
 fs.writeFileSync(ROOT + 'index.html', out);
 console.log('theme', THEME);
 console.log(`index.html: ${DUR}s, ${js.length} timeline calls, ${sfx.length} sfx, logo at ${LOGO_T}s, ${holds.length} holds`);

@@ -1,10 +1,24 @@
-# Quote to Cash: RackNap Easy walkthrough (v5)
+# Quote to Cash: RackNap Easy walkthrough (v6)
 
-This version runs 151 s at 30 fps in 16:9. It is authored at 1920×1080 and rendered at 3840×2160.
+This version runs 154.9 s at 30 fps in 16:9. It is authored at 1920×1080 and rendered at 3840×2160, in three themes:
 
-It keeps the look of the self-service billing film: a charcoal and orange stage, a 3D browser window, floating cards, step headings and a progress rail.
+| Theme | Build | Look |
+| --- | --- | --- |
+| Dark | `THEME=dark node tools/build.mjs` (default) | A cold, near-black chaos room, then the charcoal and orange stage |
+| Light | `THEME=light node tools/build.mjs` | A pale, faded chaos room, then a warm white stage |
+| Hybrid | `THEME=hybrid node tools/build.mjs` | The dark chaos room, then the white stage from the logo on |
 
-## What changed from v4
+The audio is the same in all three. `tools/mix_audio.py` rebuilds it from `index.html`, so a new mix can be put onto rendered video without rendering again.
+
+## What changed from v5 (in v6)
+
+| Feedback | v6 |
+| --- | --- |
+| No headlines, lower thirds or eyebrow labels | Removed: the eight "Step 0n / 08" eyebrows with their step titles and sublines, the 0:11 "Where does the deal stand?" pop-up, the recap headline, every tag on the orange highlight boxes, and the label line on each floating card and recap card. The voice still names each step, and the progress rail at the top lights up with it. |
+| The logo animation from the Thirty Seats film, at the start and at the end | **Open (0:00–0:03):** charcoal screen, the orange line draws from the centre, the logo resolves out of a blur with the sonic logo, then the charcoal frame opens onto the chaos room. **Close:** the recap blurs away, the charcoal frame closes in, the orange line draws, the logo resolves out of a blur, and "Quote to cash. Made easy." appears word by word, held to the last frame. The close is charcoal in all three themes, as in Thirty Seats. Everything else moves 3 s later. |
+| One continuous soundtrack (from v5) | The chaos build is time-stretched and pitched to the platform track's key and tempo (E, 116.73 BPM) and runs on the same beat grid. A two-bar equal-power crossfade ends on the logo downbeat. The platform's filter then opens over four bars into its drop, which lands with the product window. The platform track's own half-second break before the drop is filled, and a soft swell leads into it. Across the join the music moves less than 4 dB from one 0.4 s slice to the next. |
+
+## What changed from v4 (in v5)
 
 | Feedback | v5 |
 | --- | --- |
