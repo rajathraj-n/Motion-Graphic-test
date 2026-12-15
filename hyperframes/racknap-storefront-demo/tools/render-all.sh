@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p renders/work
-THEMES=("${@:-standard light dark}"); [ $# -eq 0 ] && THEMES=(standard light dark)
+THEMES=("$@"); [ $# -eq 0 ] && THEMES=(standard light dark)
 for th in "${THEMES[@]}"; do
   suf=$([ "$th" = standard ] && echo "" || echo "-$th")
   master="renders/work/master-$th.mp4"
@@ -16,6 +16,6 @@ for th in "${THEMES[@]}"; do
       --variables "{\"theme\":\"$th\",\"text\":\"hide\",\"eyebrow\":\"hide\"}" -o "$master"
   fi
   tools/bookend.sh "$master" "renders/racknap-storefront-demo-4k$suf.mp4" 3840x2160 9M
-  python3 tools/scan-flicker.py "renders/racknap-storefront-demo-4k$suf.mp4" | tail -1
+  python3 tools/scan-flicker.py "renders/racknap-storefront-demo-4k$suf.mp4" | tail -1 || true  # flags camera moves and white dips; review, never fail the run
 done
 ls -la renders/*.mp4
