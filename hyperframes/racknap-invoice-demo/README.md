@@ -1,7 +1,7 @@
-# RackNap Easy · Invoice Download: 15 s 2.5D product film (HyperFrames)
+# RackNap Easy · Invoice Download: 2.5D product film (HyperFrames)
 
-This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 15 s** with a synced
-soundtrack. All UI, data and navigation come from the uploaded `RacknapEasy-Dashboard.html` (`../../demo/dashboard.html`).
+This is an editable HyperFrames project. It renders a 15 s film at **3840×2160 · 16:9 · 60 fps** with a synced
+soundtrack, then adds the logo sting at the start and end (about 20.6 s delivered). All UI, data and navigation come from the uploaded `RacknapEasy-Dashboard.html` (`../../demo/dashboard.html`).
 
 | Scene | Time | What happens |
 |---|---|---|
@@ -11,6 +11,22 @@ soundtrack. All UI, data and navigation come from the uploaded `RacknapEasy-Dash
 | 04 | 7–9.5 s | Shared-element transition from the row to Invoice Details. Bill to, Invoice items and Total float as 2.5D layers, clipped inside the window so nothing overhangs its edges, with orange highlights. The Total is magnified. Caption "Every detail. One place." |
 | 05 | 9.5–12.5 s | Camera push-in on the real **Print / save PDF** button, which lifts with an orange edge light. Magnetic hover and a click, then the browser Print dialog with Destination "Save as PDF" and the Save click. Caption "Save as **PDF.**" |
 | 06 | 12.5–15 s | The saved invoice becomes a floating layered PDF with a stroke-drawn checkmark and a controlled camera rotation. "Billing made **effortless.**" Ends on the RackNap Easy logo with a glossy light sweep. |
+
+## House format (default)
+
+The delivered films follow the house format used across the RackNap Easy films:
+
+* **No headlines, captions, lower thirds or eyebrow labels.** The `text` composition variable defaults to `hide`.
+  `--variables '{"text":"show"}'` (or `?text=show` in preview) brings back the original headlines, captions and end card.
+* **The RackNap logo sting at the start and the end.** `tools/bookend.sh` puts `assets/video/racknap-logo-sting.mp4` (4 s)
+  before and after the rendered film, with a 0.7 s dip through white at each join. The film is cut at 13.95 s on the
+  floating saved PDF, so each delivered film runs about 20.6 s.
+
+```bash
+export PRODUCER_HEADLESS_SHELL_PATH=/path/to/chrome-headless-shell
+npm run render:final            # standard, light and dark: renders/work/master-*.mp4 + bookends
+tools/render-all.sh light       # one theme
+```
 
 ## Background themes
 

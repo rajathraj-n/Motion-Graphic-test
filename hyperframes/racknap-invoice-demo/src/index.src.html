@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en" data-resolution="landscape-4k" data-theme="standard"
-  data-composition-variables='[{"id":"theme","type":"string","label":"Background theme (standard | light | dark)","default":"standard"}]'>
+<html lang="en" data-resolution="landscape-4k" data-theme="standard" data-text="hide"
+  data-composition-variables='[{"id":"theme","type":"string","label":"Background theme (standard | light | dark)","default":"standard"},{"id":"text","type":"string","label":"On-screen headlines and captions (hide | show)","default":"hide"}]'>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=3840, height=2160" />
@@ -49,6 +49,9 @@ html,body{width:3840px;height:2160px;overflow:hidden;background:var(--charcoal)}
 #amb2{width:820px;height:680px;left:-220px;top:520px;background:radial-gradient(closest-side,rgba(214,74,20,.20),rgba(214,74,20,0))}
 #vignette{position:absolute;inset:0;background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
 #endcard img.on-light{display:none}
+/* house format (text = hide): no headlines, captions or eyebrow labels; the logo sting bookends the film (tools/bookend.sh) */
+html[data-text="hide"] #hero1,html[data-text="hide"] #captions,html[data-text="hide"] #hero6,html[data-text="hide"] #endline,
+html[data-text="hide"] #endcard,html[data-text="hide"] #endglow,html[data-text="hide"] #chip-pdf{visibility:hidden!important}
 
 /* ---------- DARK theme: deeper, near-black stage ---------- */
 html[data-theme="dark"] #bg{background:#0a0909}
@@ -420,7 +423,11 @@ const $ = s => document.querySelector(s);
   const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || window.__hfVariables || {};
   const th = ['standard', 'light', 'dark'].includes(v.theme) ? v.theme : (new URLSearchParams(location.search).get('theme') || 'standard');
   document.documentElement.dataset.theme = th;
+  const tx = ['show', 'hide'].includes(v.text) ? v.text : (new URLSearchParams(location.search).get('text') || 'hide');
+  document.documentElement.dataset.text = tx;
 }
+const TEXT = document.documentElement.dataset.text === 'show';
+const DOCX = TEXT ? 1 : 0;   // without headlines the invoice sits centre stage
 const APP = { scale: 0.72, y: 60 };
 
 /* ---------- initial state ---------- */
@@ -430,7 +437,7 @@ gsap.set('#scr-dash, #floaters', { opacity: 1 });
 // window backplates sit behind every UI layer in Z (lay-main dips to z:-30 in Scene 02)
 gsap.set('#app .win-bg', { z: -60 }); gsap.set('#app .win-shadow, #app .win-glow', { z: -80 });
 tl.set('#scr-dash', { opacity: 1 }, 0.01);
-gsap.set('#doc', { x: 420, y: -20, z: -520, rotationY: -16, rotationX: 7, opacity: 0.35 });
+gsap.set('#doc', { x: 420 * DOCX, y: -20, z: -520, rotationY: -16, rotationX: 7, opacity: 0.35 });
 gsap.set('#doc .back1', { z: 0, x: 0, y: 0 }); gsap.set('#doc .back2', { z: 0, x: 0, y: 0 });
 gsap.set('#chip-item, #chip-total, #chip-status', { z: 0, opacity: 0 });
 gsap.set('#hero1 .eyebrow, #hero1 .h1 .w', { opacity: 0, y: 34 });
@@ -452,7 +459,7 @@ WINDOWS.forEach(([sel, a, b, disp = 'block']) => {
   tl.set(sel, { display: disp }, a);
   if (b < 15) tl.set(sel, { display: 'none' }, b);
 });
-tl.set('#doc', { display: 'block' }, 12.15); tl.set('#doc', { display: 'none' }, 14.5);
+tl.set('#doc', { display: 'block' }, 12.15); if (TEXT) tl.set('#doc', { display: 'none' }, 14.5);
 gsap.set('#doc, #hero1', { display: 'block' }); // visible on frame 0
 
 /* ---------- ambient life (whole film) ---------- */
@@ -629,7 +636,7 @@ tl.set('#doc .paper', { opacity: 1, boxShadow: '0 40px 90px rgba(0,0,0,.45), 0 8
 tl.set('#doc .paper-in, #doc .gloss', { opacity: 1 }, 12.2);
 tl.to('#doc', { opacity: 1, duration: 0.2 }, 12.24);
 tl.to('#dialog', { opacity: 0, duration: 0.18, ease: 'power1.in' }, 12.32);
-tl.to('#doc', { x: 400, y: -20, scale: 1, rotationY: -7, rotationX: 5, duration: 0.85, ease: 'power3.inOut' }, 12.38);
+tl.to('#doc', { x: 400 * DOCX, y: -20, scale: 1, rotationY: -7, rotationX: 5, duration: 0.85, ease: 'power3.inOut' }, 12.38);
 tl.to('#doc .back1', { opacity: 0.55, z: -60, x: 26, y: 20, duration: 0.8, ease: 'power3.out' }, 12.85);
 tl.to('#doc .back2', { opacity: 0.3, z: -120, x: 52, y: 40, duration: 0.8, ease: 'power3.out' }, 12.9);
 tl.set('#chip-status, #chip-item', { opacity: 0, z: 0 }, 12.2);
@@ -647,7 +654,8 @@ tl.to('#eff span', { color: '#F06023', duration: 0.25, stagger: 0.03, ease: 'pow
 tl.fromTo('#eff span', { y: 0 }, { y: -6, duration: 0.18, stagger: 0.03, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 13.22);
 tl.to('#eff', { textShadow: '0 0 26px rgba(240,96,35,0.35)', duration: 0.4 }, 13.4);
 // close on the official logo with a glossy light sweep
-tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.42, ease: 'power2.inOut' }, 13.6);
+if (TEXT) tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.42, ease: 'power2.inOut' }, 13.6);
+else tl.to('#doc', { z: 60, duration: 1.4, ease: 'sine.inOut' }, 13.6);   // house format: hold the PDF; the logo sting takes over
 tl.to('#hero6 .h1 .w', { opacity: 0, y: -24, duration: 0.36, stagger: 0.05, ease: 'power2.in' }, 13.58);
 tl.to('#endglow', { opacity: 1, duration: 0.6 }, 13.8);
 tl.fromTo('#endline .w', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 14.12);

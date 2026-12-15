@@ -5,3 +5,4 @@ renders/*.mp4
 renders/work-*/
 racknap-invoice-demo/renders/work-*/
 racknap-invoice-demo/renders/.*hf-transaction*/
+racknap-invoice-demo/renders/work/
