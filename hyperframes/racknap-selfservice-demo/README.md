@@ -16,6 +16,19 @@ film, with a new layout:
 - a slim **progress bar** across the top showing the four steps, a "tickets avoided" counter, the customer question
   just answered (struck through) and the payment status.
 
+## House format (default for every render)
+
+1. **No headlines, lower thirds or eyebrow labels.** The opening and closing headlines, the eyebrow kickers and the
+   end-card line are hidden (`text` variable, default `hide`), so editors can add titles from templates. With the text
+   gone, the intro tickets move down into the headline space and the closing receipt is centred.
+2. **Logo sting at both ends**: `assets/video/racknap-logo-sting.mp4` (4 s, the same animation as the storefront
+   film) opens and closes the film, joined with a 0.7 s dip through white (`tools/bookend.sh`). It replaces the
+   built-in end card: the film is cut at 62.35 s, so each delivered file runs about 69 s.
+3. **Music**: the supplied "A Corporate Loop" (`assets/audio/a-corporate-loop.wav`), extended to 68 s and levelled by
+   `tools/make-music.sh` into `assets/audio/music.wav`.
+
+To bring the text back: `--variables '{"text":"show"}'`.
+
 | Version | File |
 |---|---|
 | Standard (charcoal + orange) | `renders/racknap-selfservice-demo-4k.mp4` |
@@ -24,13 +37,13 @@ film, with a new layout:
 
 | Scene | Time | What happens |
 |---|---|---|
-| 00 | 0–6 s | Six billing tickets pile into an MSP inbox ("Can you resend last month's invoice?", "How many licenses do we have?", "Where do I pay this invoice?" …). Headline "Every billing question becomes **a ticket.**" then "Let customers **serve themselves.**" A portal chip morphs into the browser window. |
+| 00 | 0–6 s | Six billing tickets pile into an MSP inbox ("Can you resend last month's invoice?", "How many licenses do we have?", "Where do I pay this invoice?" …). A portal chip morphs into the browser window. |
 | 01 | 6–22 s | The customer's mailbox shows "Your November invoice is ready · $720.00", and they sign in to the portal. **Subscriptions**: 3 active, 60 licenses. Opening a row shows seats, price and renewal in a side panel. In the top bar, "How many licenses do we have?" is struck off. |
 | 02 | 22–33 s | **Invoices** → INV-2026-401 opens as a paper invoice. **Download PDF**: the file drops to the downloads shelf. "Can you resend the invoice?" and "Can we get that as a PDF?" are struck off in the top bar. |
 | 03 | 33–45 s | **Pay now**: a card or ACH sheet with autopay on. Paying $720.00 moves from processing to success, with a toast. "How do we pay you?" is struck off. Payment arrives **3 days early**. |
 | 04 | 45–57 s | The MSP's RackNap Easy view: INV-2026-401 moves from Open to **Paid** in the invoice list, receivables roll down by $720.00 and the activity feed fills in (viewed, downloaded, paid, receipt emailed). |
-| 05 | 57–62.6 s | The receipt RCPT-026401 floats with "Billing tickets avoided **4**", "Time to payment **3 days early**" and "In your ledger **Reconciled**", next to "Fewer tickets. **Faster payment.**" |
-| 06 | 62.2–68 s | End card: the centred RackNap Easy logo with "Self-service billing. Built in." |
+| 05 | 57–62.6 s | The receipt RCPT-026401 floats with "Billing tickets avoided **4**", "Time to payment **3 days early**" and "In your ledger **Reconciled**". |
+| 06 | logo | The RackNap logo sting (also opens the film). |
 
 All numbers come from one table (`SUBS` in `src/index.src.html`):
 
@@ -77,16 +90,11 @@ node tools/build.cjs
 npx hyperframes check
 ```
 
-```bash
-npx hyperframes render -q delivery --video-bitrate 10M -o renders/racknap-selfservice-demo-4k.mp4
-```
+All three 4K versions in the house format (renders a 16 Mbps master per theme into `renders/work/`, then adds
+the logo sting at 9 Mbps):
 
 ```bash
-npx hyperframes render -q delivery --video-bitrate 10M --variables '{"theme":"light"}' -o renders/racknap-selfservice-demo-4k-light.mp4
-```
-
-```bash
-npx hyperframes render -q delivery --video-bitrate 10M --variables '{"theme":"dark"}' -o renders/racknap-selfservice-demo-4k-dark.mp4
+tools/render-all.sh
 ```
 
 ```bash

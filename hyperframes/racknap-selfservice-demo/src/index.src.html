@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-resolution="landscape-4k" data-theme="standard"
-  data-composition-variables='[{"id":"theme","type":"string","label":"Background theme (standard | light | dark)","default":"standard"}]'>
+  data-composition-variables='[{"id":"theme","type":"string","label":"Background theme (standard | light | dark)","default":"standard"},{"id":"text","type":"string","label":"Headlines, eyebrow labels and closing line (show | hide)","default":"hide"}]'>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=3840, height=2160" />
@@ -330,9 +330,9 @@ html[data-theme="light"]{--r-title:#211E1E;--r-sub:#5d5350;--r-track:rgba(33,30,
 .fe b{display:block;font-weight:600}
 .fe small{color:var(--muted);font-size:12.5px}
 .ic.t{background:var(--teal-t);color:var(--teal)}.ic.o{background:var(--tint);color:var(--brand-ink)}.ic.g{background:#e4f4ec;color:var(--green)}
-#tk0{margin-top:14px;border-radius:12px;background:#f3faf6;border:1px solid #c9e8d8;padding:12px 14px;display:flex;align-items:center;gap:12px}
-#tk0 b{font-size:24px;color:var(--green);font-variant-numeric:tabular-nums}
-#tk0 span{font-size:13px;color:#2f5c48;line-height:1.35;font-weight:550}
+#tkz{margin-top:14px;border-radius:12px;background:#f3faf6;border:1px solid #c9e8d8;padding:12px 14px;display:flex;align-items:center;gap:12px}
+#tkz b{font-size:24px;color:var(--green);font-variant-numeric:tabular-nums}
+#tkz span{font-size:13px;color:#2f5c48;line-height:1.35;font-weight:550}
 
 /* overlays that never zoom: toast + download shelf */
 .toast{position:absolute;left:50%;top:18px;height:52px;border-radius:12px;background:#202b3b;color:#fff;display:flex;align-items:center;gap:11px;padding:0 20px;font-size:15px;font-weight:550;opacity:0;box-shadow:0 16px 40px rgba(20,37,59,.3);white-space:nowrap}
@@ -493,6 +493,8 @@ html[data-theme="light"] .fc{box-shadow:0 30px 70px rgba(60,40,30,.2),0 6px 16px
 #endline{position:absolute;left:0;top:642px;width:1920px;text-align:center;font:700 58px/1 var(--font-display);color:var(--white);letter-spacing:-.02em}
 #endline .w{display:inline-block;opacity:0}
 #endline .o{color:var(--brand)}
+/* text hidden (house format, default): clean plate, no headlines, lower thirds or eyebrow labels */
+html[data-text="hide"] #hA,html[data-text="hide"] #hB,html[data-text="hide"] #hOut,html[data-text="hide"] #endline,html[data-text="hide"] .eyebrow{visibility:hidden!important;opacity:0!important}
 #endglow{position:absolute;left:560px;top:247px;width:800px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,96,35,.28),rgba(240,96,35,0));opacity:0}
 
 /* ---------- cursor + interaction FX (screen space) ---------- */
@@ -652,7 +654,7 @@ html[data-theme="light"] .fc{box-shadow:0 30px 70px rgba(60,40,30,.2),0 6px 16px
               <div class="card mk good" style="left:802px;width:230px"><div class="k">Billing tickets</div><div class="v">0</div><div class="s">from Lakeshore Realty</div></div>
               <div class="card" id="m-tbl"><div class="th"><span>Invoice</span><span>Customer</span><span class="r">Amount</span><span>Status</span></div><div id="mrows"></div></div>
               <div class="card" id="m-feed"><h4>Lakeshore Realty · today</h4><div class="sub">Customer portal activity</div><div id="feed"></div>
-                <div id="tk0"><b>0</b><span>emails or tickets needed<br>from your team</span></div></div>
+                <div id="tkz"><b>0</b><span>emails or tickets needed<br>from your team</span></div></div>
             </div>
           </div>
 
@@ -753,6 +755,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
   const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || window.__hfVariables || {};
   const th = ['standard', 'light', 'dark'].includes(v.theme) ? v.theme : (new URLSearchParams(location.search).get('theme') || 'standard');
   document.documentElement.dataset.theme = th;
+  /* text: hidden by default; --variables '{"text":"show"}' brings back the headlines, eyebrows and closing line */
+  document.documentElement.dataset.text = (v.text === 'show' || new URLSearchParams(location.search).get('text') === 'show') ? 'show' : 'hide';
 }
 
 /* ---------- icons ---------- */
@@ -779,7 +783,8 @@ const SUBS = [
 const TOTAL = SUBS.reduce((a, s) => a + s.qty * s.price, 0);   // 720.00 — invoice INV-2026-401
 const RENEW = ['Nov 28, 2026', 'Dec 15, 2026', 'Nov 28, 2026'];
 
-/* intro tickets */
+/* intro tickets (lowered into the headline's space when text is hidden, so the cluster sits centred) */
+const NOTXT = document.documentElement.dataset.text === 'hide', TDY = NOTXT ? 160 : 0;
 const TK = [
   ['LR', '#ffe3d6', '#9b370d', 'Can you resend last month’s invoice?', 'Lakeshore Realty · billing', 250, 150, -10],
   ['HT', '#dbeafe', '#1d4ed8', 'How many licenses do we have?', 'Hudson Trading Co. · billing', 1270, 168, 9],
@@ -788,7 +793,8 @@ const TK = [
   ['ES', '#fef3c7', '#8a5200', 'Re: Re: payment link?', 'Evergreen Systems · billing', 560, 470, -6],
   ['AC', '#fde6e3', '#b4232c', 'When does our plan renew?', 'Atlas Consulting · billing', 960, 500, 7],
 ];
-$('#tks').innerHTML = TK.map(([ini, bg, fg, q, who, x, y], i) => `<div class="tk" id="tk${i}" style="left:${x}px;top:${y}px"><span class="av" style="background:${bg};color:${fg}">${ini}</span><div class="tx"><b>${q}</b><small>${who} · ${[2, 5, 9, 14, 21, 26][i]} min ago</small></div><span class="ur"></span></div>`).join('');
+if (NOTXT) { $('#inbox-ct').style.top = (76 + TDY) + 'px'; $('#doc').style.left = '750px'; }   // closing receipt centred where the headline was
+$('#tks').innerHTML = TK.map(([ini, bg, fg, q, who, x, y], i) => `<div class="tk" id="tk${i}" style="left:${x}px;top:${y + TDY}px"><span class="av" style="background:${bg};color:${fg}">${ini}</span><div class="tx"><b>${q}</b><small>${who} · ${[2, 5, 9, 14, 21, 26][i]} min ago</small></div><span class="ur"></span></div>`).join('');
 
 /* browser address bar: one layer per page */
 const URLS = [['lock', 'mail.lakeshorerealty.example.com', '/inbox'], ['lock', 'portal.greatlakescloud.example.com', '/subscriptions'],
@@ -894,7 +900,7 @@ tl.to('#hA-m .txt', { clipPath: 'inset(0 0% 0 0)', duration: 0.5, ease: 'power3.
 // the questions are pulled into one secure portal link
 tl.to('#hA-eye, #hA .h1 .w, #hA-m', { opacity: 0, y: -28, duration: 0.4, stagger: 0.03, ease: 'power2.in' }, 3.25);
 tl.to('#inbox-ct', { opacity: 0, y: -10, duration: 0.3, ease: 'power2.in' }, 3.3);
-TK.forEach(([, , , , , x, y], i) => tl.to('#tk' + i, { x: 960 - (x + 198), y: 382 - (y + 52), z: -200, scale: 0.35, rotationY: 0, opacity: 0, duration: 0.62, ease: 'power3.in' }, 3.3 + i * 0.05));
+TK.forEach(([, , , , , x, y], i) => tl.to('#tk' + i, { x: 960 - (x + 198), y: 382 - (y + TDY + 52), z: -200, scale: 0.35, rotationY: 0, opacity: 0, duration: 0.62, ease: 'power3.in' }, 3.3 + i * 0.05));
 tl.to('#pc-wrap', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 3.95);
 tl.fromTo('#portal-chip', { scale: 0.6 }, { scale: 1, duration: 0.6, ease: 'back.out(1.6)', immediateRender: false }, 3.95);
 tl.fromTo('#hB .h1 .w', { filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.12, ease: 'power3.out' }, 3.95);
@@ -1117,7 +1123,7 @@ function updateScene(t) {
   $('#mk-col-s').textContent = (au >= 1 ? 6 : 5) + ' payments';
   $('#mk-port').textContent = (au >= 1 ? 5 : 4) + ' of ' + (au >= 1 ? 6 : 5);
   FEED.forEach((f, k) => { const a = T.feed[0] + k * T.feed[1], u = out3(win(t, a, a + 0.4)), el = $('#fe' + k); el.style.opacity = u.toFixed(3); el.style.transform = `translateX(${((1 - u) * 14).toFixed(1)}px)`; });
-  const tk = out3(win(t, T.feed[0] + 4 * T.feed[1], T.feed[0] + 4 * T.feed[1] + 0.4)); $('#tk0').style.opacity = tk.toFixed(3);
+  const tk = out3(win(t, T.feed[0] + 4 * T.feed[1], T.feed[0] + 4 * T.feed[1] + 0.4)); $('#tkz').style.opacity = tk.toFixed(3);
 
   /* story rail: chapters, progress track, tickets that never happened */
   let active = -1; T.chap.forEach((c, i) => { if (t >= c) active = i; });
