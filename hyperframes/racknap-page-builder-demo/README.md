@@ -1,7 +1,18 @@
 # RackNap Easy · Drag-and-drop page builder: 41.5 s 2.5D product film (HyperFrames)
 
 This is an editable HyperFrames project. It renders to **3840×2160 · 16:9 · 60 fps · exactly 41.5 s** with a synced
-soundtrack, in three stage themes with identical motion:
+soundtrack (about 45.6 s once the logo sting is added at both ends), in three stage themes with identical motion:
+
+## House format (default for every render)
+
+1. **No headlines, lower thirds or eyebrow labels.** The opening headline and its eyebrow, the captions with their
+   kickers, "Pages made effortless." and the end-card line are hidden (`text` variable, default `hide`), so editors can
+   add titles from templates. With the text gone, the floating page is centred at the start and the end.
+2. **Logo sting at both ends**: `assets/video/racknap-logo-sting.mp4` (4 s, the same animation as the storefront and
+   self-service films) opens and closes the film, joined with a 0.7 s dip through white (`tools/bookend.sh`). It
+   replaces the built-in end card: the film is cut at 38.95 s, so each delivered file runs about 45.6 s.
+
+To bring the text back: `--variables '{"text":"show"}'` (then render without `bookend.sh` to keep the built-in end card).
 
 | Version | File |
 |---|---|
@@ -56,9 +67,7 @@ npx hyperframes preview       # scrub the timeline in HyperFrames Studio
 npm run check                 # lint, layout, motion and contrast checks
 npx hyperframes snapshot --at 6.3,12.2,18.3,22.0,26.8,29.4,31.0
 export PRODUCER_HEADLESS_SHELL_PATH=/path/to/chrome-headless-shell
-npx hyperframes render -q delivery --video-bitrate 18M -o renders/racknap-page-builder-demo-4k.mp4
-npx hyperframes render -q delivery --video-bitrate 18M --variables '{"theme":"light"}' -o renders/racknap-page-builder-demo-4k-light.mp4
-npx hyperframes render -q delivery --video-bitrate 18M --variables '{"theme":"dark"}' -o renders/racknap-page-builder-demo-4k-dark.mp4
+tools/render-all.sh           # all three themes in the house format (master per theme, then the logo sting at both ends)
 python3 tools/scan-flicker.py renders/racknap-page-builder-demo-4k.mp4
 ```
 
