@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racknap Easy | Vendor to marketplace demo</title>
+<style>
+:root{--or:#ee6024;--or2:#ff7a3d;--ink:#202b3b;--muted:#6b7585;--line:#e5e8ed;--bg:#f7f8fa;--green:#177557;--tint:#fff0ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#0b0b0b;transform-origin:0 0;perspective:2400px;perspective-origin:1100px 540px}
+.abs{position:absolute}
+/* ---------- background ---------- */
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(238,96,36,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(238,96,36,.16) 1px,transparent 1px);background-size:160px 160px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px)}
+#glowA{width:900px;height:900px;left:-380px;top:520px;background:radial-gradient(circle,rgba(238,96,36,.75),rgba(140,50,15,.35) 45%,transparent 70%)}
+#glowB{width:1000px;height:1100px;left:1500px;top:-200px;background:radial-gradient(circle,rgba(238,96,36,.65),rgba(120,45,15,.3) 45%,transparent 70%)}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,.97) 0%,rgba(11,11,11,.93) 32%,rgba(11,11,11,0) 48%);pointer-events:none}
+#black{position:absolute;inset:0;background:#000;pointer-events:none}
+/* ---------- big type ---------- */
+.big{position:absolute;left:0;width:1920px;text-align:center;font-family:"Inter Display",Inter,sans-serif;font-weight:600;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.dual{position:relative;display:inline-block}
+.dual .o{position:absolute;left:0;top:0;color:var(--or2);opacity:0}
+.muted{color:#8d8f94}
+/* ---------- captions ---------- */
+.cap{position:absolute;left:130px;top:330px;width:560px;color:#fff}
+.cap .num{font:600 22px/1 "JetBrains Mono",monospace;color:var(--or2);letter-spacing:.12em;margin-bottom:26px}
+.cap h2{margin:0;font:600 68px/1.04 "Inter Display",Inter,sans-serif;letter-spacing:-.025em}
+.cap h2 em{font-style:normal;color:var(--or2)}
+.cap p{margin:26px 0 0;font:400 25px/1.45 Inter,sans-serif;color:#9da1a8;max-width:500px}
+#stepper{position:absolute;left:130px;top:860px;display:flex;gap:10px}
+.st{width:96px}
+.st .bar{height:3px;background:#2b2b2b;border-radius:2px;position:relative;overflow:hidden}
+.st .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or)}
+.st .lab{position:relative;margin-top:12px;font:500 14px Inter;color:#5d6066;white-space:nowrap}
+.st .lab b{position:absolute;left:0;top:0;font-weight:500;color:#fff;opacity:0}
+/* ---------- device ---------- */
+#device{position:absolute;left:0;top:0;width:1440px;height:940px;transform-origin:0 0;border-radius:18px;background:#1c1c1e;border:1px solid #3a3a3c;box-shadow:0 60px 140px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04),0 30px 160px rgba(238,96,36,.22);overflow:hidden}
+.chrome{height:40px;display:flex;align-items:center;padding:0 16px;gap:8px;background:#1c1c1e}
+.chrome .d{width:12px;height:12px;border-radius:50%;background:#3d3d40}
+.url{position:absolute;left:470px;top:8px;width:500px;height:24px;border-radius:7px;background:#2c2c2e;color:#a1a1a6;font:500 12px/24px Inter;text-align:center}
+#screen{position:absolute;left:0;top:40px;width:1440px;height:900px;background:var(--bg);overflow:hidden;color:var(--ink);font-size:14px}
+/* app chrome */
+.hdr{position:absolute;left:0;top:0;right:0;height:66px;background:#fff;border-bottom:1px solid var(--line)}
+.hdr img{position:absolute;left:18px;top:8px;height:50px}
+.crumb{position:absolute;left:206px;top:24px;font:500 13px Inter;color:var(--ink)}
+.crumb span{color:var(--muted)}
+.hsearch{position:absolute;left:694px;top:13px;width:196px;height:40px;border:1px solid var(--line);border-radius:8px;background:#f7f8fa;font:13px/38px Inter;color:#808896;padding-left:40px}
+.hbtn{position:absolute;top:15px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 14px/34px Inter;padding:0 14px}
+.avatar{position:absolute;left:1270px;top:17px;width:32px;height:32px;border-radius:50%;background:var(--tint);color:#9b370d;font:600 11px/32px Inter;text-align:center}
+.uname{position:absolute;left:1310px;top:17px;font:700 13px Inter}
+.uname small{display:block;font:400 11px Inter;color:var(--muted);margin-top:2px}
+.side{position:absolute;left:0;top:66px;width:252px;bottom:0;background:#fff;border-right:1px solid var(--line)}
+.ni{position:absolute;left:12px;width:228px;height:44px;border-radius:8px;font:500 14px/44px Inter;padding-left:45px;color:var(--ink)}
+.ni svg{position:absolute;left:12px;top:13px;width:18px;height:18px;fill:none;stroke:#3a4556;stroke-width:1.7}
+.ni.act{background:var(--tint);color:#9b370d;font-weight:600}
+.ni.act svg{stroke:var(--or)}
+.sub{position:absolute;left:62px;font:500 13px Inter;color:#4a5465}
+.sub .on{position:absolute;left:0;top:0;color:#9b370d;font-weight:600;white-space:nowrap;opacity:0}
+.sub .dot{position:absolute;left:-30px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--or);opacity:0}
+.vline{position:absolute;left:34px;top:508px;width:1px;height:170px;background:var(--line)}
+.page{position:absolute;left:252px;top:66px;right:0;bottom:0}
+.eyebrow{position:absolute;left:32px;top:30px;font:700 11px Inter;letter-spacing:.16em;color:#b44415}
+.h1{position:absolute;left:32px;top:50px;font:700 28px Inter;letter-spacing:-.02em}
+.btn{position:absolute;height:38px;border:1px solid var(--line);border-radius:7px;background:#fff;font:550 14px/36px Inter;padding:0 14px;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.btn.pri{background:var(--or);border-color:var(--or);color:#25160f}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.panel{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.th{position:absolute;font:500 12.5px Inter;color:#3c4758}
+.row{position:absolute;left:0;right:0;border-top:1px solid #eef0f3;background:#fff}
+.cb{position:absolute;width:15px;height:15px;border:1.5px solid #9aa3b0;border-radius:3px;background:#fff}
+.cb i{position:absolute;inset:-1.5px;border-radius:3px;background:var(--or);opacity:0}
+.cb i svg{position:absolute;left:1px;top:1px;width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none}
+.mono{position:absolute;width:33px;height:33px;border-radius:7px;background:#eef0f3;color:#5b6676;font:700 10px/33px Inter;text-align:center}
+.cm{position:absolute;font:600 13.5px Inter;color:var(--ink);white-space:nowrap}
+.cs{position:absolute;font:400 11.5px Inter;color:var(--muted);white-space:nowrap}
+.cell{position:absolute;font:400 14.5px Inter;color:#2b3646;white-space:nowrap}
+.badge{position:absolute;height:20px;padding:0 7px;border-radius:4px;font:500 11px/20px Inter;white-space:nowrap}
+.b-ok{background:#e6f4ee;color:var(--green)}
+.b-err{background:#f1f2f4;color:#5b6676}
+.b-live{background:var(--or);color:#fff}
+.kebab{position:absolute;width:34px;height:34px;border:1px solid var(--line);border-radius:7px}
+.kebab:after{content:"⋮";position:absolute;left:0;right:0;top:4px;text-align:center;color:var(--or);font:700 17px Inter}
+.av{position:absolute;width:32px;height:32px;border-radius:50%;background:#eef0f3;font:600 11px/32px Inter;text-align:center;color:#5b6676}
+.tabs{position:absolute;left:20px;top:0;height:56px;font:500 13px/56px Inter;color:#4a5465}
+.pill{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#f1f2f4;font:500 10.5px/18px Inter;text-align:center;margin-left:6px;color:#4a5465}
+.input{position:absolute;height:42px;border:1px solid #d6dae1;border-radius:8px;background:#fff;font:400 15px/40px Inter;padding:0 12px;color:var(--ink);white-space:nowrap}
+.input .ring{position:absolute;inset:-3px;border:2px solid var(--or);border-radius:10px;opacity:0}
+.lbl{position:absolute;font:500 14px Inter;color:var(--ink)}
+/* modal */
+.backdrop{position:absolute;inset:0;background:rgba(120,128,140,.42);backdrop-filter:blur(3px)}
+.modal{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(20,37,59,.28);overflow:hidden}
+.mhead{position:absolute;left:0;right:0;top:0;height:86px;border-bottom:1px solid var(--line)}
+.mhead h3{position:absolute;left:25px;top:20px;margin:0;font:700 19px Inter}
+.mhead p{position:absolute;left:25px;top:50px;margin:0;font:400 12px Inter;color:var(--muted)}
+.mx{position:absolute;right:28px;top:26px;font:400 22px Inter;color:#333}
+.mfoot{position:absolute;left:0;right:0;bottom:0;height:68px;background:#fafbfc;border-top:1px solid var(--line)}
+.seg{position:absolute;top:108px;height:3px;border-radius:2px;background:#e8eaee;overflow:hidden}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or)}
+.estep{position:absolute;left:25px;top:128px;font:700 11px Inter;letter-spacing:.16em;color:#b44415}
+.spin{position:absolute;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%}
+.spin.dk{border-color:rgba(37,22,15,.25);border-top-color:#25160f}
+.toast{position:absolute;right:28px;bottom:28px;height:52px;border-radius:10px;background:#1f2733;color:#fff;font:500 14px/52px Inter;padding:0 20px 0 48px;box-shadow:0 14px 34px rgba(0,0,0,.25);white-space:nowrap}
+.toast:before{content:"";position:absolute;left:18px;top:17px;width:18px;height:18px;border-radius:50%;background:#2fb57f}
+.toast:after{content:"";position:absolute;left:23px;top:21px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* slider */
+.track{position:absolute;height:6px;border-radius:3px;background:#e8eaee}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--or)}
+.knob{position:absolute;width:24px;height:24px;margin:-9px 0 0 -12px;border-radius:50%;background:#fff;border:2px solid var(--or);box-shadow:0 2px 8px rgba(238,96,36,.35)}
+/* store */
+#store{position:absolute;inset:0;background:#f7f8fa}
+.card{position:absolute;width:420px;height:470px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,37,59,.06)}
+.tile{position:absolute;left:28px;top:28px;width:64px;height:64px;border-radius:14px;font:700 22px/64px Inter;text-align:center;color:#fff}
+.card h4{position:absolute;left:28px;top:118px;margin:0;font:700 21px Inter;letter-spacing:-.01em}
+.card .vend{position:absolute;left:28px;top:150px;font:500 13px Inter;color:var(--muted)}
+.card .desc{position:absolute;left:28px;top:188px;width:360px;font:400 14px/1.55 Inter;color:#4a5465}
+.card .price{position:absolute;left:28px;top:290px;font:700 40px Inter;letter-spacing:-.02em}
+.card .per{position:absolute;left:28px;top:342px;font:400 13px Inter;color:var(--muted)}
+.card .add{position:absolute;left:28px;right:28px;bottom:28px;height:46px;border-radius:9px;background:var(--or);color:#25160f;font:600 15px/46px Inter;text-align:center}
+.new{position:absolute;right:28px;top:28px;height:24px;padding:0 10px;border-radius:12px;background:var(--tint);color:#b44415;font:600 12px/24px Inter}
+/* cursor */
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px;z-index:50}
+#cursor svg{width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.ripple{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--or);background:rgba(238,96,36,.15);z-index:49}
+/* outro */
+#logoW{position:absolute;left:660px;top:380px;width:600px}
+.cta{position:absolute;left:810px;top:700px;width:300px;height:64px;border-radius:12px;background:var(--or);color:#1b0f09;font:600 22px/64px Inter;text-align:center}
+/* player */
+#ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(20,20,20,.85);padding:8px 14px;border-radius:10px;color:#ddd;font:12px Inter;z-index:99;opacity:.15;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{background:#333;color:#fff;border:0;border-radius:6px;padding:6px 10px;font:12px Inter;cursor:pointer}
+#ui input{width:420px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- background -->
+  <div id="bg" class="abs" style="inset:0">
+    <div id="grid"></div>
+    <div id="glowA" class="glow"></div>
+    <div id="glowB" class="glow"></div>
+    <div class="star" style="left:310px;top:180px"></div><div class="star" style="left:1520px;top:820px"></div>
+    <div class="star" style="left:880px;top:950px"></div><div class="star" style="left:1700px;top:300px"></div>
+    <div class="star" style="left:150px;top:640px"></div><div class="star" style="left:1180px;top:110px"></div>
+  </div>
+
+  <!-- hook -->
+  <div id="h1" class="big" style="top:470px;font-size:96px">Sell any cloud product.</div>
+  <div id="h2" class="big" style="top:470px;font-size:96px">From vendor to <span class="dual">marketplace.<span class="o">marketplace.</span></span></div>
+  <div id="h3" class="big" style="top:482px;font-size:72px"><span class="muted">Five steps.</span> One workspace.</div>
+
+  <!-- device -->
+  <div id="device">
+    <div class="chrome"><span class="d"></span><span class="d"></span><span class="d"></span>
+      <div class="url"><span id="url1" class="abs" style="left:0;right:0">app.racknapeasy.com/pim</span><span id="url2" class="abs" style="left:0;right:0;opacity:0">marketplace · racknap easy</span></div>
+    </div>
+    <div id="screen">
+      <div class="hdr">
+        <img src="assets/logo.png" alt="">
+        <div class="crumb"><span>PIM&nbsp;&nbsp;›&nbsp;&nbsp;</span><span id="crumbA" style="color:var(--ink)">Vendor management</span><span id="crumbB" class="abs" style="left:58px;top:0;color:var(--ink);opacity:0;white-space:nowrap">Product catalog</span></div>
+        <div class="hsearch">Search anything…</div>
+        <div class="hbtn" style="left:942px">Quick links</div>
+        <div class="hbtn" style="left:1084px">All organizations</div>
+        <div class="avatar">AM</div><div class="uname">Alex Morgan<small>Distributor admin</small></div>
+      </div>
+      <div class="side">
+        <div class="ni" style="top:13px"><svg viewBox="0 0 18 18"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/><rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>Dashboard</div>
+        <div class="ni" style="top:60px"><svg viewBox="0 0 18 18"><circle cx="8" cy="6" r="4"/><path d="M1 17c1-4 4-5 7-5s6 1 7 5"/></svg>Accounts</div>
+        <div class="ni" style="top:107px"><svg viewBox="0 0 18 18"><path d="M9 1l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V4z"/></svg>Subscriptions</div>
+        <div class="ni" style="top:154px"><svg viewBox="0 0 18 18"><path d="M9 12V2M5 6l4-4 4 4M2 12v4h14v-4"/></svg>Imports &amp; Migration</div>
+        <div class="ni" style="top:201px"><svg viewBox="0 0 18 18"><path d="M3 15A7 7 0 1 1 15 6"/><path d="M9 9l6-6"/></svg>Marketing</div>
+        <div class="ni" style="top:248px"><svg viewBox="0 0 18 18"><rect x="3" y="1" width="12" height="16" rx="2"/><path d="M6 6h6M6 10h6"/></svg>Billing</div>
+        <div class="ni" style="top:295px"><svg viewBox="0 0 18 18"><path d="M9 16S1 11 1 6a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/></svg>Support</div>
+        <div class="ni" style="top:342px"><svg viewBox="0 0 18 18"><path d="M1 3h6l2 2h8v10H1z"/></svg>Quote Management</div>
+        <div class="ni act" style="top:389px"><svg viewBox="0 0 18 18"><path d="M9 1l8 4v8l-8 4-8-4V5zM1 5l8 4 8-4M9 9v8"/></svg>PIM</div>
+        <div class="vline"></div>
+        <div class="sub" style="top:446px">Product catalog<span id="onCat" class="on">Product catalog</span><span id="dotCat" class="dot"></span></div>
+        <div class="sub" style="top:481px">Vendor management<span id="onVen" class="on" style="opacity:1">Vendor management</span><span id="dotVen" class="dot" style="opacity:1"></span></div>
+        <div class="sub" style="top:516px">Integration hub</div>
+        <div class="sub" style="top:551px">Products &amp; listings</div>
+        <div class="sub" style="top:586px">Marketplace</div>
+        <div class="ni" style="top:631px"><svg viewBox="0 0 18 18"><path d="M2 1v16h15M6 13V9M10 13V5M14 13V8"/></svg>Reports</div>
+        <div class="ni" style="top:678px"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="9" r="7"/></svg>Settings</div>
+      </div>
+
+      <!-- ===== Vendors page ===== -->
+      <div id="pVen" class="page">
+        <div class="eyebrow">WORKSPACE</div>
+        <div class="h1">Vendors &amp; integrations</div>
+        <div class="btn" style="left:918px;top:38px"><svg viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M2 14h12"/></svg>Export</div>
+        <div id="bAddV" class="btn pri" style="left:1024px;top:38px;transform-origin:center"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Add vendor</div>
+        <div class="panel" style="left:32px;top:108px;width:1124px;height:760px">
+          <div class="tabs"><span style="color:#b44415;font-weight:600">All <span class="pill" style="background:var(--tint);color:#b44415" id="vCount">8</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Connected <span class="pill">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sync error <span class="pill">1</span></div>
+          <div class="abs" style="left:0;right:0;top:56px;height:1px;background:var(--line)"></div>
+          <div class="abs" style="left:0;right:0;top:56px;height:56px;background:#fafbfc"></div>
+          <div class="cb" style="left:20px;top:77px"></div>
+          <div class="th" style="left:80px;top:76px">Vendor</div><div class="th" style="left:262px;top:76px">Relationship</div><div class="th" style="left:428px;top:76px">Connection</div><div class="th" style="left:588px;top:76px">Last successful sync</div><div class="th" style="left:847px;top:76px">Owner</div><div class="th" style="left:1060px;top:76px">Actions</div>
+          <div class="abs" style="left:0;right:0;top:112px;bottom:0;overflow:hidden">
+            <div id="vRows" class="abs" style="left:0;right:0;top:0;height:700px"></div>
+            <div id="vNew" class="row" style="top:0;height:65px;opacity:0;background:#fff7f2">
+              <div class="abs" style="left:0;top:0;bottom:0;width:3px;background:var(--or)"></div>
+              <div class="cb" style="left:20px;top:25px"></div>
+              <div class="mono" style="left:80px;top:16px;background:var(--tint);color:#b44415">A</div>
+              <div class="cm" style="left:122px;top:15px">Adobe</div><div class="cs" style="left:122px;top:33px">VEN-08</div>
+              <div class="cell" style="left:262px;top:22px">Brand direct</div>
+              <div class="badge b-ok" style="left:428px;top:22px">Connected</div>
+              <div class="cell" style="left:588px;top:22px">Just now · 312 products</div>
+              <div class="av" style="left:847px;top:16px">AM</div><div class="cell" style="left:889px;top:22px">Alex Morgan</div>
+              <div class="kebab" style="left:1061px;top:15px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Catalog page ===== -->
+      <div id="pCat" class="page" style="opacity:0">
+        <div class="eyebrow">WORKSPACE</div>
+        <div class="h1">Product catalog</div>
+        <div class="btn" style="left:938px;top:38px"><svg viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M2 14h12"/></svg>Export</div>
+        <div class="btn pri" style="left:1043px;top:38px"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Add plan</div>
+        <div class="cs" style="left:32px;top:118px;font-size:12.5px">Offers · USD · United States · <b style="color:#b44415;font-weight:600">Vendor: Adobe</b></div>
+        <div class="btn" style="left:846px;top:106px;height:34px;line-height:32px;font-size:13px"><svg viewBox="0 0 16 16"><path d="M8 10V2M4 5l4-4 4 4M2 14h12"/></svg>Import CSV</div>
+        <div id="bPull" class="btn" style="left:972px;top:106px;height:34px;line-height:32px;font-size:13px;border-color:#f5bda6;color:#9b370d"><svg viewBox="0 0 16 16"><path d="M13 3v4H9M3 13V9h4M3.5 6.5A5 5 0 0 1 13 7M12.5 9.5A5 5 0 0 1 3 9"/></svg>Pull catalog</div>
+        <div class="btn" style="left:1088px;top:106px;height:34px;line-height:32px;font-size:13px">Vendors</div>
+
+        <!-- banner area -->
+        <div id="bnSync" class="panel" style="left:32px;top:156px;width:1124px;height:58px;opacity:0;border-color:#f5bda6;background:#fff7f4">
+          <div id="spSync" class="spin dk" style="left:20px;top:20px;border-color:rgba(238,96,36,.25);border-top-color:var(--or)"></div>
+          <div id="syncTxt1" class="cm" style="left:50px;top:19px">Pulling catalog from Adobe…</div>
+          <div id="syncTxt2" class="cm" style="left:50px;top:19px;opacity:0;color:var(--green)">Catalog synced: plans, SKUs and costs are up to date</div>
+          <div id="syncOk" class="abs" style="left:20px;top:19px;width:18px;height:18px;border-radius:50%;background:#2fb57f;opacity:0"></div>
+          <div class="track" style="left:560px;top:26px;width:420px;background:#f6dccf"><i id="syncBar"></i></div>
+          <div class="cm" style="left:1000px;top:19px"><span id="syncN" data-f="int">0</span> / 312 products</div>
+        </div>
+        <div id="bnSel" class="panel" style="left:32px;top:156px;width:1124px;height:58px;opacity:0;background:#fff;border-color:#f5bda6">
+          <div class="cm" style="left:22px;top:19px"><span id="selN" data-f="int">0</span> selected · <span id="selTxt1" style="font-weight:400;color:var(--muted)">choose the products you want to sell</span></div>
+          <div id="selTxt2" class="cm" style="left:120px;top:19px;font-weight:400;color:var(--muted);opacity:0">priced at 25% markup · ready to publish</div>
+          <div id="bSetPrice" class="btn pri" style="left:960px;top:9px;height:38px;transform-origin:center">Set your price <span style="font-weight:700">→</span></div>
+          <div id="bPublish" class="btn pri" style="left:870px;top:9px;height:38px;width:240px;justify-content:center;opacity:0;transform-origin:center"><span id="pubTxt1">Publish to marketplace</span><span id="pubTxt2" class="abs" style="left:0;right:0;text-align:center;opacity:0">Publishing…</span><span id="pubTxt3" class="abs" style="left:0;right:0;text-align:center;opacity:0;color:#fff">✓&nbsp; Published</span></div>
+          <div id="pubGreen" class="abs" style="left:870px;top:9px;width:240px;height:38px;border-radius:7px;background:#1f9d6c;opacity:0"></div>
+          <div id="pubTxt3b" class="cm" style="left:870px;top:19px;width:240px;text-align:center;color:#fff;opacity:0">✓&nbsp; Live on marketplace</div>
+          <div id="spPub" class="spin dk" style="left:900px;top:20px;opacity:0"></div>
+        </div>
+
+        <div class="panel" style="left:32px;top:232px;width:1124px;height:640px">
+          <div class="abs" style="left:0;right:0;top:0;height:46px;background:#fafbfc;border-bottom:1px solid var(--line)"></div>
+          <div class="cb" style="left:28px;top:15px"></div>
+          <div class="th" style="left:65px;top:15px">Product / vendor</div><div class="th" style="left:378px;top:15px">Category</div><div class="th" style="left:520px;top:15px">Plan ID</div><div class="th" style="left:660px;top:15px">Commitment</div><div class="th" style="left:776px;top:15px">Billing</div><div class="th" style="left:860px;top:15px;width:100px;text-align:right">Cost / license</div>
+          <div class="th" style="left:965px;top:15px;width:80px;text-align:right">Sell price</div><div class="th" style="left:1062px;top:15px">Status</div>
+          <div id="empty" class="abs" style="left:0;right:0;top:220px;text-align:center;color:var(--muted);font:500 15px Inter">
+            <div style="width:52px;height:52px;margin:0 auto 14px;border-radius:12px;background:#f1f2f4"></div>No Adobe products synced yet<br><span style="font-weight:400;font-size:13px">Pull the vendor catalog to import plans, SKUs and costs.</span></div>
+          <div id="cRows" class="abs" style="left:0;right:0;top:46px;bottom:0"></div>
+        </div>
+      </div>
+
+      <!-- ===== Vendor modal ===== -->
+      <div id="mBack1" class="backdrop" style="opacity:0"></div>
+      <div id="mVen" class="modal" style="left:350px;top:200px;width:740px;height:480px;opacity:0;transform-origin:center">
+        <div class="mhead"><h3>Create vendor</h3><p>All organizations · Distributor admin</p><span class="mx">✕</span></div>
+        <div class="seg" style="left:25px;width:340px"><i style="width:100%"></i></div>
+        <div class="seg" style="left:375px;width:340px"><i id="seg2"></i></div>
+        <div id="v1" class="abs" style="left:0;top:0;right:0;bottom:0">
+          <div class="estep">STEP 1 OF 2 · VENDOR DETAILS</div>
+          <div class="lbl" style="left:25px;top:156px">Vendor name *</div>
+          <div class="input" style="left:25px;top:180px;width:335px"><span id="tName"></span><span class="ring" id="ring1"></span></div>
+          <div class="lbl" style="left:380px;top:156px">Relationship</div>
+          <div class="input" style="left:380px;top:180px;width:335px">Brand direct<span style="position:absolute;right:14px">⌄</span></div>
+          <div class="lbl" style="left:25px;top:240px">Configuration owner</div>
+          <div class="input" style="left:25px;top:264px;width:335px">Alex Morgan</div>
+          <div class="lbl" style="left:380px;top:240px">Market</div>
+          <div class="input" style="left:380px;top:264px;width:335px">United States · USD<span style="position:absolute;right:14px">⌄</span></div>
+        </div>
+        <div id="v2" class="abs" style="left:0;top:0;right:0;bottom:0;opacity:0">
+          <div class="estep">STEP 2 OF 2 · CONNECT CATALOG API</div>
+          <div class="lbl" style="left:25px;top:156px">Connector</div>
+          <div class="input" style="left:25px;top:180px;width:335px">Adobe partner API<span style="position:absolute;right:14px">⌄</span></div>
+          <div class="lbl" style="left:380px;top:156px">Partner ID *</div>
+          <div class="input" style="left:380px;top:180px;width:335px"><span id="tPid"></span><span class="ring" id="ring2"></span></div>
+          <div class="lbl" style="left:25px;top:240px">API key *</div>
+          <div class="input" style="left:25px;top:264px;width:335px;letter-spacing:.12em"><span id="tKey"></span><span class="ring" id="ring3"></span></div>
+          <div id="bConn" class="btn" style="left:380px;top:266px;height:40px;width:200px;justify-content:center;border-color:var(--or);color:#9b370d;transform-origin:center"><span id="connTxt">Connect &amp; verify</span></div>
+          <div id="spConn" class="spin" style="left:398px;top:278px;opacity:0;border-color:rgba(238,96,36,.25);border-top-color:var(--or)"></div>
+          <div id="connOk" class="abs" style="left:25px;top:330px;width:690px;height:46px;border-radius:8px;background:#e6f4ee;color:var(--green);font:500 14px/46px Inter;padding-left:16px;opacity:0">✓&nbsp; Connected · Adobe catalog API verified · 312 products available</div>
+        </div>
+        <div class="mfoot">
+          <div class="btn" style="left:25px;top:15px">Save draft</div>
+          <div class="btn" style="left:518px;top:15px">Cancel</div>
+          <div id="bCont" class="btn pri" style="left:600px;top:15px;width:115px;justify-content:center;transform-origin:center"><span id="contTxt">→ Continue</span><span id="finTxt" class="abs" style="left:0;right:0;text-align:center;opacity:0">✓ Finish</span></div>
+        </div>
+      </div>
+
+      <!-- ===== Pricing modal ===== -->
+      <div id="mBack2" class="backdrop" style="opacity:0"></div>
+      <div id="mPrice" class="modal" style="left:300px;top:150px;width:840px;height:600px;opacity:0;transform-origin:center">
+        <div class="mhead"><h3>Set your price</h3><p>3 Adobe products · United States · USD · monthly per license</p><span class="mx">✕</span></div>
+        <div class="lbl" style="left:28px;top:112px">Pricing rule</div>
+        <div class="abs" style="left:28px;top:138px;width:300px;height:40px;border-radius:8px;background:#f1f2f4">
+          <div class="abs" style="left:3px;top:3px;width:147px;height:34px;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);font:600 13px/34px Inter;text-align:center">Markup on cost</div>
+          <div class="abs" style="left:150px;top:3px;width:147px;height:34px;font:500 13px/34px Inter;text-align:center;color:var(--muted)">Fixed price</div>
+        </div>
+        <div class="lbl" style="left:360px;top:112px">Markup</div>
+        <div class="input" style="left:360px;top:137px;width:110px;font-weight:600"><span id="mk" data-f="int">0</span> %</div>
+        <div class="track" style="left:500px;top:155px;width:300px"><i id="mkBar"></i></div>
+        <div id="knob" class="knob" style="left:500px;top:155px"></div>
+        <div class="cs" style="left:500px;top:172px">0%</div><div class="cs" style="left:780px;top:172px">50%</div>
+        <div class="abs" style="left:28px;right:28px;top:208px;height:42px;background:#fafbfc;border:1px solid var(--line);border-radius:8px 8px 0 0"></div>
+        <div class="th" style="left:46px;top:221px">Product</div><div class="th" style="left:420px;top:221px;width:90px;text-align:right">Cost</div><div class="th" style="left:540px;top:221px;width:110px;text-align:right">Sell price</div><div class="th" style="left:680px;top:221px;width:110px;text-align:right">Margin</div>
+        <div id="pRows"></div>
+        <div class="abs" style="left:28px;right:28px;top:430px;height:64px;border-radius:10px;background:#fff7f4;border:1px solid #f5bda6"></div>
+        <div class="cm" style="left:46px;top:452px;font-weight:500;color:#4a5465">Gross margin on selected products</div>
+        <div class="cm" style="left:580px;top:446px;width:210px;text-align:right;font:700 24px Inter;color:#b44415"><span id="gm" data-f="pct1">0.0%</span></div>
+        <div class="mfoot"><div class="btn" style="left:28px;top:15px">Preview listing</div><div class="btn" style="left:582px;top:15px">Cancel</div><div id="bApply" class="btn pri" style="left:666px;top:15px;width:146px;justify-content:center;transform-origin:center">Apply pricing</div></div>
+      </div>
+
+      <!-- ===== Storefront ===== -->
+      <div id="store" style="opacity:0">
+        <div class="abs" style="left:0;right:0;top:0;height:76px;background:#fff;border-bottom:1px solid var(--line)">
+          <img src="assets/logo.png" alt="" style="position:absolute;left:40px;top:12px;height:52px">
+          <div class="abs" style="left:230px;top:28px;font:600 15px Inter;color:#9b370d">Marketplace</div>
+          <div class="abs" style="left:460px;top:18px;width:520px;height:40px;border-radius:20px;background:#f3f4f6;font:14px/40px Inter;color:#8a919c;padding-left:22px">Search products and vendors…</div>
+          <div class="abs" style="left:1140px;top:28px;font:500 14px Inter">Categories</div>
+          <div class="abs" style="left:1250px;top:28px;font:500 14px Inter">Cart</div>
+          <div class="avatar" style="left:1350px;top:22px">NW</div>
+        </div>
+        <div id="hero" class="abs" style="left:40px;right:40px;top:100px;height:170px;border-radius:18px;background:linear-gradient(110deg,#fff0ea,#ffe0d2 60%,#ffd2bd)">
+          <div class="abs" style="left:36px;top:34px;font:700 12px Inter;letter-spacing:.16em;color:#b44415">NEW FROM ADOBE</div>
+          <div class="abs" style="left:36px;top:58px;font:700 34px Inter;letter-spacing:-.02em">Creative and document tools, ready to deploy</div>
+          <div class="abs" style="left:36px;top:110px;font:400 16px Inter;color:#4a5465">Licensed per user, billed monthly, managed from one account.</div>
+        </div>
+        <div class="abs" style="left:40px;top:296px;font:500 14px Inter;display:flex;gap:10px">
+          <span style="padding:8px 16px;border-radius:18px;border:1px solid var(--line);background:#fff">All</span>
+          <span style="padding:8px 16px;border-radius:18px;border:1px solid var(--line);background:#fff">Productivity</span>
+          <span style="padding:8px 16px;border-radius:18px;background:var(--ink);color:#fff">Creative &amp; documents</span>
+          <span style="padding:8px 16px;border-radius:18px;border:1px solid var(--line);background:#fff">Security</span>
+          <span style="padding:8px 16px;border-radius:18px;border:1px solid var(--line);background:#fff">Storage</span>
+        </div>
+        <div id="cards"></div>
+      </div>
+
+      <div id="toast1" class="toast" style="opacity:0">Adobe onboarded and connected</div>
+      <div id="toast2" class="toast" style="opacity:0">3 products are live on your marketplace</div>
+
+      <div id="ripples"></div>
+      <div id="cursor"><svg viewBox="0 0 30 30"><path d="M4 2l20 11-9 2-4 9z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div id="shade"></div>
+
+  <!-- step captions -->
+  <div id="c1" class="cap"><div class="num">STEP 01</div><h2>Onboard a <em>vendor</em></h2><p>Add the vendor, connect its catalog API and verify the credentials in one guided flow.</p></div>
+  <div id="c2" class="cap"><div class="num">STEP 02</div><h2>Pull their <em>catalog</em></h2><p>Every plan, SKU and cost is synced straight from the vendor. No spreadsheets.</p></div>
+  <div id="c3" class="cap"><div class="num">STEP 03</div><h2>Choose what <em>to sell</em></h2><p>Pick only the products your customers need.</p></div>
+  <div id="c4" class="cap"><div class="num">STEP 04</div><h2>Set your <em>price</em></h2><p>Apply one markup rule. Sell prices and margins update instantly.</p></div>
+  <div id="c5" class="cap"><div class="num">STEP 05</div><h2>Publish to the <em>marketplace</em></h2><p>One click and your customers can buy.</p></div>
+  <div id="stepper">
+    <div class="st"><div class="bar"><i id="sb1"></i></div><div class="lab">Onboard<b id="sl1">Onboard</b></div></div>
+    <div class="st"><div class="bar"><i id="sb2"></i></div><div class="lab">Sync<b id="sl2">Sync</b></div></div>
+    <div class="st"><div class="bar"><i id="sb3"></i></div><div class="lab">Choose<b id="sl3">Choose</b></div></div>
+    <div class="st"><div class="bar"><i id="sb4"></i></div><div class="lab">Price<b id="sl4">Price</b></div></div>
+    <div class="st"><div class="bar"><i id="sb5"></i></div><div class="lab">Publish<b id="sl5">Publish</b></div></div>
+  </div>
+
+  <!-- outro -->
+  <div id="o1" class="big" style="top:470px;font-size:84px">
+    <span class="w" id="ow1">Onboard.</span> <span class="w" id="ow2">Sync.</span> <span class="w" id="ow3">Choose.</span> <span class="w" id="ow4">Price.</span> <span class="w dual" id="ow5">Publish.<span class="o" id="ow5o">Publish.</span></span>
+  </div>
+  <img id="logoW" src="assets/logo-white.png" alt="Racknap Easy">
+  <div id="tag" class="big" style="top:620px;font-size:30px;font-weight:400;color:#b9bcc2;font-family:Inter">Your cloud marketplace, live in minutes.</div>
+  <div id="cta" class="cta">Book a demo</div>
+
+  <div id="black"></div>
+</div>
+
+<div id="ui"><button id="pp">Pause</button><button id="rs">Restart</button><input id="sc" type="range" min="0" max="1000" value="0"><span id="tm">0.0s</span></div>
+
+<script>
+/* =========================================================
+   Data-driven rows
+   ========================================================= */
+const VEN=[['Microsoft','VEN-00','Connected'],['Google','VEN-01','Connected'],['Acronis','VEN-02','Connected'],['Amazon','VEN-03','Sync error'],['Wasabi','VEN-04','Connected'],['Akamai','VEN-05','Connected'],['Oracle','VEN-06','Connected'],['Meta','VEN-07','Connected'],['Cisco','VEN-09','Connected'],['Dropbox','VEN-10','Connected']];
+document.getElementById('vRows').innerHTML=VEN.map((v,i)=>`<div class="row" style="top:${i*65}px;height:65px">
+ <div class="cb" style="left:20px;top:25px"></div><div class="mono" style="left:80px;top:16px">${v[0][0]}</div>
+ <div class="cm" style="left:122px;top:15px">${v[0]}</div><div class="cs" style="left:122px;top:33px">${v[1]}</div>
+ <div class="cell" style="left:262px;top:22px">Brand direct</div>
+ <div class="badge ${v[2]==='Connected'?'b-ok':'b-err'}" style="left:428px;top:22px">${v[2]}</div>
+ <div class="cell" style="left:588px;top:22px">11/17/2026 · 9:30 AM ET</div>
+ <div class="av" style="left:847px;top:16px">AM</div><div class="cell" style="left:889px;top:22px">Alex Morgan</div>
+ <div class="kebab" style="left:1061px;top:15px"></div></div>`).join('');
+
+const PROD=[['Acrobat Pro for teams','AP','Document Cloud','65322651CA',19.99],['Creative Cloud All Apps for teams','CC','Creative','65322650CA',59.99],['Photoshop for teams','PS','Creative','65322648CA',35.99],['Illustrator for teams','AI','Creative','65322647CA',35.99],['Premiere Pro for teams','PR','Video','65322649CA',35.99],['Acrobat Standard for teams','AS','Document Cloud','65322652CA',14.99],['Adobe Express for teams','EX','Creative','65322653CA',7.99],['Adobe Stock for teams','ST','Assets','65322654CA',29.99]];
+const RH=62;
+document.getElementById('cRows').innerHTML=PROD.map((p,i)=>`<div class="row" id="cr${i}" style="top:${i*RH}px;height:${RH}px;opacity:0">
+ <div id="crh${i}" class="abs" style="inset:0;background:#fff7f2;opacity:0"></div>
+ <div class="cb" style="left:28px;top:23px"><i id="ck${i}"><svg viewBox="0 0 13 13"><path d="M2.5 6.5l3 3 5-6"/></svg></i></div>
+ <div class="mono" style="left:65px;top:14px">${p[1]}</div>
+ <div class="cm" style="left:107px;top:13px">${p[0]}</div><div class="cs" style="left:107px;top:32px">Adobe</div>
+ <div class="cell" style="left:378px;top:20px">${p[2]}</div><div class="cell" style="left:520px;top:20px">${p[3]}</div>
+ <div class="cell" style="left:660px;top:20px">12 months</div><div class="cell" style="left:776px;top:20px">Monthly</div>
+ <div class="cell" style="left:860px;top:20px;width:100px;text-align:right">$${p[4].toFixed(2)}</div>
+ <div class="cell" style="left:965px;top:20px;width:80px;text-align:right;color:#9aa1ab">—</div>
+ <div id="sp${i}" class="cell" style="left:965px;top:20px;width:80px;text-align:right;color:#b44415;font-weight:600;opacity:0;background:#fff7f2">$${(Math.round(p[4]*125)/100).toFixed(2)}</div>
+ <div class="badge b-err" style="left:1062px;top:20px">Draft</div>
+ <div id="lv${i}" class="badge b-live" style="left:1062px;top:20px;opacity:0">Live</div></div>`).join('');
+
+const SEL=[0,1,2];
+document.getElementById('pRows').innerHTML=SEL.map((k,j)=>{const p=PROD[k],y=250+j*58;return `<div class="abs" style="left:28px;right:28px;top:${y}px;height:58px;border:1px solid var(--line);border-top:0"></div>
+ <div class="mono" style="left:46px;top:${y+12}px">${p[1]}</div><div class="cm" style="left:90px;top:${y+19}px">${p[0]}</div>
+ <div class="cell" style="left:420px;top:${y+19}px;width:90px;text-align:right">$${p[4].toFixed(2)}</div>
+ <div class="cell" style="left:540px;top:${y+19}px;width:110px;text-align:right;font-weight:600;color:#b44415"><span id="ps${j}" data-f="money">$${p[4].toFixed(2)}</span></div>
+ <div class="cell" style="left:680px;top:${y+19}px;width:110px;text-align:right"><span id="pm${j}" data-f="money">$0.00</span></div>`}).join('');
+
+const TILE=['#c8321e','#d4421f','#1d4f91'];
+const DESC=['Create, edit, sign and share PDFs across desktop, web and mobile.','20+ creative apps for design, photo, video and the web, plus cloud storage.','Edit images, create graphics and composite photos with AI-assisted tools.'];
+document.getElementById('cards').innerHTML=SEL.map((k,j)=>{const p=PROD[k];return `<div class="card" id="cd${j}" style="left:${40+j*450}px;top:356px;opacity:0">
+ <div class="tile" style="background:${TILE[j]}">${p[1]}</div><span class="new">New</span>
+ <h4>${p[0]}</h4><div class="vend">Adobe · ${p[2]}</div><div class="desc">${DESC[j]}</div>
+ <div class="price">$${(Math.round(p[4]*125)/100).toFixed(2)}</div><div class="per">per user / month · 12-month term</div>
+ <div class="add" id="add${j}">Add to cart</div></div>`}).join('');
+
+/* =========================================================
+   Timeline engine (stateless: render(t) can seek anywhere)
+   ========================================================= */
+const TW=[];const DEF={opacity:1,x:0,y:0,s:1,sx:1,rx:0,ry:0,rz:0,blur:0,w:0,ls:0,type:'',num:0,cx:960,cy:540,ux:720,uy:470,S:1,left:0,top:0};
+const EZ={lin:p=>p,out:p=>1-Math.pow(1-p,4),in:p=>p*p*p,inout:p=>p<.5?8*p*p*p*p:1-Math.pow(-2*p+2,4)/2,
+  back:p=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},soft:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2};
+const Q=s=>typeof s==='string'?[...document.querySelectorAll(s)]:[s];
+function tw(sel,s,d,props,e){Q(sel).forEach(el=>{for(const k in props){const v=props[k];TW.push(Array.isArray(v)?{el,k,from:v[0],to:v[1],s,d,e:e||'out'}:{el,k,to:v,s,d,e:e||'out'})}})}
+const set=(sel,s,props)=>tw(sel,s,0,props,'lin');
+let G=null;
+function build(){const m=new Map();TW.forEach((w,i)=>{w.i=i;let a=m.get(w.el);if(!a)m.set(w.el,a={});(a[w.k]||(a[w.k]=[])).push(w)});
+  for(const [,a] of m)for(const k in a)a[k].sort((p,q)=>p.s-q.s||p.i-q.i);G=m}
+function lerp(a,b,p,k){if(k==='type'){a=a||'';if(b.startsWith(a))return b.slice(0,a.length+Math.floor((b.length-a.length)*p+1e-6));return p<1?a:b}return a+(b-a)*p}
+function val(g,t){const k=g[0].k;if(t<g[0].s)return g[0].from!==undefined?g[0].from:DEF[k];let cur=DEF[k];
+  for(const w of g){if(w.s>t)break;const f=w.from!==undefined?w.from:cur;const p=w.d<=0?1:Math.min(1,(t-w.s)/w.d);cur=lerp(f,w.to,EZ[w.e](p),k)}return cur}
+function fmt(el,n){const f=el.dataset.f;if(f==='money')return '$'+n.toFixed(2);if(f==='pct1')return n.toFixed(1)+'%';return Math.round(n).toLocaleString('en-US')}
+function render(t){for(const [el,a] of G){const v={};for(const k in a)v[k]=val(a[k],t);const st=el.style;
+  if('cx' in v)st.transform=`translate(${v.cx}px,${v.cy}px) rotateX(${v.rx||0}deg) rotateY(${v.ry||0}deg) scale(${v.S}) translate(${-v.ux}px,${-v.uy}px)`;
+  else if('x' in v||'y' in v||'s' in v||'sx' in v||'rx' in v||'ry' in v||'rz' in v)st.transform=`translate(${v.x||0}px,${v.y||0}px) rotateX(${v.rx||0}deg) rotateY(${v.ry||0}deg) rotate(${v.rz||0}deg) scale(${v.s??1}) scaleX(${v.sx??1})`;
+  if('opacity' in v){st.opacity=v.opacity;st.visibility=v.opacity<=.002?'hidden':'visible'}
+  if('blur' in v)st.filter=v.blur>.05?`blur(${v.blur.toFixed(2)}px)`:'none';
+  if('w' in v)st.width=v.w+'%';
+  if('ls' in v)st.letterSpacing=v.ls+'em';
+  if('left' in v)st.left=v.left+'px';
+  if('type' in v&&el.textContent!==v.type)el.textContent=v.type;
+  if('num' in v)el.textContent=fmt(el,v.num);}}
+
+/* ---------- helpers ---------- */
+const SY=40; // screen offset inside device
+let CAM={S:.8,ux:720,uy:470,cx:960,cy:545,rx:0,ry:0};
+function cam(t,d,to,e){const f={...CAM},n={...CAM,...to};const p={};for(const k in n)p[k]=[f[k],n[k]];tw('#device',t,d,p,e||'inout');CAM=n}
+let C={x:1180,y:620};
+function mv(t,d,x,y,e){tw('#cursor',t,d,{x:[C.x,x],y:[C.y,y]},e||'inout');C={x,y}}
+let RIP=0;
+function click(t,btn){tw('#cursor',t,.07,{s:[1,.8]});tw('#cursor',t+.07,.2,{s:[.8,1]});
+  const r=document.createElement('div');r.className='ripple';r.style.left=(C.x-30)+'px';r.style.top=(C.y-30)+'px';document.getElementById('ripples').appendChild(r);
+  set(r,0,{opacity:0,s:.2});tw(r,t,.55,{opacity:[.9,0],s:[.2,1.6]});
+  if(btn){tw(btn,t,.07,{s:[1,.94]});tw(btn,t+.07,.22,{s:[.94,1]})}}
+function typeIn(sel,t,d,str){tw(sel,t,d,{type:['',str]},'lin')}
+function blurIn(sel,t,d=.7,o={}){tw(sel,t,d,{opacity:[0,1],blur:[o.b??28,0],s:[o.s??1.12,1],ls:[o.ls??.18,0],y:[o.y??0,0]})}
+function smearOut(sel,t,d=.35){tw(sel,t,d,{opacity:[1,0],blur:[0,22],sx:[1,1.35],x:[0,80]},'in')}
+function fadeOut(sel,t,d=.3){tw(sel,t,d,{opacity:[1,0]},'soft')}
+function fadeIn(sel,t,d=.3){tw(sel,t,d,{opacity:[0,1]},'soft')}
+function capIn(n,t){const c='#c'+n;tw(c,t,.8,{opacity:[0,1],blur:[18,0],x:[-40,0]});
+  tw(c+' .num',t,.6,{opacity:[0,1],y:[14,0]});tw(c+' p',t+.25,.7,{opacity:[0,1],y:[18,0]});
+  tw('#sb'+n,t,.6,{w:[0,100]});tw('#sl'+n,t,.4,{opacity:[0,1]});if(n>1)tw('#sl'+(n-1),t,.4,{opacity:[1,0]})}
+function capOut(n,t){tw('#c'+n,t,.35,{opacity:[1,0],blur:[0,14],x:[0,-30]},'in')}
+
+/* =========================================================
+   TIMELINE  (seconds)
+   ========================================================= */
+// initial states
+set('#black',0,{opacity:0});
+['#h1','#h2','#h3','#o1','#logoW','#tag','#cta','#shade','#stepper','#cursor','#toast1','#toast2'].forEach(s=>set(s,0,{opacity:0}));
+for(let i=1;i<=5;i++){set('#c'+i,0,{opacity:0});set('#sl'+i,0,{opacity:0});set('#sb'+i,0,{w:0})}
+['#ow1','#ow2','#ow3','#ow4','#ow5'].forEach(s=>set(s,0,{opacity:0}));
+set('#device',0,{opacity:0});
+tw('#glowA',0,46,{x:[0,240],y:[0,-120]},'lin');tw('#glowB',0,46,{x:[0,-260],y:[0,140]},'lin');
+tw('#grid',0,46,{s:[1,1.12]},'lin');
+
+// ---- HOOK 0 - 5.2
+blurIn('#h1',.2,.8,{b:40,s:1.5,ls:.05});smearOut('#h1',1.75);
+blurIn('#h2',2.05,.75,{b:34,s:1.18});tw('#h2 .o',2.95,.45,{opacity:[0,1]},'soft');smearOut('#h2',3.75);
+blurIn('#h3',4.05,.7,{b:30,s:1.1});tw('#h3',5.0,.4,{opacity:[1,0],blur:[0,20],s:[1,.92]},'in');
+
+// ---- DEVICE REVEAL 5.2 - 7.4
+CAM={S:1.9,ux:1100,uy:300,cx:1500,cy:420,rx:18,ry:-38};
+cam(0,0,{});
+tw('#device',5.2,.5,{opacity:[0,1]},'soft');tw('#device',5.2,1.1,{blur:[18,0]},'out');
+cam(5.2,1.6,{S:.8,ux:720,uy:470,cx:960,cy:545,rx:0,ry:0},'out');
+cam(6.9,.9,{S:.74,cx:1250,cy:560,rx:2,ry:-7});
+fadeIn('#shade',6.9,.7);fadeIn('#stepper',7.1,.6);
+
+// ---- STEP 1  Onboard a vendor  7.2 - 15.4
+capIn(1,7.2);
+set('#cursor',0,{x:C.x,y:C.y});fadeIn('#cursor',7.6,.25);
+mv(7.7,.75,1340,38+66+19);click(8.5,'#bAddV');
+fadeIn('#mBack1',8.6,.3);tw('#mVen',8.6,.4,{opacity:[0,1],s:[.95,1],y:[16,0]});
+cam(8.6,.9,{S:.9,ux:740,uy:450+SY});
+mv(8.9,.55,520,200+180+21);click(9.5);fadeIn('#ring1',9.5,.15);typeIn('#tName',9.65,.55,'Adobe');
+mv(10.4,.55,1000,200+480-34);click(11.0,'#bCont');fadeOut('#ring1',11.0,.1);
+tw('#seg2',11.1,.5,{w:[0,100]});fadeOut('#v1',11.1,.2);tw('#v2',11.25,.35,{opacity:[0,1],x:[24,0]});
+fadeIn('#finTxt',11.15,.2);fadeOut('#contTxt',11.1,.15);
+mv(11.3,.45,880,200+180+21);click(11.8);fadeIn('#ring2',11.8,.15);typeIn('#tPid',11.9,.5,'RNE-40918');fadeOut('#ring2',12.45,.1);
+mv(12.45,.4,520,200+264+21);click(12.9);fadeIn('#ring3',12.9,.15);typeIn('#tKey',13.0,.5,'••••••••••••••••');fadeOut('#ring3',13.55,.1);
+mv(13.5,.4,810,200+266+20);click(13.95,'#bConn');
+tw('#connTxt',14.0,.15,{opacity:[1,0]});fadeIn('#spConn',14.0,.1);tw('#spConn',14.0,.9,{rz:[0,540]},'lin');fadeOut('#spConn',14.85,.1);
+tw('#connTxt',14.85,.01,{type:['Connect & verify','✓ Verified']});tw('#connTxt',14.9,.2,{opacity:[0,1]});
+tw('#connOk',14.9,.35,{opacity:[0,1],y:[8,0]});
+mv(15.2,.45,1008,200+480-34);click(15.7,'#bCont');
+tw('#mVen',15.8,.3,{opacity:[1,0],s:[1,.96]},'in');fadeOut('#mBack1',15.85,.3);
+cam(15.8,.8,{S:.78,ux:720,uy:440+SY});
+tw('#vRows',16.05,.45,{y:[0,65]});tw('#vNew',16.2,.4,{opacity:[0,1],x:[-30,0]});
+tw('#vCount',16.2,.01,{type:['8','9']});
+tw('#toast1',16.3,.35,{opacity:[0,1],y:[20,0]});tw('#toast1',17.6,.3,{opacity:[1,0]},'soft');
+
+// ---- STEP 2  Pull their catalog  17.4 - 23.4
+capOut(1,17.3);capIn(2,17.6);
+mv(17.5,.7,140,66+446+8);click(18.25);
+fadeIn('#onCat',18.3,.15);fadeIn('#dotCat',18.3,.15);fadeOut('#onVen',18.3,.15);fadeOut('#dotVen',18.3,.15);
+fadeOut('#crumbA',18.3,.15);fadeIn('#crumbB',18.3,.15);
+fadeOut('#pVen',18.3,.25);tw('#pCat',18.35,.35,{opacity:[0,1],y:[10,0]});
+mv(18.75,.6,252+972+64,66+106+17);click(19.4,'#bPull');
+tw('#bnSync',19.5,.35,{opacity:[0,1],y:[-8,0]});tw('#spSync',19.5,2.6,{rz:[0,1300]},'lin');
+tw('#syncBar',19.55,2.5,{w:[0,100]},'soft');tw('#syncN',19.55,2.5,{num:[0,312]},'soft');
+cam(19.5,3.0,{S:.86,ux:760,uy:500+SY},'soft');
+fadeOut('#empty',19.8,.25);
+PROD.forEach((p,i)=>tw('#cr'+i,19.9+i*.2,.45,{opacity:[0,1],y:[18,0]}));
+fadeOut('#spSync',22.05,.1);fadeIn('#syncOk',22.05,.2);tw('#syncOk',22.05,.35,{s:[.4,1]},'back');fadeOut('#syncTxt1',22.05,.15);fadeIn('#syncTxt2',22.1,.25);
+mv(19.7,1.0,1000,560,'soft');
+
+// ---- STEP 3  Choose products  23.2 - 27.6
+capOut(2,23.1);capIn(3,23.4);
+cam(23.3,.9,{S:1.05,ux:560,uy:66+232+46+120+SY});
+const rowY=i=>66+232+46+i*RH+31;
+fadeOut('#bnSync',23.3,.25);tw('#bnSel',23.45,.35,{opacity:[0,1],y:[-8,0]});
+mv(23.4,.6,252+32+35,rowY(0));
+SEL.forEach((k,j)=>{const t=24.1+j*.55;if(j)mv(t-.4,.35,252+32+35,rowY(k));click(t);
+  tw('#ck'+k,t+.02,.25,{opacity:[0,1],s:[.5,1]},'back');fadeIn('#crh'+k,t+.02,.25);tw('#selN',t+.02,.01,{num:[j,j+1]},'lin')});
+fadeOut('#selTxt1',24.12,.2);
+cam(25.6,.9,{S:.95,ux:1000,uy:66+180+SY});
+mv(25.7,.8,252+32+960+70,66+156+29);click(26.6,'#bSetPrice');
+
+// ---- STEP 4  Set your price  26.6 - 31.8
+capOut(3,26.5);capIn(4,26.8);
+fadeIn('#mBack2',26.7,.3);tw('#mPrice',26.7,.4,{opacity:[0,1],s:[.95,1],y:[16,0]});
+cam(26.7,.9,{S:.92,ux:720,uy:430+SY});
+mv(27.2,.6,300+500,150+155);
+// drag 0 -> 25%
+tw('#cursor',27.9,.08,{s:[1,.85]});
+const D0=28.0,DD=1.6;
+tw('#knob',D0,DD,{x:[0,150]},'inout');tw('#mkBar',D0,DD,{w:[0,50]},'inout');tw('#cursor',D0,DD,{x:[800,950]},'inout');C={x:950,y:C.y};
+tw('#mk',D0,DD,{num:[0,25]},'inout');tw('#gm',D0,DD,{num:[0,20]},'inout');
+SEL.forEach((k,j)=>{const c=PROD[k][4],sp=Math.round(c*125)/100;tw('#ps'+j,D0,DD,{num:[c,sp]},'inout');tw('#pm'+j,D0,DD,{num:[0,sp-c]},'inout')});
+tw('#cursor',D0+DD,.15,{s:[.85,1]});
+mv(30.0,.6,300+666+73,150+600-34);click(30.65,'#bApply');
+tw('#mPrice',30.75,.3,{opacity:[1,0],s:[1,.96]},'in');fadeOut('#mBack2',30.8,.3);
+cam(30.8,.9,{S:.95,ux:1000,uy:66+300+SY});
+SEL.forEach((k,j)=>tw('#sp'+k,31.0+j*.12,.35,{opacity:[0,1],y:[6,0]}));
+fadeOut('#bSetPrice',31.1,.2);tw('#bPublish',31.2,.35,{opacity:[0,1],s:[.9,1]},'back');fadeIn('#selTxt2',31.2,.3);
+
+// ---- STEP 5  Publish  31.8 - 38.6
+capOut(4,31.7);capIn(5,32.0);
+cam(31.9,.9,{S:1.02,ux:1050,uy:66+250+SY});
+mv(31.9,.8,252+32+870+120,66+156+29);click(32.85,'#bPublish');
+fadeOut('#pubTxt1',32.9,.12);fadeIn('#pubTxt2',32.9,.15);fadeIn('#spPub',32.9,.1);tw('#spPub',32.9,1.0,{rz:[0,600]},'lin');
+fadeOut('#spPub',33.85,.1);fadeOut('#pubTxt2',33.85,.1);fadeIn('#pubGreen',33.85,.2);tw('#pubTxt3b',33.9,.3,{opacity:[0,1],s:[.8,1]},'back');
+SEL.forEach((k,j)=>tw('#lv'+k,34.0+j*.12,.35,{opacity:[0,1],s:[.5,1]},'back'));
+tw('#toast2',34.2,.35,{opacity:[0,1],y:[20,0]});
+fadeOut('#cursor',34.6,.3);
+// to storefront
+cam(35.0,1.0,{S:.8,ux:720,uy:470,cx:1250,cy:560,rx:2,ry:-7});
+fadeIn('#store',35.5,.45);fadeOut('#toast2',35.4,.2);fadeOut('#url1',35.5,.3);fadeIn('#url2',35.5,.3);
+tw('#hero',35.6,.6,{opacity:[0,1],y:[20,0]});
+SEL.forEach((k,j)=>tw('#cd'+j,35.9+j*.15,.6,{opacity:[0,1],y:[40,0],s:[.96,1]}));
+cam(36.4,2.6,{S:.9,ux:720,uy:600+SY,rx:4,ry:-10},'soft');
+
+// ---- OUTRO 39 - 46
+capOut(5,38.8);fadeOut('#stepper',38.8,.3);fadeOut('#shade',38.9,.4);
+tw('#device',38.9,.6,{opacity:[1,0],blur:[0,24]},'in');cam(38.9,.7,{S:.55,cx:1300,cy:600,ry:-25},'in');
+set('#o1',0,{opacity:0});set('#o1',39.4,{opacity:1});
+['#ow1','#ow2','#ow3','#ow4','#ow5'].forEach((s,i)=>tw(s,39.5+i*.28,.55,{opacity:[0,1],blur:[22,0],y:[30,0]}));
+tw('#ow5o',41.0,.4,{opacity:[0,1]},'soft');
+tw('#o1',42.0,.35,{opacity:[1,0],blur:[0,20],s:[1,1.08]},'in');
+tw('#logoW',42.4,.8,{opacity:[0,1],blur:[30,0],s:[1.25,1]});
+blurIn('#tag',43.0,.7,{b:16,s:1.04,ls:.08});
+tw('#cta',43.4,.5,{opacity:[0,1],y:[16,0],s:[.9,1]},'back');
+tw('#black',45.4,.6,{opacity:[0,1]},'soft');
+
+const DURATION=46;
+build();
+
+/* =========================================================
+   Player: fit to window, play / pause / scrub.
+   ?t=12.5 opens paused at that second.  ?render=1 hides UI.
+   ========================================================= */
+const stage=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+const qs=new URLSearchParams(location.search);
+let T0=0,playing=true,tNow=0,last=performance.now();
+const sc=document.getElementById('sc'),tm=document.getElementById('tm'),pp=document.getElementById('pp');
+function show(t){tNow=t;render(t);sc.value=Math.round(t/DURATION*1000);tm.textContent=t.toFixed(1)+'s'}
+function loop(now){if(playing){tNow+=(now-last)/1000;if(tNow>DURATION)tNow=0;show(tNow)}last=now;requestAnimationFrame(loop)}
+pp.onclick=()=>{playing=!playing;pp.textContent=playing?'Pause':'Play'};
+document.getElementById('rs').onclick=()=>{show(0);playing=true;pp.textContent='Pause'};
+sc.oninput=()=>{playing=false;pp.textContent='Play';show(sc.value/1000*DURATION)};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pp.click()}});
+if(qs.has('render')){document.getElementById('ui').style.display='none';playing=false;stage.style.transform='none';removeEventListener('resize',fit)}
+if(qs.has('t')){playing=false;pp.textContent='Play'}
+show(qs.has('t')?+qs.get('t'):0);
+if(!qs.has('render'))requestAnimationFrame(loop);
+window.render=render;window.DURATION=DURATION;
+</script>
+</body>
+</html>
