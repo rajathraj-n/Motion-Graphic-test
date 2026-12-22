@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Logo animation -> invoices demo -> logo animation + music, 90 s. Usage: bash compose-invoices.sh <height> <res label>
+# Logo animation -> invoices demo -> logo animation + music, 90 s. Usage: bash compose-invoices.sh <height> <res label> [text|notext]
 set -euo pipefail
 cd "$(dirname "$0")"
 H=${1:-720}; RES=${2:-720p}; W=$((H*16/9)); X=0.6; START=3.4; END=83.7; TOTAL=90; HOLD=2.4; NAME="Orders to invoices"
 LOGO=assets/racknap-logo-animation.mp4; mkdir -p final
-for V in text notext; do
+for V in ${3:-text notext}; do
   L=$([ $V = text ] && echo "with text" || echo "no text")
   ffmpeg -y -v error -i "$LOGO" -i "racknap-invoices-$V-${H}p.mp4" -i "$LOGO" -i assets/music-90s.wav -filter_complex "\
 [0:v]scale=$W:$H:flags=lanczos,fps=30,format=yuv420p,setsar=1[a];\

@@ -1,4 +1,4 @@
-.notext .cap,.notext #stepper,.notext #fin{display:none!important}
+.notext .cap,.notext #stepper,.notext #fin,.notext #shade{display:none!important}
 #shade{background:linear-gradient(90deg,rgba(33,30,30,.98) 0%,rgba(33,30,30,.96) 34%,rgba(33,30,30,0) 44%)}
 .cap{top:320px;width:590px}
 .cap h2{font-size:58px}

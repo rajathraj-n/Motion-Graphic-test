@@ -3,7 +3,7 @@
 ## Delivery format (always)
 Every demo video is delivered as **two versions with identical timing and identical screens/camera**:
 1. **With text**: headlines, step captions (eyebrow "STEP 0X", heading, side text), step bar, outro lines.
-2. **Without text**: the same video with every overlay text hidden. Nothing else changes.
+2. **Without text**: the same video with every overlay text hidden, and without the dark left-side shade (`#shade`) that sits behind the text (client request on "Orders to invoices"; the finished D2 files still have it). Nothing else changes.
 
 Both versions:
 - start and end with the client's logo animation `demo/assets/racknap-logo-animation.mp4` (with its sound), dissolved in/out over 0.6 s; the end logo's last frame holds to the full length;
