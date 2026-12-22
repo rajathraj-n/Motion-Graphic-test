@@ -1,10 +1,10 @@
 // Render a demo page to MP4.  Usage: node render.js [page.html] [height=720] [workers=4]
 // Needs Playwright (Chromium) and ffmpeg. Frames are rendered in parallel chunks, then joined.
 const {chromium}=require('playwright');const {spawn,execFileSync}=require('child_process');const path=require('path');const fs=require('fs');
-const page=process.argv[2]||'racknap-demo.html',H=+(process.argv[3]||720),W=Math.round(H*16/9),N=+(process.argv[4]||4),FPS=30;
-const html=path.join(__dirname,page),out=path.join(__dirname,page.replace(/\.html$/,'')+`-${H}p.mp4`),tmp=fs.mkdtempSync(path.join(require('os').tmpdir(),'rnd-'));
+const page=process.argv[2]||'racknap-demo.html',H=+(process.argv[3]||720),W=Math.round(H*16/9),N=+(process.argv[4]||4),FPS=30,Q=process.argv[5]||'',SUF=process.argv[6]||'';
+const html=path.join(__dirname,page),out=path.join(__dirname,page.replace(/\.html$/,'')+`${SUF}-${H}p.mp4`),tmp=fs.mkdtempSync(path.join(require('os').tmpdir(),'rnd-'));
 async function chunk(k,from,to){const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H}});
- await p.goto('file://'+html+'?render=1&t=0');await p.waitForTimeout(800);
+ await p.goto('file://'+html+'?render=1&t=0'+(Q?'&'+Q:''));await p.waitForTimeout(800);
  const f=path.join(tmp,`part${k}.mp4`);const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',''+FPS,'-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p',f],{stdio:['pipe','inherit','inherit']});
  for(let i=from;i<to;i++){await p.evaluate(t=>render(t),i/FPS);const buf=await p.screenshot({type:'jpeg',quality:93});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if((i-from)%300===0)console.log(`worker ${k}: ${i-from}/${to-from}`)}
  ff.stdin.end();await new Promise(r=>ff.on('close',r));await b.close();return f}

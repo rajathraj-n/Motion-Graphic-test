@@ -624,13 +624,14 @@ set('#logoB',B+1.0,{opacity:1});tw('#logoB',B+1.0,7,{s:[.95,1.02]},'lin');logoBu
 blurIn('#tag2',B+3.0,.8,{b:14,s:1.04,ls:.08});
 tw('#cta',B+3.5,.5,{opacity:[0,1],y:[16,0],s:[.9,1]},'back');
 tw('#black',B+9.0,.9,{opacity:[0,1]},'soft');
-const T_START=12.6,T_END=82.3,SPEED=0.8;
+const T_START=12.6,T_END=82.3,SPEED=(T_END-T_START)/91.2;
 const DURATION=+((T_END-T_START)/SPEED).toFixed(3);
 const _render=render,renderOut=t=>_render(T_START+t*SPEED);
 build();
 
 /* ---------------- player ---------------- */
 const stage=document.getElementById('stage'),qs=new URLSearchParams(location.search);
+if(qs.get('bg')==='blank'){document.getElementById('bg').style.display='none';document.getElementById('device').style.boxShadow='0 40px 100px rgba(0,0,0,.45)'}
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',fit);fit();
 let playing=true,tNow=0,last=performance.now();const sc=document.getElementById('sc'),tm=document.getElementById('tm'),pp=document.getElementById('pp');
