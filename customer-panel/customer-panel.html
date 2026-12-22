@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racknap Easy | Customer panel tour</title>
+<!-- Open in a browser to play and scrub. ?notext hides the overlay text and left shade (timing and camera unchanged). -->
+<style>
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Archivo";src:url(assets/fonts/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%}
+:root{--or:#F06023;--or2:#ff7a3d;--sec:#211E1E;--hd:"Montserrat",sans-serif;--bd:"Archivo",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--bd)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--sec);transform-origin:0 0;perspective:2400px;perspective-origin:1100px 540px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 40%,rgba(10,8,8,.75) 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(240,96,35,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(240,96,35,.15) 1px,transparent 1px);background-size:160px 160px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px)}
+#glowA{width:900px;height:900px;left:-380px;top:520px;background:radial-gradient(circle,rgba(240,96,35,.7),rgba(140,50,15,.3) 45%,transparent 70%)}
+#glowB{width:1000px;height:1100px;left:1500px;top:-200px;background:radial-gradient(circle,rgba(240,96,35,.6),rgba(120,45,15,.28) 45%,transparent 70%)}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,#211E1E 0%,#211E1E 30.5%,rgba(33,30,30,0) 37%)}
+.big{position:absolute;left:0;top:480px;width:1920px;text-align:center;font:700 88px/1.2 var(--hd);color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.big .o,.cap em{color:var(--or2);font-style:normal}
+.big span{display:inline-block}
+.cap{position:absolute;left:110px;top:330px;width:540px;color:#fff}
+.cap .num{font:600 20px/1 var(--hd);color:var(--or2);letter-spacing:.2em;margin-bottom:26px}
+.cap h2{margin:0;font:700 56px/1.1 var(--hd);letter-spacing:-.025em}
+.cap p{margin:26px 0 0;font:400 25px/1.45 var(--bd);color:#b3aba7;max-width:470px}
+#stepper{position:absolute;left:110px;top:860px;display:flex;gap:8px}
+.st{width:88px}.st .bar{height:3px;background:#3a3434;border-radius:2px;overflow:hidden}.st .bar i{display:block;height:100%;width:0;background:var(--or)}
+.st .lab{position:relative;margin-top:12px;font:500 13.5px var(--bd);color:#7d7571}.st .lab b{position:absolute;left:0;top:0;font-weight:500;color:#fff}
+#device{position:absolute;left:0;top:0;width:1440px;height:940px;transform-origin:0 0;border-radius:18px;background:#2b2626;border:1px solid #453d3b;box-shadow:0 60px 140px rgba(0,0,0,.55),0 30px 160px rgba(240,96,35,.22);overflow:hidden}
+.d{position:absolute;top:14px;width:12px;height:12px;border-radius:50%;background:#4a4240}
+.url{position:absolute;left:470px;top:8px;width:500px;height:24px;border-radius:7px;background:#3a3333;color:#b5aca9;font:500 12px/24px var(--bd);text-align:center}
+#screen{position:absolute;left:0;top:40px;width:1440px;height:900px;background:#f7f8fa;overflow:hidden}
+#host{position:absolute;inset:0}
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px}
+#cursor svg{width:32px;height:32px;margin:-3px 0 0 -4px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:3px solid var(--or);background:rgba(240,96,35,.15)}
+.ring{position:absolute;border:3px solid var(--or);border-radius:12px;box-shadow:0 0 0 6px rgba(240,96,35,.14)}
+#ui{position:fixed;left:16px;right:16px;bottom:12px;display:flex;gap:10px;align-items:center;color:#fff;font:13px var(--bd)}#ui input{flex:1}
+.notext .big,.notext .cap,.notext #stepper,.notext #shade{display:none!important}
+</style></head><body>
+<div id="stage">
+ <div id="glowA" class="glow"></div><div id="glowB" class="glow"></div><div id="grid"></div><div id="vig"></div>
+ <div id="device"><i class="d" style="left:16px"></i><i class="d" style="left:36px"></i><i class="d" style="left:56px"></i><div class="url">customer.racknapeasy.example.com</div>
+  <div id="screen"><div id="host"></div><div id="rings"></div><div id="ripples"></div><div id="cursor"><svg viewBox="0 0 30 30"><path d="M4 2l20 11-9 2-4 9z" fill="#211E1E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div></div></div>
+ <div id="shade"></div>
+ <div id="h1" class="big">Welcome to your <span class="o">customer panel.</span></div>
+ <div id="h2" class="big">Everything you need. <span class="o">One place.</span></div>
+ <div id="c1" class="cap"><div class="num">STEP 01</div><h2>Your account,<br><em>at a glance</em></h2><p>Spend, subscriptions, renewals and what’s due, as soon as you sign in.</p></div>
+ <div id="c2" class="cap"><div class="num">STEP 02</div><h2>Every<br><em>subscription</em></h2><p>Licenses, pricing and renewal dates for each product you use.</p></div>
+ <div id="c3" class="cap"><div class="num">STEP 03</div><h2>Follow<br>every <em>order</em></h2><p>See what was ordered and when it was provisioned.</p></div>
+ <div id="c4" class="cap"><div class="num">STEP 04</div><h2>Clear<br><em>invoices</em></h2><p>What’s paid, what’s due, and what each charge is for.</p></div>
+ <div id="c5" class="cap"><div class="num">STEP 05</div><h2>Pay in<br><em>a few clicks</em></h2><p>Pick a saved payment method and confirm.</p></div>
+ <div id="stepper"></div>
+ <div id="o1" class="big"><span id="w1">See it.</span> <span id="w2">Track it.</span> <span id="w3" class="o">Pay it.</span></div>
+ <div id="o2" class="big">Your cloud account, <span class="o">made easy.</span></div>
+</div>
+<div id="ui"><button id="pp">Pause</button><input id="sc" type="range" min="0" max="1000" value="0"><span id="tm"></span></div>
+<script src="screens.js"></script><script src="timeline.js"></script>
+</body></html>
