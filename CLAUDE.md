@@ -3,7 +3,7 @@
 ## Delivery format (always)
 Every demo video is delivered as **two versions with identical timing and identical screens/camera**:
 1. **With text**: headlines, step captions (eyebrow "STEP 0X", heading, side text), step bar, outro lines.
-2. **Without text**: the same video with every overlay text hidden. Nothing else changes.
+2. **Without text**: the same video with every overlay text hidden, and without the dark shade on the left (`#shade`) that sits behind the captions. Nothing else changes.
 
 Both versions:
 - start and end with the client's logo animation `demo/assets/racknap-logo-animation.mp4` (with its sound), dissolved in/out over 0.6 s; the end logo's last frame holds to the full length;
@@ -32,7 +32,7 @@ This video is titled **"D2 Catalog & pricing"**. Final deliverables are named
 
 ## D5 Customer 360 (60 s)
 - Script: "A 60-second clip opening one customer profile: their products, orders, invoices and ledger in a single view."
-- Page: `demo/d5-customer-360.html` (one page for both versions; `?notext` hides the overlay text). Customer: Pacific Crest IT.
+- Page: `demo/d5-customer-360.html` (one page for both versions; `?notext` hides the overlay text and the left shade). Customer: Pacific Crest IT.
 - Build everything: `cd demo && bash build-d5.sh 720 720p` (after approval: `1080 1080p` or `2160 4K`).
 - Section changes sit on music bars; the bar map is in the page's TIMELINE comment. Music: `assets/music-d5.wav`.
 - `compose-bookends.sh`, `add-music.sh`, `finalize.sh` and `make_music.py` take their timing and names from environment variables; the defaults are D2.
