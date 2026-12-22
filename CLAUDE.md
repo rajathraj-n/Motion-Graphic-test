@@ -29,3 +29,12 @@ Both versions:
 This video is titled **"D2 Catalog & pricing"**. Final deliverables are named
 `D2 Catalog & pricing (with text) <res>.mp4` and `D2 Catalog & pricing (no text) <res>.mp4`
 (res = 720p / 1080p / 4K), with the same title in the MP4 metadata.
+
+## Second video: "Orders to invoices" (90 s)
+Story: order detail > proforma > final invoice with taxes > PDF download > payment and receipt. Continues the Hudson Trading Co. order that ends D2.
+- `node capture-invoice-screens.js` captures the real screens from `demo/src/RacknapEasy-Dashboard.html` into `invoices-screens.js`.
+- Edit `demo/src/invoices-body.html`, `invoices.css`, `invoices-timeline.js`, then `python3 build-invoices-page.py` writes `racknap-invoices.html`.
+- Render: `node render.js racknap-invoices.html 720 2 x=1 -text` and `node render.js racknap-invoices.html 720 2 notext=1 -notext`.
+- Music: `python3 music/make_music_90s.py assets/music-90s.wav` (needs numpy, scipy).
+- `bash compose-invoices.sh 720 720p` (or `2160 4K`) adds logo bookends and music and writes `final/Orders to invoices (...)`.
+- Not in the dashboard, made for the video: the proforma detail page and its "Generate invoice" button, the state/county tax split, and the PDF documents.

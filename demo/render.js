@@ -6,6 +6,7 @@ const html=path.join(__dirname,page),out=path.join(__dirname,page.replace(/\.htm
 async function chunk(k,from,to){const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H}});
  await p.goto('file://'+html+'?render=1&t=0'+(Q?'&'+Q:''));await p.waitForTimeout(800);
  const f=path.join(tmp,`part${k}.mp4`);const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',''+FPS,'-i','-','-c:v','libx264','-preset','medium','-crf',H>=2160?'20':'18','-pix_fmt','yuv420p',f],{stdio:['pipe','inherit','inherit']});
+ for(let i=Math.max(0,from-12);i<from;i++){await p.evaluate(t=>render(t),i/FPS);await p.screenshot({type:'jpeg'})} // warm-up so layers are sharp on the first frame
  for(let i=from;i<to;i++){await p.evaluate(t=>render(t),i/FPS);const buf=await p.screenshot({type:'jpeg',quality:93});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if((i-from)%300===0)console.log(`worker ${k}: ${i-from}/${to-from}`)}
  ff.stdin.end();await new Promise(r=>ff.on('close',r));await b.close();return f}
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+html+'?render=1');const dur=await p.evaluate(()=>DURATION);await b.close();
