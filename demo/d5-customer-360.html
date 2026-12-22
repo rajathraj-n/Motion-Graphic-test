@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racknap Easy | D5 Customer 360</title>
+<style>
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Archivo";src:url(assets/fonts/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%}
+:root{--or:#F06023;--or2:#ff7a3d;--sec:#211E1E;--ink:#211E1E;--muted:#6f6a68;--line:#e8e4e2;--bg:#f7f6f5;--green:#177557;--tint:#fff0e9;--hd:"Montserrat",sans-serif;--bd:"Archivo",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--bd)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--sec);transform-origin:0 0;perspective:2400px;perspective-origin:1100px 540px}
+.abs{position:absolute}
+/* background */
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 40%,rgba(10,8,8,.75) 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(240,96,35,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(240,96,35,.15) 1px,transparent 1px);background-size:160px 160px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px)}
+#glowA{width:900px;height:900px;left:-380px;top:520px;background:radial-gradient(circle,rgba(240,96,35,.7),rgba(140,50,15,.3) 45%,transparent 70%)}
+#glowB{width:1000px;height:1100px;left:1500px;top:-200px;background:radial-gradient(circle,rgba(240,96,35,.6),rgba(120,45,15,.28) 45%,transparent 70%)}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.45}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,30,30,.98) 0%,rgba(33,30,30,.94) 32%,rgba(33,30,30,0) 48%);pointer-events:none}
+#black{position:absolute;inset:0;background:#000;pointer-events:none}
+/* logo */
+.logo{position:absolute;width:800px;height:297px;transform-origin:center}
+.logo img{position:absolute;left:0;top:0;width:800px;height:297px}
+.logo .ringglow{position:absolute;left:520px;top:-20px;width:260px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(240,96,35,.55),transparent 65%);filter:blur(30px)}
+/* big type */
+.big{position:absolute;left:0;width:1920px;text-align:center;font-family:var(--hd);font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.dual{position:relative;display:inline-block}
+.dual .o{position:absolute;left:0;top:0;color:var(--or2);opacity:0}
+.muted{color:#8f8784}
+.or{color:var(--or2)}
+/* captions */
+.cap{position:absolute;left:130px;top:330px;width:580px;color:#fff}
+.cap .num{font:600 20px/1 var(--hd);color:var(--or2);letter-spacing:.2em;margin-bottom:26px}
+.cap h2{margin:0;font:700 62px/1.08 var(--hd);letter-spacing:-.025em}
+.cap h2 em{font-style:normal;color:var(--or2)}
+.cap p{margin:26px 0 0;font:400 25px/1.45 var(--bd);color:#a59d99;max-width:500px}
+#stepper{position:absolute;left:130px;top:860px;display:flex;gap:10px}
+.st{width:96px}
+.st .bar{height:3px;background:#3a3434;border-radius:2px;position:relative;overflow:hidden}
+.st .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or)}
+.st .lab{position:relative;margin-top:12px;font:500 14px var(--bd);color:#6e6764;white-space:nowrap}
+.st .lab b{position:absolute;left:0;top:0;font-weight:500;color:#fff;opacity:0}
+/* device */
+#device{position:absolute;left:0;top:0;width:1440px;height:940px;transform-origin:0 0;border-radius:18px;background:#2b2626;border:1px solid #453d3b;box-shadow:0 60px 140px rgba(0,0,0,.55),0 30px 160px rgba(240,96,35,.22);overflow:hidden}
+.chrome{height:40px;display:flex;align-items:center;padding:0 16px;gap:8px}
+.chrome .d{width:12px;height:12px;border-radius:50%;background:#4a4240}
+.url{position:absolute;left:470px;top:8px;width:500px;height:24px;border-radius:7px;background:#3a3333;color:#b5aca9;font:500 12px/24px var(--bd);text-align:center}
+#screen{position:absolute;left:0;top:40px;width:1440px;height:900px;background:var(--bg);overflow:hidden;color:var(--ink);font-size:14px}
+.hdr{position:absolute;left:0;top:0;right:0;height:66px;background:#fff;border-bottom:1px solid var(--line)}
+.hdr img{position:absolute;left:18px;top:8px;height:50px}
+.crumb{position:absolute;left:206px;top:24px;font:500 13px var(--bd);white-space:nowrap}
+.crumb span{position:absolute;left:0;top:0}
+.hsearch{position:absolute;left:694px;top:13px;width:196px;height:40px;border:1px solid var(--line);border-radius:8px;background:#f7f6f5;font:13px/38px var(--bd);color:#8a8381;padding-left:40px}
+.hbtn{position:absolute;top:15px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 14px/34px var(--bd);padding:0 14px}
+.avatar{position:absolute;left:1270px;top:17px;width:32px;height:32px;border-radius:50%;background:var(--tint);color:#a13e12;font:600 11px/32px var(--bd);text-align:center}
+.uname{position:absolute;left:1310px;top:15px;font:700 13px var(--hd)}
+.uname small{display:block;font:400 11px var(--bd);color:var(--muted);margin-top:2px}
+.side{position:absolute;left:0;top:66px;width:252px;bottom:0;background:#fff;border-right:1px solid var(--line)}
+#actPill{position:absolute;left:12px;top:13px;width:228px;height:44px;border-radius:8px;background:var(--tint)}
+.ni{position:absolute;left:12px;width:228px;height:44px;font:500 14px/44px var(--bd);padding-left:45px;color:var(--ink)}
+.ni svg{position:absolute;left:12px;top:13px;width:18px;height:18px;fill:none;stroke:#4a4240;stroke-width:1.7}
+.sub{position:absolute;left:62px;font:500 13px var(--bd);color:#544c4a;white-space:nowrap}
+.sub .on{position:absolute;left:0;top:0;color:#a13e12;font-weight:600;opacity:0}
+.sub .dot{position:absolute;left:-30px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--or);opacity:0}
+.vline{position:absolute;left:34px;top:508px;width:1px;height:170px;background:var(--line)}
+.page{position:absolute;left:252px;top:66px;right:0;bottom:0}
+.eyebrow{position:absolute;left:32px;top:30px;font:700 11px var(--hd);letter-spacing:.16em;color:#c2491a}
+.h1{position:absolute;left:32px;top:48px;font:700 28px var(--hd);letter-spacing:-.02em;white-space:nowrap}
+.btn{position:absolute;height:38px;border:1px solid var(--line);border-radius:7px;background:#fff;font:600 14px/36px var(--bd);padding:0 14px;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.panel{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.th{position:absolute;font:500 12.5px var(--bd);color:#4a4240;white-space:nowrap}
+.row{position:absolute;left:0;right:0;border-top:1px solid #f0edeb;background:#fff}
+.cb{position:absolute;width:15px;height:15px;border:1.5px solid #a39b98;border-radius:3px;background:#fff}
+.cb i{position:absolute;inset:-1.5px;border-radius:3px;background:var(--or);opacity:0}
+.cb i svg{position:absolute;left:1px;top:1px;width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none}
+.mono{position:absolute;width:33px;height:33px;border-radius:7px;background:#f1eeec;color:#5f5654;font:700 10px/33px var(--hd);text-align:center}
+.cm{position:absolute;font:600 13.5px var(--bd);color:var(--ink);white-space:nowrap}
+.cs{position:absolute;font:400 11.5px var(--bd);color:var(--muted);white-space:nowrap}
+.cell{position:absolute;font:400 14.5px var(--bd);color:#2e2928;white-space:nowrap}
+.badge{position:absolute;height:20px;padding:0 7px;border-radius:4px;font:500 11px/20px var(--bd);white-space:nowrap}
+.b-ok{background:#e6f4ee;color:var(--green)}
+.b-err{background:#f2f0ef;color:#5f5654}
+.b-live{background:var(--or);color:#fff}
+.kebab{position:absolute;width:34px;height:34px;border:1px solid var(--line);border-radius:7px}
+.kebab:after{content:"⋮";position:absolute;left:0;right:0;top:4px;text-align:center;color:var(--or);font:700 17px var(--bd)}
+.av{position:absolute;width:32px;height:32px;border-radius:50%;background:#f1eeec;font:600 11px/32px var(--bd);text-align:center;color:#5f5654}
+.tabs{position:absolute;left:20px;top:0;height:56px;font:500 13px/56px var(--bd);color:#544c4a;white-space:nowrap}
+.pill{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#f2f0ef;font:500 10.5px/18px var(--bd);text-align:center;margin-left:6px}
+.input{position:absolute;height:42px;border:1px solid #dcd6d3;border-radius:8px;background:#fff;font:400 15px/40px var(--bd);padding:0 12px;color:var(--ink);white-space:nowrap}
+.input .ring{position:absolute;inset:-3px;border:2px solid var(--or);border-radius:10px;opacity:0}
+.lbl{position:absolute;font:500 14px var(--bd);color:var(--ink)}
+/* dashboard */
+.kpi{position:absolute;top:92px;width:269px;height:162px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.kpi .k1{position:absolute;left:20px;top:28px;font:400 13px var(--bd);color:#544c4a}
+.kpi .k2{position:absolute;left:20px;top:62px;font:700 30px var(--hd);letter-spacing:-.02em}
+.kpi .k3{position:absolute;left:20px;top:112px;font:400 11px var(--bd);color:var(--muted)}
+.kpi .k4{position:absolute;left:20px;top:132px;font:400 11px var(--bd);color:var(--muted)}
+.kpi .ic{position:absolute;right:20px;top:20px;width:32px;height:32px;border:1px solid #f6c4ad;border-radius:7px;background:#fff8f4}
+.bar{position:absolute;height:6px;border-radius:3px;background:#efebe9}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--or)}
+/* modal */
+.backdrop{position:absolute;inset:0;background:rgba(80,70,66,.42)}
+.modal{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(33,30,30,.3);overflow:hidden}
+.mhead{position:absolute;left:0;right:0;top:0;height:86px;border-bottom:1px solid var(--line)}
+.mhead h3{position:absolute;left:25px;top:20px;margin:0;font:700 19px var(--hd)}
+.mhead p{position:absolute;left:25px;top:52px;margin:0;font:400 12px var(--bd);color:var(--muted)}
+.mx{position:absolute;right:28px;top:26px;font:400 22px var(--bd);color:#333}
+.mfoot{position:absolute;left:0;right:0;bottom:0;height:68px;background:#faf9f8;border-top:1px solid var(--line)}
+.seg{position:absolute;top:108px;height:3px;border-radius:2px;background:#ece8e6;overflow:hidden}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or)}
+.estep{position:absolute;left:25px;top:128px;font:700 11px var(--hd);letter-spacing:.16em;color:#c2491a}
+.spin{position:absolute;width:16px;height:16px;border:2.5px solid rgba(240,96,35,.25);border-top-color:var(--or);border-radius:50%}
+.spin.wh{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+.toast{position:absolute;right:28px;bottom:28px;height:52px;border-radius:10px;background:var(--sec);color:#fff;font:500 14px/52px var(--bd);padding:0 20px 0 48px;box-shadow:0 14px 34px rgba(0,0,0,.25);white-space:nowrap}
+.toast:before{content:"";position:absolute;left:18px;top:17px;width:18px;height:18px;border-radius:50%;background:#2fb57f}
+.toast:after{content:"";position:absolute;left:23px;top:21px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.track{position:absolute;height:6px;border-radius:3px;background:#ece8e6}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--or)}
+.knob{position:absolute;width:24px;height:24px;margin:-9px 0 0 -12px;border-radius:50%;background:#fff;border:2px solid var(--or);box-shadow:0 2px 8px rgba(240,96,35,.35)}
+/* store */
+#store{position:absolute;inset:0;background:#f7f6f5}
+.card{position:absolute;width:420px;height:470px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(33,30,30,.06)}
+.tile{position:absolute;left:28px;top:28px;width:64px;height:64px;border-radius:14px;font:700 22px/64px var(--hd);text-align:center;color:#fff}
+.card h4{position:absolute;left:28px;top:118px;margin:0;font:700 20px var(--hd);letter-spacing:-.01em}
+.card .vend{position:absolute;left:28px;top:150px;font:500 13px var(--bd);color:var(--muted)}
+.card .desc{position:absolute;left:28px;top:186px;width:360px;font:400 14.5px/1.55 var(--bd);color:#544c4a}
+.card .price{position:absolute;left:28px;top:288px;font:700 40px var(--hd);letter-spacing:-.02em}
+.card .per{position:absolute;left:28px;top:342px;font:400 13px var(--bd);color:var(--muted)}
+.card .add{position:absolute;left:28px;right:28px;bottom:28px;height:46px;border-radius:9px;background:var(--or);color:#fff;font:600 15px/46px var(--bd);text-align:center}
+.new{position:absolute;right:28px;top:28px;height:24px;padding:0 10px;border-radius:12px;background:var(--tint);color:#c2491a;font:600 12px/24px var(--bd)}
+#cart{position:absolute;left:1000px;top:0;width:440px;height:900px;background:#fff;box-shadow:-20px 0 60px rgba(33,30,30,.18)}
+/* cursor */
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px;z-index:50}
+#cursor svg{width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:3px solid var(--or);background:rgba(240,96,35,.15);z-index:49}
+/* end */
+#wipeO,#wipeW{position:absolute;left:960px;top:540px;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;border-radius:50%}
+#wipeO{background:var(--or)}#wipeW{background:#fff}
+.cta{position:absolute;left:820px;top:760px;width:280px;height:62px;border-radius:12px;background:var(--or);color:#fff;font:700 20px/62px var(--hd);text-align:center}
+#ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(20,20,20,.85);padding:8px 14px;border-radius:10px;color:#ddd;font:12px sans-serif;z-index:99;opacity:.15;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{background:#333;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+#ui input{width:460px}
+
+/* ===== D5 Customer 360 ===== */
+#shade{background:linear-gradient(90deg,rgba(33,30,30,.98) 0%,rgba(33,30,30,.96) 33%,rgba(33,30,30,0) 43%)}
+.cap{width:560px}.cap h2{font-size:60px}.st{width:122px}
+.hc{position:absolute;width:400px;height:150px;background:#fff;border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 20px 90px rgba(240,96,35,.22);color:var(--ink)}
+.hc .a{position:absolute;left:26px;top:24px;font:700 12px var(--hd);letter-spacing:.14em;color:#c2491a}
+.hc .b{position:absolute;left:26px;top:52px;font:700 23px var(--hd);letter-spacing:-.01em;white-space:nowrap}
+.hc .c{position:absolute;left:26px;top:96px;font:400 16px var(--bd);color:var(--muted);white-space:nowrap}
+.hc .badge{right:24px;top:22px}
+.b-warn{background:#fff0e9;color:#b5430f}.b-pend{background:#f2f0ef;color:#5f5654}
+.ptitle{position:absolute;left:20px;top:20px;font:700 16px var(--hd);white-space:nowrap}
+.lnk{position:absolute;right:20px;top:21px;font:500 12.5px var(--bd);color:#544c4a}
+.f{position:absolute;left:20px;right:20px;height:37px;border-top:1px solid #f0edeb;font:400 13px/36px var(--bd);color:var(--muted);white-space:nowrap}
+.f b{position:absolute;right:0;top:0;font-weight:600;color:var(--ink)}
+.hl{position:absolute;inset:0;background:#fff3ec}.hl:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--or)}
+.tb{position:absolute;left:6px;width:172px;height:42px;font:500 14px/42px var(--bd);color:var(--ink);padding-left:39px;white-space:nowrap}
+.tb svg{position:absolute;left:13px;top:13px;width:16px;height:16px;fill:none;stroke:#4a4240;stroke-width:1.6}
+.tb small{position:absolute;right:13px;top:0;font:500 12px/42px var(--bd)}
+.tb.on{color:#a13e12;font-weight:600;background:#fff4ee;border-radius:8px;box-shadow:inset 3px 0 0 var(--or)}.tb.on svg{stroke:var(--or)}
+#tabPill{position:absolute;left:6px;top:6px;width:172px;height:42px;border-radius:8px;background:#fff4ee;box-shadow:inset 3px 0 0 var(--or)}
+.met{position:absolute;top:0;width:218px;height:112px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.met .l{position:absolute;left:18px;top:42px;font:400 13px var(--bd);color:var(--muted)}
+.met .v{position:absolute;left:18px;top:64px;font:700 25px var(--hd);letter-spacing:-.02em}
+.met svg{position:absolute;left:18px;top:16px;width:17px;height:17px;fill:none;stroke:#c2491a;stroke-width:1.6}
+.ringbox{position:absolute;inset:-3px;border:2.5px solid var(--or);border-radius:14px;box-shadow:0 0 0 7px rgba(240,96,35,.14)}
+body.notext .big,body.notext .cap,body.notext #stepper{display:none!important}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="abs" style="inset:0">
+    <div id="grid"></div><div id="glowA" class="glow"></div><div id="glowB" class="glow"></div>
+    <div class="star" style="left:310px;top:180px"></div><div class="star" style="left:1520px;top:820px"></div><div class="star" style="left:880px;top:950px"></div>
+    <div class="star" style="left:1700px;top:300px"></div><div class="star" style="left:150px;top:640px"></div><div class="star" style="left:1180px;top:110px"></div>
+    <div id="vig"></div>
+  </div>
+
+
+  <!-- hook: the four records, before they come together -->
+  <div id="k0" class="hc" style="left:190px;top:150px"><div class="a">PRODUCT</div><div class="badge b-ok">Active</div><div class="b">Acronis Cyber Protect</div><div class="c">Renews 11/28/2026 · $12.00 per license</div></div>
+  <div id="k1" class="hc" style="left:1330px;top:130px"><div class="a">ORDER</div><div class="badge b-warn">Processing</div><div class="b">ORD-2026-030</div><div class="c">Google Workspace · $360.00</div></div>
+  <div id="k2" class="hc" style="left:230px;top:790px"><div class="a">INVOICE</div><div class="badge b-warn">Unpaid</div><div class="b">INV-2026-403</div><div class="c">Due 11/25/2026 · $660.00</div></div>
+  <div id="k3" class="hc" style="left:1300px;top:810px"><div class="a">LEDGER</div><div class="b">$694.56</div><div class="c">Current balance</div></div>
+  <div id="h1" class="big" style="top:482px;font-size:80px"><span id="w0" style="display:inline-block">Products.</span> <span id="w1" style="display:inline-block">Orders.</span> <span id="w2" style="display:inline-block">Invoices.</span> <span id="w3" style="display:inline-block">Ledger.</span></div>
+  <div id="h2" class="big" style="top:470px;font-size:100px">All in <span class="dual">one view.<span class="o">one view.</span></span></div>
+
+  <div id="device">
+    <div class="chrome"><span class="d"></span><span class="d"></span><span class="d"></span><div class="url">app.racknapeasy.com</div></div>
+    <div id="screen">
+      <!-- customer list -->
+      <div id="pList" class="page">
+        <div class="eyebrow">RELATIONSHIPS</div><div class="h1">Customer List</div>
+        <div class="btn" style="left:905px;top:38px"><svg viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M2 14h12"/></svg>Export</div>
+        <div class="btn pri" style="left:1010px;top:38px"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Add customer</div>
+        <div class="panel" style="left:32px;top:108px;width:1124px;height:720px">
+          <div class="tabs"><span style="color:#c2491a;font-weight:600">All <span class="pill" style="background:var(--tint);color:#c2491a">12</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Active <span class="pill">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Invited <span class="pill">1</span></div>
+          <div class="abs" style="left:0;right:0;top:56px;height:1px;background:var(--line)"></div>
+          <div class="input" style="left:20px;top:70px;width:270px"><span id="ph" style="color:#8a8381">Search customer list…</span><span id="q" class="abs" style="left:12px;top:0"></span><span class="ring" id="ringQ"></span></div>
+          <div class="btn" style="left:302px;top:72px;font-weight:500;font-size:13px">Filter by column&nbsp; ⌄</div>
+          <div class="abs" style="left:0;right:0;top:126px;height:44px;background:#faf9f8;border-top:1px solid var(--line)"></div>
+          <div class="cb" style="left:20px;top:141px"></div>
+          <div class="th" style="left:60px;top:140px">Company</div><div class="th" style="left:268px;top:140px">Primary contact</div><div class="th" style="left:585px;top:140px">Partner</div><div class="th" style="left:745px;top:140px">Status</div><div class="th" style="left:820px;top:140px;width:90px;text-align:right">Subscriptions</div><div class="th" style="left:940px;top:140px">Account manager</div>
+          <div id="lRows" class="abs" style="left:0;right:0;top:170px;bottom:0;overflow:hidden"></div>
+        </div>
+      </div>
+
+      <!-- customer view -->
+      <div id="pCus" class="page" style="opacity:0;overflow:hidden">
+        <div id="cHead" class="abs" style="left:0;right:0;top:0;height:150px">
+          <div class="h1" style="top:32px">Customer View</div>
+          <div class="btn" style="left:850px;top:30px">←&nbsp;Back</div><div class="btn pri" style="left:940px;top:30px;width:216px;justify-content:center">Open customer workspace</div>
+          <div class="av" style="left:32px;top:96px;background:var(--tint);color:#a13e12">CR</div><div class="cm" style="left:76px;top:103px;font:700 15px var(--hd)">Pacific Crest IT</div>
+          <div class="cs" style="right:32px;top:105px;font-size:12.5px">Cameron Reed · CUS-131641</div>
+        </div>
+        <div id="rail" class="panel" style="left:32px;top:150px;width:184px;height:324px"><div id="tabPill"></div><div id="tabs"></div></div>
+        <div id="ordR" class="abs" style="left:38px;top:291px;width:172px;height:42px;opacity:0"><div class="ringbox" style="border-radius:10px"></div></div>
+        <div id="ov" class="abs" style="left:234px;top:150px;width:922px;height:800px"></div>
+        <div id="secs"></div>
+      </div>
+
+      <div class="hdr">
+        <img src="assets/logo.png" alt="">
+        <div class="crumb"><span id="crL"><span style="position:static;color:var(--muted)">Accounts&nbsp;&nbsp;›&nbsp;&nbsp;</span>Customer list</span><span id="crV" style="opacity:0"><span style="position:static;color:var(--muted)">Accounts&nbsp;&nbsp;›&nbsp;&nbsp;Customer list&nbsp;&nbsp;›&nbsp;&nbsp;</span>Customer View</span></div>
+        <div class="hsearch">Search anything…</div>
+        <div class="hbtn" style="left:942px">Quick links</div><div class="hbtn" style="left:1084px">All organizations</div>
+        <div class="avatar">AM</div><div class="uname">Alex Morgan<small>Distributor admin</small></div>
+      </div>
+      <div class="side">
+        <div id="actPill" style="top:60px"></div>
+        <div class="ni" style="top:13px"><svg viewBox="0 0 18 18"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/><rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>Dashboard</div>
+        <div class="ni" style="top:60px;font-weight:600;color:#a13e12"><svg style="stroke:var(--or)" viewBox="0 0 18 18"><circle cx="8" cy="6" r="4"/><path d="M1 17c1-4 4-5 7-5s6 1 7 5"/></svg>Accounts</div>
+        <div class="abs" style="left:34px;top:116px;width:1px;height:92px;background:var(--line)"></div>
+        <div class="sub" style="top:119px;color:#a13e12;font-weight:600">Customer list<span class="dot" style="opacity:1"></span></div>
+        <div class="sub" style="top:154px">Add customer</div><div class="sub" style="top:189px">Reseller management</div>
+        <div class="ni" style="top:225px"><svg viewBox="0 0 18 18"><path d="M9 1l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V4z"/></svg>Subscriptions</div>
+        <div class="ni" style="top:272px"><svg viewBox="0 0 18 18"><path d="M9 12V2M5 6l4-4 4 4M2 12v4h14v-4"/></svg>Imports &amp; Migration</div>
+        <div class="ni" style="top:319px"><svg viewBox="0 0 18 18"><path d="M3 15A7 7 0 1 1 15 6"/><path d="M9 9l6-6"/></svg>Marketing</div>
+        <div class="ni" style="top:366px"><svg viewBox="0 0 18 18"><rect x="3" y="1" width="12" height="16" rx="2"/><path d="M6 6h6M6 10h6"/></svg>Billing</div>
+        <div class="ni" style="top:413px"><svg viewBox="0 0 18 18"><path d="M9 16S1 11 1 6a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/></svg>Support</div>
+        <div class="ni" style="top:460px"><svg viewBox="0 0 18 18"><path d="M1 3h6l2 2h8v10H1z"/></svg>Quote Management</div>
+        <div class="ni" style="top:507px"><svg viewBox="0 0 18 18"><path d="M9 1l8 4v8l-8 4-8-4V5zM1 5l8 4 8-4M9 9v8"/></svg>PIM</div>
+        <div class="ni" style="top:554px"><svg viewBox="0 0 18 18"><path d="M2 1v16h15M6 13V9M10 13V5M14 13V8"/></svg>Reports</div>
+        <div class="ni" style="top:601px"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="9" r="7"/></svg>Settings</div>
+      </div>
+      <div id="ripples"></div>
+      <div id="cursor"><svg viewBox="0 0 30 30"><path d="M4 2l20 11-9 2-4 9z" fill="#211E1E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div id="shade"></div>
+  <div id="c0" class="cap"><div class="num">CUSTOMER LIST</div><h2>Find any <em>customer</em></h2><p>Search by name and open the profile in one click.</p></div>
+  <div id="c1" class="cap"><div class="num">CUSTOMER 360</div><h2>The full <em>picture</em></h2><p>Balance, contacts and account manager, the moment you open the profile.</p></div>
+  <div id="c2" class="cap"><div class="num">STEP 01</div><h2>Their <em>products</em></h2><p>Every subscription, with its renewal date, status and price.</p></div>
+  <div id="c3" class="cap"><div class="num">STEP 02</div><h2>Their <em>orders</em></h2><p>Follow each order from pending to provisioned.</p></div>
+  <div id="c4" class="cap"><div class="num">STEP 03</div><h2>Their <em>invoices</em></h2><p>Paid, open and due dates, all at a glance.</p></div>
+  <div id="c5" class="cap"><div class="num">STEP 04</div><h2>Their <em>ledger</em></h2><p>Debit, credit and balance for every invoice.</p></div>
+  <div id="c6" class="cap"><div class="num">CUSTOMER 360</div><h2>All in a<br><em>single view</em></h2><p>Products, orders, invoices and ledger, together in one profile.</p></div>
+  <div id="stepper"><div class="st"><div class="bar"><i id="sb1"></i></div><div class="lab">Products<b id="sl1">Products</b></div></div><div class="st"><div class="bar"><i id="sb2"></i></div><div class="lab">Orders<b id="sl2">Orders</b></div></div><div class="st"><div class="bar"><i id="sb3"></i></div><div class="lab">Invoices<b id="sl3">Invoices</b></div></div><div class="st"><div class="bar"><i id="sb4"></i></div><div class="lab">Ledger<b id="sl4">Ledger</b></div></div></div>
+  <div id="o2" class="big" style="top:150px;font-size:92px">Every customer. <span class="or">One view.</span></div>
+</div>
+
+<div id="ui"><button id="pp">Pause</button><button id="rs">Restart</button><input id="sc" type="range" min="0" max="1000" value="0"><span id="tm">0.0s</span></div>
+
+<script>
+/* ---------------- data ----------------
+   Customers, SUB Acronis, ORD-034/030 and INV-423/403 come from the Racknap Easy workspace.
+   The other subscriptions, orders and paid invoices are sample rows added so each table is full;
+   their products and prices come from the workspace catalog. */
+const $=id=>document.getElementById(id),M=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const CUS=[['Lakeshore Realty','Andrew Taylor','Great Lakes Cloud','Active',3,'Taylor Bennett'],['Hudson Trading Co.','Maya Brooks','Racknap Easy','Active',4,'Alex Morgan'],['Pacific Crest IT','Cameron Reed','Racknap Easy','Active',5,'Taylor Bennett'],['Cascade Cloud Services','Ethan Rivera','Great Lakes Cloud','Active',6,'Alex Morgan'],['Northstar Digital','Avery Miller','Racknap Easy','Active',7,'Taylor Bennett'],['Evergreen Systems','Olivia Bennett','Racknap Easy','Active',8,'Alex Morgan'],['Atlas Consulting','Simon Williams','Great Lakes Cloud','Active',3,'Taylor Bennett'],['Bluebird Studio','Morgan Ellis','Racknap Easy','Invited',4,'Alex Morgan']];
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+$('lRows').innerHTML=CUS.map((c,i)=>`<div class="row" id="lr${i}" style="top:${i*65}px;height:65px"><div id="lh${i}" class="hl" style="opacity:0"></div><div class="cb" style="left:20px;top:25px"></div>
+ <div class="cm" style="left:60px;top:15px">${c[0]}</div><div class="cs" style="left:60px;top:34px">CUS-${131639+i}</div>
+ <div class="av" style="left:268px;top:16px">${ini(c[1])}</div><div class="cm" style="left:310px;top:15px;font-weight:500">${c[1]}</div><div class="cs" style="left:310px;top:34px">${c[1].toLowerCase().replace(' ','.')}@${c[0].toLowerCase().replace(/[^a-z]/g,'')}.example.com</div>
+ <div class="cell" style="left:585px;top:22px">${c[2]}</div><div class="badge ${c[3]==='Active'?'b-ok':'b-pend'}" style="left:745px;top:22px">${c[3]}</div><div class="cell" style="left:820px;top:22px;width:90px;text-align:right">${c[4]}</div>
+ <div class="av" style="left:940px;top:16px">${ini(c[5])}</div><div class="cell" style="left:982px;top:22px">${c[5]}</div></div>`).join('');
+
+const SUBS=[['Acronis Cyber Protect','11/28/2026','Active',12],['Microsoft 365 Business Premium','12/15/2026','Active',22],['M365 Business Basic','12/19/2026','Active',27],['Wasabi Hot Cloud Storage','12/22/2026','Active',6.99],['Microsoft 365 Copilot','01/12/2027','Active',30]];
+const ORD=[['ORD-2026-034','Pending',58.32],['ORD-2026-030','Processing',360],['ORD-2026-021','Provisioned',360],['ORD-2026-018','Provisioned',660]];
+const INV=[['INV-2026-423','11/26/2026','Unpaid',34.56],['INV-2026-403','11/25/2026','Unpaid',660],['INV-2026-371','10/28/2026','Paid',360],['INV-2026-352','10/25/2026','Paid',660]];
+const BAL=INV.filter(i=>i[2]!=='Paid').reduce((a,i)=>a+i[3],0),NOPEN=INV.filter(i=>i[2]!=='Paid').length;
+const bc={Active:'b-ok',Provisioned:'b-ok',Paid:'b-ok',Processing:'b-warn',Unpaid:'b-warn',Pending:'b-pend'},bdg=s=>({b:s}),num=n=>({n});
+const SEC={
+ Subscriptions:{c:['Plan','Renews','Status','Unit price'],x:[20,470,630,790],o:[10,216,292,354],r:SUBS.map(s=>[s[0],s[1],bdg(s[2]),num(s[3])])},
+ Orders:{c:['Order','Fulfillment','Total'],x:[20,430,760],o:[12,180,330],r:ORD.map(s=>[s[0],bdg(s[1]),num(s[2])])},
+ Invoices:{c:['Invoice','Due date','Status','Amount'],x:[20,330,560,760],o:[12,138,236,330],r:INV.map(s=>[s[0],s[1],bdg(s[2]),num(s[3])])},
+ Ledger:{c:['Invoice','Debit','Credit','Balance'],x:[20,330,550,760],o:[12,138,236,330],r:INV.map(s=>[s[0],num(s[3]),num(s[2]==='Paid'?s[3]:0),num(s[2]==='Paid'?0:s[3])])}};
+function table(k,key,w,rh,small){const s=SEC[k],x=small?s.o:s.x,hd=small?56:64,th=small?36:42;
+ return `<div class="ptitle"${small?'':' style="top:22px;font-size:19px"'}>${small==='l'?'Ledger activities':small==='i'?'Invoice details':k}</div>${small?'<div class="lnk">›&nbsp;&nbsp;View all</div>':''}
+ <div class="abs" style="left:20px;right:20px;top:${hd}px;height:${th}px;background:#faf9f8;border-bottom:1px solid var(--line)"></div>${s.c.map((c,j)=>`<div class="th" style="left:${20+x[j]}px;top:${hd+(small?10:13)}px;font-size:${small?12:13.5}px">${c}</div>`).join('')}
+ ${s.r.map((r,i)=>`<div class="row" id="${key}r${i}" style="left:20px;right:20px;top:${hd+th+i*rh}px;height:${rh}px;${i?'':'border-top:0'}"><div id="${key}h${i}" class="hl" style="opacity:0"></div>${r.map((v,j)=>{const cy=(rh-20)/2;
+  if(v.b)return `<div id="${key}b${i}" class="badge ${bc[v.b]}" style="left:${x[j]}px;top:${cy-(small?0:3)}px;${small?'':'height:26px;padding:0 11px;font-size:13.5px;line-height:26px;border-radius:6px'}">${v.b}</div>`;
+  return `<div class="${j?'cell':'cm'}" style="left:${x[j]}px;top:${cy+(small?2:0)}px;font-size:${small?(j?13:12.3):17}px">${v.n!==undefined?`<span id="${key}n${i}_${j}" data-f="money">${M(v.n)}</span>`:v}</div>`}).join('')}</div>`).join('')}`}
+const TABS=[['Overview','','M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z'],['Subscriptions',5,'M2 7a6 6 0 0 1 11-3l1 1M14 1v4h-4M14 9a6 6 0 0 1-11 3l-1-1M2 15v-4h4'],['Invoices',4,'M3 1h7l3 3v11H3zM6 8h4M6 11h4'],['Orders',4,'M2 5h12v10H2zM5 5a3 3 0 0 1 6 0'],['Receipts',2,'M1 3h14v10H1zM1 6h14'],['Pricing',5,'M1 1h6l8 8-6 6-8-8zM4.5 4.5h.1'],['Ledger',4,'M8 3C6 1 3 1 1 2v11c2-1 5-1 7 1 2-2 5-2 7-1V2c-2-1-5-1-7 1zM8 3v11']];
+$('tabs').innerHTML=TABS.map((t,i)=>{const h=c=>`<div ${c?`id="to${i}" `:''}class="tb${c}" style="top:${6+i*45}px"><svg viewBox="0 0 16 16"><path d="${t[2]}"/></svg>${t[0]}<small>${t[1]}</small></div>`;return h('')+h(' on')}).join('');
+const facts=a=>a.map((f,i)=>`<div class="f" style="top:${56+i*37}px">${f[0]}<b>${f[1]}</b></div>`).join('');
+const pn=(id,x,y,h,b)=>`<div id="${id}" class="abs" style="left:${x}px;top:${y}px;width:453px;height:${h}px"><div class="panel" style="inset:0">${b}</div><div id="${id}R" class="ringbox" style="opacity:0"></div></div>`;
+$('ov').innerHTML=`<div id="m0" class="met" style="left:0"><svg viewBox="0 0 16 16"><path d="M1 3h14v10H1zM1 6h14"/></svg><div class="l">Current balance</div><div class="v"><span id="bal" data-f="money">$0.00</span></div><div id="m0R" class="ringbox" style="opacity:0"></div></div>
+ <div id="m1" class="met" style="left:235px"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3zM6 8h4M6 11h4"/></svg><div class="l">Unpaid invoices</div><div class="v"><span id="unp" data-f="int">0</span></div></div>`
+ +pn('oM',469,0,179,'<div class="ptitle">Account manager</div><div class="lnk">Edit</div>'+facts([['Name','Taylor Bennett'],['Email','taylor.bennett@racknapeasy.example.com'],['Phone','(312) 555-0181']]))
+ +pn('oD',0,128,364,'<div class="ptitle">Customer details</div><div class="lnk">Edit</div>'+facts([['Customer ID','CUS-131641'],['Customer name','Cameron Reed'],['Company','Pacific Crest IT'],['Email','cameron.reed@pacificcrestit.example.com'],['Phone','(206) 555-0102'],['Address','230 Market Street, Suite 102, Seattle, WA'],['Business unit','Racknap Easy'],['Status','Active']]))
+ +pn('oI',469,195,272,table('Invoices','oi',453,42,'i'))+pn('oL',0,508,272,table('Ledger','ol',453,42,'l'))+pn('oS',469,483,314,table('Subscriptions','os',453,42,'s'));
+const RH=66;
+$('secs').innerHTML=[['Subscriptions','a'],['Orders','b'],['Invoices','c'],['Ledger','d']].map(([k,q])=>`<div id="sec_${q}" class="panel" style="left:234px;top:150px;width:922px;height:${64+42+SEC[k].r.length*RH+18}px;opacity:0">${table(k,q,922,RH)}</div>`).join('');
+
+/* ---------------- timeline engine (stateless, seekable) ---------------- */
+const TW=[];const DEF={opacity:1,x:0,y:0,s:1,sx:1,rx:0,ry:0,rz:0,blur:0,w:0,ls:0,type:'',num:0,ang:0,cx:960,cy:540,ux:720,uy:470,S:1};
+const EZ={lin:p=>p,out:p=>1-Math.pow(1-p,4),in:p=>p*p*p,inout:p=>p<.5?8*p*p*p*p:1-Math.pow(-2*p+2,4)/2,back:p=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},soft:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2};
+const Q=s=>typeof s==='string'?[...document.querySelectorAll(s)]:[s];
+function tw(sel,s,d,props,e){const els=Q(sel);if(!els.length)console.warn('missing',sel);els.forEach(el=>{for(const k in props){const v=props[k];TW.push(Array.isArray(v)?{el,k,from:v[0],to:v[1],s,d,e:e||'out'}:{el,k,to:v,s,d,e:e||'out'})}})}
+const set=(sel,s,props)=>tw(sel,s,0,props,'lin');
+let G;function build(){const m=new Map();TW.forEach((w,i)=>{w.i=i;let a=m.get(w.el);if(!a)m.set(w.el,a={});(a[w.k]||(a[w.k]=[])).push(w)});for(const [,a] of m)for(const k in a)a[k].sort((p,q)=>p.s-q.s||p.i-q.i);G=m}
+function lerp(a,b,p,k){if(k==='type'){a=a||'';if(b.startsWith(a))return b.slice(0,a.length+Math.floor((b.length-a.length)*p+1e-6));return p<1?a:b}return a+(b-a)*p}
+function val(g,t){const k=g[0].k;if(t<g[0].s)return g[0].from!==undefined?g[0].from:DEF[k];let cur=DEF[k];for(const w of g){if(w.s>t)break;const f=w.from!==undefined?w.from:cur;const p=w.d<=0?1:Math.min(1,(t-w.s)/w.d);cur=lerp(f,w.to,EZ[w.e](p),k)}return cur}
+function fmt(el,n){const f=el.dataset.f;if(f==='money')return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(f==='pct1')return n.toFixed(1)+'%';return Math.round(n).toLocaleString('en-US')}
+function render(t){for(const [el,a] of G){const v={};for(const k in a)v[k]=val(a[k],t);const st=el.style;
+  if('cx' in v)st.transform=`translate(${v.cx}px,${v.cy}px) rotateX(${v.rx}deg) rotateY(${v.ry}deg) scale(${v.S}) translate(${-v.ux}px,${-v.uy}px)`;
+  else if(['x','y','s','sx','rx','ry','rz'].some(k=>k in v))st.transform=`translate(${v.x||0}px,${v.y||0}px) rotateX(${v.rx||0}deg) rotateY(${v.ry||0}deg) rotate(${v.rz||0}deg) scale(${v.s??1}) scaleX(${v.sx??1})`;
+  if('opacity' in v){st.opacity=v.opacity;st.visibility=v.opacity<=.002?'hidden':'visible'}
+  if('blur' in v)st.filter=v.blur>.05?`blur(${v.blur.toFixed(2)}px)`:'none';
+  if('w' in v)st.width=v.w+'%';if('ls' in v)st.letterSpacing=v.ls+'em';
+  if('ang' in v){const m=v.ang>=359.9?'none':`conic-gradient(from 200deg at 80% 50%,#000 ${v.ang}deg,transparent ${v.ang+.5}deg)`;st.webkitMaskImage=m;st.maskImage=m}
+  if('type' in v&&el.textContent!==v.type)el.textContent=v.type;if('num' in v)el.textContent=fmt(el,v.num)}}
+
+
+/* ---------------- helpers ---------------- */
+let CAM;function cam(t,d,to,e){const f={...CAM},n={...CAM,...to},p={};for(const k in n)p[k]=[f[k],n[k]];tw('#device',t,d,p,e||'inout');CAM=n}
+let C={x:900,y:560};function mv(t,d,x,y,e){tw('#cursor',t,d,{x:[C.x,x],y:[C.y,y]},e||'inout');C={x,y}}
+function click(t){tw('#cursor',t,.07,{s:[1,.8]});tw('#cursor',t+.07,.2,{s:[.8,1]});const r=document.createElement('div');r.className='ripple';r.style.left=(C.x-30)+'px';r.style.top=(C.y-30)+'px';$('ripples').appendChild(r);
+  set(r,0,{opacity:0,s:.2});tw(r,t,.55,{opacity:[.9,0],s:[.2,1.6]})}
+const fadeOut=(sel,t,d=.3)=>tw(sel,t,d,{opacity:[1,0]},'soft'),fadeIn=(sel,t,d=.3)=>tw(sel,t,d,{opacity:[0,1]},'soft');
+const blurIn=(sel,t,d=.7,o={})=>tw(sel,t,d,{opacity:[0,1],blur:[o.b??28,0],s:[o.s??1.12,1],ls:[o.ls??.1,-.02]});
+const smearOut=(sel,t,d=.35)=>tw(sel,t,d,{opacity:[1,0],blur:[0,22],sx:[1,1.35],x:[0,80]},'in');
+function capIn(n,t){const c='#c'+n;tw(c,t,.8,{opacity:[0,1],blur:[18,0],x:[-40,0]});tw(c+' .num',t,.6,{opacity:[0,1],y:[14,0]});tw(c+' p',t+.25,.7,{opacity:[0,1],y:[18,0]});
+  const k=n-1;if(k>=1&&k<=4){tw('#sb'+k,t,.6,{w:[0,100]});tw('#sl'+k,t,.4,{opacity:[0,1]});if(k>1)tw('#sl'+(k-1),t,.4,{opacity:[1,0]})}}
+const capOut=(n,t)=>tw('#c'+n,t,.3,{opacity:[1,0],blur:[0,14],x:[0,-30]},'in');
+let TAB=0;const tabY=i=>66+150+6+i*45+21;
+function goTab(t,i,out,inn){tw('#tabPill',t,.35,{y:[TAB*45,i*45]});fadeOut('#to'+TAB,t,.15);fadeIn('#to'+i,t,.15);TAB=i;fadeOut(out,t,.18);tw(inn,t+.05,.35,{opacity:[0,1],y:[12,0]})}
+const rows=(q,n,t,st=.13)=>{for(let i=0;i<n;i++)tw(`#${q}r${i}`,t+i*st,.5,{opacity:[0,1],x:[36,0]})};
+const count=(id,v,t,d=.8)=>tw('#'+id,t,d,{num:[0,v]},'soft');
+const hl=(q,i,t,d)=>{fadeIn(`#${q}h${i}`,t,.18);if(d)fadeOut(`#${q}h${i}`,t+d,.22)};
+const rowY=i=>66+150+64+42+i*RH+RH/2;
+
+/* ---------------- TIMELINE (60 s) ----------------
+   0.0 logo animation · 3.4 hook · T(0)=7.5 list · T(2) overview · T(5) products · T(8) orders
+   T(11) invoices · T(14) ledger · T(17) single view · T(20) outro · 55.4 logo animation */
+const BAR=47.9/22,T=k=>7.5+k*BAR,DURATION=60;
+['#h1','#h2','#o2','#shade','#stepper','#cursor','#device','#pCus','#w0','#w1','#w2','#w3'].forEach(s=>set(s,0,{opacity:0}));
+for(let i=0;i<=6;i++)set('#c'+i,0,{opacity:0});for(let i=1;i<=4;i++){set('#sl'+i,0,{opacity:0});set('#sb'+i,0,{w:0})}
+for(let i=0;i<7;i++)set('#to'+i,0,{opacity:i?0:1});['a','b','c','d'].forEach(q=>set('#sec_'+q,0,{opacity:0}));
+tw('#glowA',0,60,{x:[0,240],y:[0,-130]},'lin');tw('#glowB',0,60,{x:[0,-260],y:[0,150]},'lin');tw('#grid',0,60,{s:[1,1.15]},'lin');
+
+// HOOK 3.5 - 7.5 : four separate records, then one view
+set('#h1',3.4,{opacity:1});
+[[-14,8,-3],[14,8,3],[-14,-8,3],[14,-8,-3]].forEach(([ry,rx,rz],i)=>{const t=3.7+i*.34,k='#k'+i,dx=[770,-370,730,-340][i],dy=[315,335,-325,-345][i];
+  set(k,0,{opacity:0});tw(k,t,.8,{opacity:[0,1],blur:[24,0],s:[1.5,1],rx:[rx*3,rx],ry:[ry*3,ry],rz:[rz*2,rz],x:[-dx*.3,0],y:[-dy*.3,0]});
+  tw(k,t+.8,2.0-i*.2,{x:[0,dx*.06],y:[0,dy*.06]},'lin');
+  tw(k,6.75+i*.05,.75,{x:[dx*.06,dx],y:[dy*.06,dy],s:[1,.35],rx:[rx,0],ry:[ry,0],rz:[rz,0]},'in');tw(k,7.25+i*.05,.25,{opacity:[1,0]},'soft');
+  tw('#w'+i,t+.05,.55,{opacity:[0,1],blur:[22,0],y:[30,0]})});
+tw('#h1',5.6,.3,{opacity:[1,0],blur:[0,20],s:[1,.92]},'in');
+blurIn('#h2',5.75,.6,{b:34,s:1.18});tw('#h2 .o',6.25,.35,{opacity:[0,1]},'soft');smearOut('#h2',7.1);
+
+// CUSTOMER LIST
+let B=T(0);
+CAM={S:1.5,ux:760,uy:420,cx:1100,cy:520,rx:20,ry:-34};cam(0,0,{});
+tw('#device',B-.15,.4,{opacity:[0,1]},'soft');tw('#device',B-.15,.9,{blur:[18,0]});
+cam(B-.15,1.35,{S:.82,ux:720,uy:470,cx:1290,cy:550,rx:2,ry:-7},'out');fadeIn('#shade',B+.3,.6);capIn(0,B+.45);
+set('#cursor',0,{x:C.x,y:C.y});fadeIn('#cursor',B+.9,.2);
+mv(B+.9,.65,430,66+108+92);click(B+1.55);fadeIn('#ringQ',B+1.55,.12);fadeOut('#ph',B+1.7,.05);tw('#q',B+1.7,.75,{type:['','Pacific Crest']},'lin');
+cam(B+1.3,1.3,{S:1.08,ux:810,uy:330,ry:-4});
+CUS.forEach((c,i)=>{if(i!==2)tw('#lr'+i,B+2.4,.25,{opacity:[1,0]},'soft')});tw('#lr2',B+2.5,.45,{y:[0,-130]});
+fadeOut('#ringQ',B+2.6,.15);mv(B+2.75,.65,400,66+108+170+30);hl('l',2,B+3.2);set('#lh2',0,{opacity:0});click(B+3.75);
+
+// OVERVIEW
+B=T(2);capOut(0,B-.35);capIn(1,B-.05);
+fadeOut('#pList',B-.4,.2);tw('#pCus',B-.35,.4,{opacity:[0,1],y:[14,0]});fadeOut('#crL',B-.4,.15);fadeIn('#crV',B-.35,.2);
+cam(B-.4,1.1,{S:.95,ux:845,uy:430,ry:-5});
+['#m0','#m1','#oM','#oD','#oI','#oL','#oS'].forEach((s,i)=>tw(s,B-.2+i*.09,.6,{opacity:[0,1],y:[34,0]}));
+count('bal',BAL,B+.1,1.1);count('unp',NOPEN,B+.2,.7);
+mv(B+.5,1.0,640,300,'soft');cam(B+1.0,1.5,{S:1.16,ux:920,uy:400,cx:1315,ry:-3});
+mv(B+2.4,1.2,1000,480,'soft');cam(B+3.0,2.2,{S:1.05,ux:900,uy:560,ry:-5});
+const SC=130,scroll=(t,d,a,b)=>{tw('#cHead',t,d,{y:[-a,-b]},'inout');tw('#ov',t,d,{y:[-a,-b]},'inout');tw('#rail',t,d,{y:[-a,-b]},'inout');tw('#ordR',t,d,{y:[-a,-b]},'inout')};
+scroll(B+3.0,1.5,0,SC);scroll(B+5.2,.7,SC,0);
+cam(B+5.1,1.0,{cx:1290,S:.95,ux:845,uy:430,ry:-5});mv(B+5.1,.85,380,tabY(1));
+
+// generic section: click tab, rows land, push in and truck across the table
+function sec(k,n,tab,out,q,cnt){const b=T(k);fadeIn;click(b-.08);goTab(b,tab,out,'#sec_'+q);capOut(n-1,b-.3);capIn(n,b);rows(q,cnt,b+.12);return b}
+function exit(b,nextTab){const e=b+3*BAR;cam(e-1.35,1.1,{S:.95,ux:845,uy:430,cx:1290,ry:-5,rx:2});mv(e-1.1,.8,380,tabY(nextTab))}
+
+// 01 PRODUCTS
+B=sec(5,2,1,'#ov','a',5);fadeIn('#stepper',B,.4);
+SUBS.forEach((s,i)=>{count('an'+i+'_3',s[3],B+.3+i*.13,.7);tw('#ab'+i,B+.5+i*.13,.35,{opacity:[0,1],s:[.5,1]},'back')});
+cam(B+.6,1.4,{S:1.3,ux:870,uy:430,rx:4,ry:-9});mv(B+1.0,.7,760,rowY(0));hl('a',0,B+1.5,.75);
+mv(B+2.0,.45,770,rowY(1));hl('a',1,B+2.25,.6);mv(B+2.6,.45,790,rowY(2));hl('a',2,B+2.85,.6);
+cam(B+2.3,2.0,{S:1.14,ux:925,cx:1320,uy:450,ry:-5},'soft');mv(B+3.2,.5,850,rowY(3));hl('a',3,B+3.5,.6);mv(B+3.9,.5,830,rowY(4));hl('a',4,B+4.2,1.0);
+exit(B,3);
+
+// 02 ORDERS
+B=sec(8,3,3,'#sec_a','b',4);
+ORD.forEach((s,i)=>{count('bn'+i+'_2',s[2],B+.3+i*.13,.7);tw('#bb'+i,B+.6+i*.2,.4,{opacity:[0,1],s:[.4,1]},'back')});
+cam(B+.6,1.4,{S:1.32,ux:880,uy:410,rx:4,ry:7});mv(B+1.1,.7,820,rowY(0));hl('b',0,B+1.6,.8);
+mv(B+2.2,.5,840,rowY(1));hl('b',1,B+2.5,.8);cam(B+2.4,2.0,{S:1.14,ux:925,cx:1320,uy:440,ry:4},'soft');
+mv(B+3.1,.5,860,rowY(2));hl('b',2,B+3.4,.75);mv(B+3.9,.5,870,rowY(3));hl('b',3,B+4.2,1.0);
+exit(B,2);
+
+// 03 INVOICES
+B=sec(11,4,2,'#sec_b','c',4);
+INV.forEach((s,i)=>{count('cn'+i+'_3',s[3],B+.3+i*.13,.7);tw('#cb'+i,B+.6+i*.2,.4,{opacity:[0,1],s:[.4,1]},'back')});
+cam(B+.6,1.4,{S:1.3,ux:870,uy:410,rx:4,ry:-9});mv(B+1.1,.7,1000,rowY(3));hl('c',2,B+1.6,1.0);hl('c',3,B+1.6,1.0);
+mv(B+2.6,.6,1010,rowY(1));hl('c',0,B+3.0,2.1);hl('c',1,B+3.0,2.1);
+cam(B+2.4,2.0,{S:1.14,ux:925,cx:1320,uy:440,ry:-4},'soft');
+[0,1].forEach(i=>{tw('#cb'+i,B+3.1+i*.12,.18,{s:[1,1.18]});tw('#cb'+i,B+3.28+i*.12,.3,{s:[1.18,1]})});
+exit(B,6);
+
+// 04 LEDGER
+B=sec(14,5,6,'#sec_c','d',4);
+INV.forEach((s,i)=>{const p=s[2]==='Paid';count('dn'+i+'_1',s[3],B+.3+i*.1,.7);count('dn'+i+'_2',p?s[3]:0,B+1.1+i*.1,.7);tw(`#dn${i}_3`,B+.3+i*.1,.7,{num:[0,s[3]]},'soft');if(p)tw(`#dn${i}_3`,B+1.1+i*.1,.7,{num:[s[3],0]},'soft')});
+cam(B+.6,1.4,{S:1.3,ux:870,uy:410,rx:4,ry:7});mv(B+1.1,.8,900,rowY(3));hl('d',2,B+1.5,1.0);hl('d',3,B+1.5,1.0);
+mv(B+2.6,.6,1365,rowY(1));hl('d',0,B+2.9,2.2);hl('d',1,B+2.9,2.2);cam(B+2.4,2.0,{S:1.14,ux:925,cx:1320,uy:440,ry:4},'soft');
+exit(B,0);
+
+// SINGLE VIEW
+B=T(17);click(B-.08);capOut(5,B-.3);capIn(6,B);
+tw('#tabPill',B,.4,{y:[6*45,0]});fadeOut('#to6',B,.15);fadeIn('#to0',B,.15);fadeOut('#sec_d',B,.18);tw('#ov',B+.05,.35,{opacity:[0,1]});
+tw('#sl4',B,.4,{opacity:[1,0]});
+scroll(B+.7,1.2,0,SC);cam(B+.5,1.5,{S:.98,ux:845,uy:490,rx:0,ry:-4});fadeOut('#cursor',B+.6,.3);
+fadeIn('#ordR',B+2.3,.18);fadeOut('#ordR',B+2.95,.3);
+[['#oS',1.75],['#oI',2.85],['#oL',3.4],['#m0',4.05]].forEach(([s,d])=>{fadeIn(s+'R',B+d,.18);fadeOut(s+'R',B+d+.65,.3);tw(s,B+d,.25,{s:[1,1.03]});tw(s,B+d+.45,.4,{s:[1.03,1]})});
+cam(B+2.0,2.7,{S:1.02,ry:-2},'soft');
+
+// OUTRO
+B=T(20);capOut(6,B-.3);fadeOut('#stepper',B-.3,.3);fadeOut('#shade',B-.2,.6);
+cam(B-.3,1.5,{S:.72,ux:720,uy:470,cx:960,cy:690,rx:14,ry:0});cam(B+1.2,3.6,{S:.75,rx:8},'soft');
+blurIn('#o2',B+.35,.8,{b:34,s:1.15});
+build();
+
+/* ---------------- player ---------------- */
+const stage=document.getElementById('stage'),qs=new URLSearchParams(location.search);
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+let playing=true,tNow=0,last=performance.now();const sc=document.getElementById('sc'),tm=document.getElementById('tm'),pp=document.getElementById('pp');
+function show(t){tNow=t;render(t);sc.value=Math.round(t/DURATION*1000);tm.textContent=t.toFixed(1)+'s'}
+function loop(now){if(playing){tNow+=(now-last)/1000;if(tNow>DURATION)tNow=0;show(tNow)}last=now;requestAnimationFrame(loop)}
+pp.onclick=()=>{playing=!playing;pp.textContent=playing?'Pause':'Play'};
+document.getElementById('rs').onclick=()=>{show(0);playing=true;pp.textContent='Pause'};
+sc.oninput=()=>{playing=false;pp.textContent='Play';show(sc.value/1000*DURATION)};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pp.click()}});
+if(qs.has('notext'))document.body.classList.add('notext');
+if(qs.has('render')){document.getElementById('ui').style.display='none';playing=false;fit()}
+if(qs.has('t')){playing=false;pp.textContent='Play'}
+show(qs.has('t')?+qs.get('t'):0);if(!qs.has('render'))requestAnimationFrame(loop);
+window.render=render;window.DURATION=DURATION;
+</script>
+</body>
+</html>

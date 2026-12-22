@@ -8,19 +8,25 @@ Timeline (seconds) matches racknap-demo-notext-logo-720p.mp4:
  81.6 - 88.1  breakdown + riser, impact at 88.1 (end logo)
  88.1 - 98.2  final chord tail under the logo sound, fade out
 
+Other videos: set the timing with environment variables (defaults are D2):
+  DUR, BPM, T0 (first downbeat), END (final hit), GROOVE_BARS, INTRO_BARS, END_BARS, LAYER (bar where claps join)
+
 Usage: python3 make_music.py out.wav
 """
+import os
 import sys
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
 SR = 44100
-DUR = 98.2
-BPM = 112
+env_f = lambda k, d: float(os.environ.get(k, d))
+DUR = env_f("DUR", 98.2)
+BPM = env_f("BPM", 112)
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-T0 = 13.0                      # first downbeat of the groove
+T0 = env_f("T0", 13.0)
+END = env_f("END", 88.1)                      # first downbeat of the groove
 N = int(DUR * SR)
 rng = np.random.default_rng(7)
 
@@ -176,9 +182,10 @@ fx = stereo(N)
 clap_bus = stereo(N)
 kicks = []
 
-GROOVE_BARS = 32
-INTRO_BARS = 4               # 4.43 s -> 13.0 s
-END_BARS = 3                 # breakdown 81.57 s -> 88.0 s
+GROOVE_BARS = int(env_f("GROOVE_BARS", 32))
+LAYER = int(env_f("LAYER", 8))
+INTRO_BARS = int(env_f("INTRO_BARS", 4))               # 4.43 s -> 13.0 s
+END_BARS = int(env_f("END_BARS", 3))                 # breakdown 81.57 s -> 88.0 s
 
 # pad: from the logo all the way to the end (first chord starts early, quiet)
 first = bar_start(-INTRO_BARS)
@@ -193,7 +200,7 @@ for k in range(-INTRO_BARS + 1, GROOVE_BARS + END_BARS):
 # final chord (C major add9) held under the logo
 for m in (48, 55, 60, 64, 67, 74):
     seg = pad_note(m, 6.5, 0.11)
-    place(pad[:, 0], seg[:, 0], 88.1); place(pad[:, 1], seg[:, 1], 88.1)
+    place(pad[:, 0], seg[:, 0], END); place(pad[:, 1], seg[:, 1], END)
 
 # arpeggio: 16ths, from the 3rd intro bar through the breakdown
 pattern = [0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 3, 1, 2]
@@ -201,10 +208,10 @@ for k in range(-2, GROOVE_BARS + END_BARS):
     c = chord_at(k)
     for s in range(16):
         t = bar_start(k) + s * BEAT / 4
-        if t >= 88.0:
+        if t >= END - 0.1:
             break
         accent = 1.0 if s % 4 == 0 else 0.7
-        build = 0.55 if k < 0 else (0.8 if k < 8 else 1.0)
+        build = 0.55 if k < 0 else (0.8 if k < LAYER else 1.0)
         v = pluck(c['arp'][pattern[s]], 0.085 * accent * build)
         pan = 0.35 if s % 2 else -0.35
         place(arp[:, 0], v * (1 - pan) / 1.35, t)
@@ -223,11 +230,11 @@ for k in range(GROOVE_BARS):
         # off-beat open-ish hat
         h = hat(0.16, 0.05)
         place(drums[:, 0], h * 0.8, t + BEAT / 2); place(drums[:, 1], h, t + BEAT / 2)
-        if k >= 8:
+        if k >= LAYER:
             for s in (1, 3):
                 h2 = hat(0.06)
                 place(drums[:, 0], h2, t + s * BEAT / 4); place(drums[:, 1], h2 * 0.7, t + s * BEAT / 4)
-        if k >= 8 and beat in (1, 3):
+        if k >= LAYER and beat in (1, 3):
             cl = clap(0.32)
             place(clap_bus[:, 0], cl, t); place(clap_bus[:, 1], cl, t)
     # bass: 8ths with octave hop on the last two
@@ -245,11 +252,11 @@ place(fx[:, 0], r, T0 - 2 * BAR); place(fx[:, 1], r, T0 - 2 * BAR)
 im = impact(0.55)
 place(fx[:, 0], im, T0); place(fx[:, 1], im, T0)
 r2 = riser(2 * BAR, 0.24)
-place(fx[:, 0], r2, 88.1 - 2 * BAR); place(fx[:, 1], r2, 88.1 - 2 * BAR)
+place(fx[:, 0], r2, END - 2 * BAR); place(fx[:, 1], r2, END - 2 * BAR)
 im2 = impact(0.5)
-place(fx[:, 0], im2, 88.1); place(fx[:, 1], im2, 88.1)
+place(fx[:, 0], im2, END); place(fx[:, 1], im2, END)
 # soft mid-song lifts every 8 bars
-for k in (8, 16, 24):
+for k in range(LAYER, GROOVE_BARS, LAYER):
     rr = riser(BAR, 0.08)
     place(fx[:, 0], rr, bar_start(k) - BAR); place(fx[:, 1], rr, bar_start(k) - BAR)
 
@@ -288,7 +295,7 @@ mix = (verb(pad, 0.35) * duck[:, None]
 # overall envelope: quiet under the opening logo, fade at the very end
 env = np.ones(N)
 env *= np.clip((t - 1.4) / 3.0, 0, 1) * 0.65 + np.clip((t - 4.4) / 2.0, 0, 1) * 0.35
-env *= np.where(t > 94.5, np.clip((DUR - t) / (DUR - 94.5), 0, 1), 1)
+env *= np.where(t > DUR - 3.7, np.clip((DUR - t) / (3.7), 0, 1), 1)
 mix *= env[:, None]
 
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)

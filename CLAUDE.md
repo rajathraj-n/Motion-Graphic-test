@@ -29,3 +29,10 @@ Both versions:
 This video is titled **"D2 Catalog & pricing"**. Final deliverables are named
 `D2 Catalog & pricing (with text) <res>.mp4` and `D2 Catalog & pricing (no text) <res>.mp4`
 (res = 720p / 1080p / 4K), with the same title in the MP4 metadata.
+
+## D5 Customer 360 (60 s)
+- Script: "A 60-second clip opening one customer profile: their products, orders, invoices and ledger in a single view."
+- Page: `demo/d5-customer-360.html` (one page for both versions; `?notext` hides the overlay text). Customer: Pacific Crest IT.
+- Build everything: `cd demo && bash build-d5.sh 720 720p` (after approval: `1080 1080p` or `2160 4K`).
+- Section changes sit on music bars; the bar map is in the page's TIMELINE comment. Music: `assets/music-d5.wav`.
+- `compose-bookends.sh`, `add-music.sh`, `finalize.sh` and `make_music.py` take their timing and names from environment variables; the defaults are D2.

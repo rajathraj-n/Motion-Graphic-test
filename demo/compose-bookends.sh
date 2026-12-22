@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Your logo animation -> text-free demo (same timing as the original) -> your logo animation, held to 98.2 s.
+# Your logo animation -> text-free demo (same timing as the original) -> your logo animation, held to the full length.
+# Defaults are D2. Other videos: BASE=<page name> END=<end logo start> TOTAL=<length> bash compose-bookends.sh 720 text
 # Usage: bash compose-notext.sh [height=720] [variant=notext|text]
 set -euo pipefail
 cd "$(dirname "$0")"
-H=${1:-720}; V=${2:-notext}; W=$((H*16/9)); X=0.6; START=3.4; END=88.1; TOTAL=98.2
-LOGO=assets/racknap-logo-animation.mp4; MAIN=racknap-demo-${V}-nologo-${H}p.mp4; OUT=racknap-demo-${V}-logo-${H}p.mp4
+H=${1:-720}; V=${2:-notext}; W=$((H*16/9)); X=0.6; START=${START:-3.4}; END=${END:-88.1}; TOTAL=${TOTAL:-98.2}; BASE=${BASE:-racknap-demo}
+LOGO=assets/racknap-logo-animation.mp4; MAIN=${BASE}-${V}-nologo-${H}p.mp4; OUT=${BASE}-${V}-logo-${H}p.mp4
 L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOGO")
 HOLD=$(echo "$TOTAL - $END - $L" | bc -l); D2=$(printf '%.0f' "$(echo "$END*1000" | bc -l)")
 ffmpeg -y -v error -i "$LOGO" -i "$MAIN" -i "$LOGO" -filter_complex "\
