@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 H=${1:-720}; V=${2:-notext}; W=$((H*16/9)); X=0.6; START=${START:-3.4}; END=${END:-88.1}; TOTAL=${TOTAL:-98.2}; BASE=${BASE:-racknap-demo}
 LOGO=assets/racknap-logo-animation.mp4; MAIN=${BASE}-${V}-nologo-${H}p.mp4; OUT=${BASE}-${V}-logo-${H}p.mp4
 L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$LOGO")
-HOLD=$(echo "$TOTAL - $END - $L" | bc -l); D2=$(printf '%.0f' "$(echo "$END*1000" | bc -l)")
+HOLD=$(printf "%.3f" "$(echo "$TOTAL - $END - $L" | bc -l)"); D2=$(printf '%.0f' "$(echo "$END*1000" | bc -l)")
 ffmpeg -y -v error -i "$LOGO" -i "$MAIN" -i "$LOGO" -filter_complex "\
 [0:v]scale=$W:$H:flags=lanczos,fps=30,format=yuv420p,setsar=1[a];\
 [1:v]trim=start=$START:end=$(echo "$END + $X" | bc -l),setpts=PTS-STARTPTS,scale=$W:$H:flags=lanczos,fps=30,format=yuv420p,setsar=1[b];\
