@@ -3,7 +3,7 @@
 ## Delivery format (always)
 Every demo video is delivered as **two versions with identical timing, screens and camera**:
 1. **With text**: headlines, step captions, step bar, closing lines.
-2. **No text**: the same video with every overlay text hidden. Nothing else changes.
+2. **No text**: the same video with every overlay text hidden, and without the dark shading on the left (it only exists to back the captions). Nothing else changes.
 
 Both versions:
 - start and end with the client's logo animation `assets/racknap-logo-animation.mp4` (with its sound), dissolved over 0.6 s; the end logo holds;

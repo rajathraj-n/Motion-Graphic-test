@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Renders both finished versions: logo animation -> demo -> logo animation, with music. 98.2 s each.
-# Usage: bash render.sh [height=720]      (720, 1080 or 2160)
+# Usage: bash render.sh [height=720] [versions="1 0"]      height 720, 1080 or 2160; 1 = with text, 0 = no text
 set -euo pipefail
 cd "$(dirname "$0")"
 H=${1:-720}; W=$((H*16/9)); LABEL=${H}p; [ "$H" = 2160 ] && LABEL=4K
 LOGO=assets/racknap-logo-animation.mp4; TMP=$(mktemp -d); mkdir -p output
-for V in 1 0; do
+for V in ${2:-1 0}; do
   NAME=$([ $V = 1 ] && echo "with text" || echo "no text")
   node render.js "$H" "$V" "$TMP/$V.mp4"
   ffmpeg -y -v error -i "$LOGO" -i "$TMP/$V.mp4" -i "$LOGO" -i assets/music.wav -filter_complex "\

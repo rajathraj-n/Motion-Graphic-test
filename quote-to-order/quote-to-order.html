@@ -83,7 +83,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(-
 <script src="layers.js"></script><script>
 // Timeline of the video. Screens come from layers.js (node snapshot.js); render with: bash render.sh 720
 const DURATION=98.2,PAGES=['dash','f0','f1','f2','f3','qDraft','qSent','cust','qAcc','order','orders'],MODALS=['mDraft','mAwait','mAppr','mPrev','mAcc','mConv'],FR={};
-const VAR=new URLSearchParams(location.search).get('text');if(VAR==='0')document.getElementById('variant').textContent='.txt{display:none!important}';
+const VAR=new URLSearchParams(location.search).get('text');if(VAR==='0')document.getElementById('variant').textContent='.txt,#shade{display:none!important}';
 const EXTRA=`*{animation:none!important;transition:none!important;caret-color:transparent}html{scrollbar-width:none}.skip{display:none}
  .m,.m body{background:transparent!important}dialog{position:fixed!important;inset:0!important;margin:auto!important}
  .cpage{max-width:1010px;margin:0 auto;padding:40px 0;display:grid;gap:18px}.cptop{height:66px;background:#fff;border-bottom:1px solid #e4e7ec;display:flex;align-items:center;justify-content:space-between;padding:0 215px;font-size:15px}.cptop strong{font-size:18px}.cptop small{color:#667085;font-size:13px}
