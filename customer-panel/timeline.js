@@ -124,7 +124,7 @@ function timeline(){
  B=b(26);tw('#c5',B-.1,.35,{opacity:[1,0],blur:[0,14],x:[0,-30]},'in');fadeOut('#stepper',B-.1);fadeOut('#shade',B,.6);
  tw('#device',B,.9,{opacity:[1,.2],blur:[0,12]},'soft');cam(B,1.4,{S:1.2,ux:720,uy:430,cx:1000,cy:560,rx:10,ry:-18});cam(B+1.4,5.6,{S:1.08,ry:-10,rx:6,cx:960},'lin');
  set('#o1',B,{opacity:1});['#w1','#w2','#w3'].forEach((s,i)=>tw(s,B+.35+i*BAR/4,.55,{opacity:[0,1],blur:[22,0],y:[30,0]}));tw('#o1',B+2.7,.35,{opacity:[1,0],blur:[0,20],s:[1,1.08]},'in');
- blurIn('#o2',B+3.15);
+ blurIn('#o2',B+3.1);smearOut('#o2',END-.33);
  build();
 }
 
