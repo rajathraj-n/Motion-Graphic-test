@@ -1,0 +1,3 @@
+// Contact-sheet stills: node check.js outdir text(1|0) t1 t2 ...
+const {chromium}=require('playwright');(async()=>{const [o,v,...ts]=process.argv.slice(2);const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('ERR',e.stack));p.on('console',m=>console.log(m.text()));
+await p.goto('file://'+__dirname+'/quote-to-order.html?render=1&t=0&text='+v);await p.evaluate(()=>READY);for(const t of ts){await p.evaluate(t=>render(t),+t);await p.screenshot({path:`${o}/s${String((+t).toFixed(1)).padStart(5,'0')}.png`})}await b.close()})()
