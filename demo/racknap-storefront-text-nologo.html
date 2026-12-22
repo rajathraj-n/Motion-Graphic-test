@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D6 Your branded storefront in minutes</title>
+<style>
+@font-face{font-family:"Montserrat";src:url(assets/fonts/Montserrat.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Archivo";src:url(assets/fonts/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%}
+:root{--or:#F06023;--or2:#ff7a3d;--sec:#211E1E;--ink:#211E1E;--muted:#6f6a68;--line:#e8e4e2;--bg:#f7f6f5;--green:#177557;--tint:#fff0e9;--hd:"Montserrat",sans-serif;--bd:"Archivo",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--bd)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--sec);transform-origin:0 0;perspective:2400px;perspective-origin:1100px 540px}
+.abs{position:absolute}
+/* background */
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 40%,rgba(10,8,8,.75) 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(240,96,35,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(240,96,35,.15) 1px,transparent 1px);background-size:160px 160px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px)}
+#glowA{width:900px;height:900px;left:-380px;top:520px;background:radial-gradient(circle,rgba(240,96,35,.7),rgba(140,50,15,.3) 45%,transparent 70%)}
+#glowB{width:1000px;height:1100px;left:1500px;top:-200px;background:radial-gradient(circle,rgba(240,96,35,.6),rgba(120,45,15,.28) 45%,transparent 70%)}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.45}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,30,30,.98) 0%,rgba(33,30,30,.94) 32%,rgba(33,30,30,0) 48%);pointer-events:none}
+#black{position:absolute;inset:0;background:#000;pointer-events:none}
+/* logo */
+.logo{position:absolute;width:800px;height:297px;transform-origin:center}
+.logo img{position:absolute;left:0;top:0;width:800px;height:297px}
+.logo .ringglow{position:absolute;left:520px;top:-20px;width:260px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(240,96,35,.55),transparent 65%);filter:blur(30px)}
+/* big type */
+.big{position:absolute;left:0;width:1920px;text-align:center;font-family:var(--hd);font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.dual{position:relative;display:inline-block}
+.dual .o{position:absolute;left:0;top:0;color:var(--or2);opacity:0}
+.muted{color:#8f8784}
+.or{color:var(--or2)}
+/* captions */
+.cap{position:absolute;left:130px;top:330px;width:580px;color:#fff}
+.cap .num{font:600 20px/1 var(--hd);color:var(--or2);letter-spacing:.2em;margin-bottom:26px}
+.cap h2{margin:0;font:700 62px/1.08 var(--hd);letter-spacing:-.025em}
+.cap h2 em{font-style:normal;color:var(--or2)}
+.cap p{margin:26px 0 0;font:400 25px/1.45 var(--bd);color:#a59d99;max-width:500px}
+#stepper{position:absolute;left:130px;top:860px;display:flex;gap:10px}
+.st{width:96px}
+.st .bar{height:3px;background:#3a3434;border-radius:2px;position:relative;overflow:hidden}
+.st .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or)}
+.st .lab{position:relative;margin-top:12px;font:500 14px var(--bd);color:#6e6764;white-space:nowrap}
+.st .lab b{position:absolute;left:0;top:0;font-weight:500;color:#fff;opacity:0}
+/* device */
+#device{position:absolute;left:0;top:0;width:1440px;height:940px;transform-origin:0 0;border-radius:18px;background:#2b2626;border:1px solid #453d3b;box-shadow:0 60px 140px rgba(0,0,0,.55),0 30px 160px rgba(240,96,35,.22);overflow:hidden}
+.chrome{height:40px;display:flex;align-items:center;padding:0 16px;gap:8px}
+.chrome .d{width:12px;height:12px;border-radius:50%;background:#4a4240}
+.url{position:absolute;left:470px;top:8px;width:500px;height:24px;border-radius:7px;background:#3a3333;color:#b5aca9;font:500 12px/24px var(--bd);text-align:center}
+#screen{position:absolute;left:0;top:40px;width:1440px;height:900px;background:var(--bg);overflow:hidden;color:var(--ink);font-size:14px}
+.hdr{position:absolute;left:0;top:0;right:0;height:66px;background:#fff;border-bottom:1px solid var(--line)}
+.hdr img{position:absolute;left:18px;top:8px;height:50px}
+.crumb{position:absolute;left:206px;top:24px;font:500 13px var(--bd);white-space:nowrap}
+.crumb span{position:absolute;left:0;top:0}
+.hsearch{position:absolute;left:694px;top:13px;width:196px;height:40px;border:1px solid var(--line);border-radius:8px;background:#f7f6f5;font:13px/38px var(--bd);color:#8a8381;padding-left:40px}
+.hbtn{position:absolute;top:15px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 14px/34px var(--bd);padding:0 14px}
+.avatar{position:absolute;left:1270px;top:17px;width:32px;height:32px;border-radius:50%;background:var(--tint);color:#a13e12;font:600 11px/32px var(--bd);text-align:center}
+.uname{position:absolute;left:1310px;top:15px;font:700 13px var(--hd)}
+.uname small{display:block;font:400 11px var(--bd);color:var(--muted);margin-top:2px}
+.side{position:absolute;left:0;top:66px;width:252px;bottom:0;background:#fff;border-right:1px solid var(--line)}
+#actPill{position:absolute;left:12px;top:13px;width:228px;height:44px;border-radius:8px;background:var(--tint)}
+.ni{position:absolute;left:12px;width:228px;height:44px;font:500 14px/44px var(--bd);padding-left:45px;color:var(--ink)}
+.ni svg{position:absolute;left:12px;top:13px;width:18px;height:18px;fill:none;stroke:#4a4240;stroke-width:1.7}
+.sub{position:absolute;left:62px;font:500 13px var(--bd);color:#544c4a;white-space:nowrap}
+.sub .on{position:absolute;left:0;top:0;color:#a13e12;font-weight:600;opacity:0}
+.sub .dot{position:absolute;left:-30px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--or);opacity:0}
+.vline{position:absolute;left:34px;top:508px;width:1px;height:170px;background:var(--line)}
+.page{position:absolute;left:252px;top:66px;right:0;bottom:0}
+.eyebrow{position:absolute;left:32px;top:30px;font:700 11px var(--hd);letter-spacing:.16em;color:#c2491a}
+.h1{position:absolute;left:32px;top:48px;font:700 28px var(--hd);letter-spacing:-.02em;white-space:nowrap}
+.btn{position:absolute;height:38px;border:1px solid var(--line);border-radius:7px;background:#fff;font:600 14px/36px var(--bd);padding:0 14px;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.panel{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.th{position:absolute;font:500 12.5px var(--bd);color:#4a4240;white-space:nowrap}
+.row{position:absolute;left:0;right:0;border-top:1px solid #f0edeb;background:#fff}
+.cb{position:absolute;width:15px;height:15px;border:1.5px solid #a39b98;border-radius:3px;background:#fff}
+.cb i{position:absolute;inset:-1.5px;border-radius:3px;background:var(--or);opacity:0}
+.cb i svg{position:absolute;left:1px;top:1px;width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none}
+.mono{position:absolute;width:33px;height:33px;border-radius:7px;background:#f1eeec;color:#5f5654;font:700 10px/33px var(--hd);text-align:center}
+.cm{position:absolute;font:600 13.5px var(--bd);color:var(--ink);white-space:nowrap}
+.cs{position:absolute;font:400 11.5px var(--bd);color:var(--muted);white-space:nowrap}
+.cell{position:absolute;font:400 14.5px var(--bd);color:#2e2928;white-space:nowrap}
+.badge{position:absolute;height:20px;padding:0 7px;border-radius:4px;font:500 11px/20px var(--bd);white-space:nowrap}
+.b-ok{background:#e6f4ee;color:var(--green)}
+.b-err{background:#f2f0ef;color:#5f5654}
+.b-live{background:var(--or);color:#fff}
+.kebab{position:absolute;width:34px;height:34px;border:1px solid var(--line);border-radius:7px}
+.kebab:after{content:"⋮";position:absolute;left:0;right:0;top:4px;text-align:center;color:var(--or);font:700 17px var(--bd)}
+.av{position:absolute;width:32px;height:32px;border-radius:50%;background:#f1eeec;font:600 11px/32px var(--bd);text-align:center;color:#5f5654}
+.tabs{position:absolute;left:20px;top:0;height:56px;font:500 13px/56px var(--bd);color:#544c4a;white-space:nowrap}
+.pill{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#f2f0ef;font:500 10.5px/18px var(--bd);text-align:center;margin-left:6px}
+.input{position:absolute;height:42px;border:1px solid #dcd6d3;border-radius:8px;background:#fff;font:400 15px/40px var(--bd);padding:0 12px;color:var(--ink);white-space:nowrap}
+.input .ring{position:absolute;inset:-3px;border:2px solid var(--or);border-radius:10px;opacity:0}
+.lbl{position:absolute;font:500 14px var(--bd);color:var(--ink)}
+/* dashboard */
+.kpi{position:absolute;top:92px;width:269px;height:162px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.kpi .k1{position:absolute;left:20px;top:28px;font:400 13px var(--bd);color:#544c4a}
+.kpi .k2{position:absolute;left:20px;top:62px;font:700 30px var(--hd);letter-spacing:-.02em}
+.kpi .k3{position:absolute;left:20px;top:112px;font:400 11px var(--bd);color:var(--muted)}
+.kpi .k4{position:absolute;left:20px;top:132px;font:400 11px var(--bd);color:var(--muted)}
+.kpi .ic{position:absolute;right:20px;top:20px;width:32px;height:32px;border:1px solid #f6c4ad;border-radius:7px;background:#fff8f4}
+.bar{position:absolute;height:6px;border-radius:3px;background:#efebe9}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--or)}
+/* modal */
+.backdrop{position:absolute;inset:0;background:rgba(80,70,66,.42)}
+.modal{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(33,30,30,.3);overflow:hidden}
+.mhead{position:absolute;left:0;right:0;top:0;height:86px;border-bottom:1px solid var(--line)}
+.mhead h3{position:absolute;left:25px;top:20px;margin:0;font:700 19px var(--hd)}
+.mhead p{position:absolute;left:25px;top:52px;margin:0;font:400 12px var(--bd);color:var(--muted)}
+.mx{position:absolute;right:28px;top:26px;font:400 22px var(--bd);color:#333}
+.mfoot{position:absolute;left:0;right:0;bottom:0;height:68px;background:#faf9f8;border-top:1px solid var(--line)}
+.seg{position:absolute;top:108px;height:3px;border-radius:2px;background:#ece8e6;overflow:hidden}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or)}
+.estep{position:absolute;left:25px;top:128px;font:700 11px var(--hd);letter-spacing:.16em;color:#c2491a}
+.spin{position:absolute;width:16px;height:16px;border:2.5px solid rgba(240,96,35,.25);border-top-color:var(--or);border-radius:50%}
+.spin.wh{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+.toast{position:absolute;right:28px;bottom:28px;height:52px;border-radius:10px;background:var(--sec);color:#fff;font:500 14px/52px var(--bd);padding:0 20px 0 48px;box-shadow:0 14px 34px rgba(0,0,0,.25);white-space:nowrap}
+.toast:before{content:"";position:absolute;left:18px;top:17px;width:18px;height:18px;border-radius:50%;background:#2fb57f}
+.toast:after{content:"";position:absolute;left:23px;top:21px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.track{position:absolute;height:6px;border-radius:3px;background:#ece8e6}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--or)}
+.knob{position:absolute;width:24px;height:24px;margin:-9px 0 0 -12px;border-radius:50%;background:#fff;border:2px solid var(--or);box-shadow:0 2px 8px rgba(240,96,35,.35)}
+/* store */
+#store{position:absolute;inset:0;background:#f7f6f5}
+.card{position:absolute;width:420px;height:470px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(33,30,30,.06)}
+.tile{position:absolute;left:28px;top:28px;width:64px;height:64px;border-radius:14px;font:700 22px/64px var(--hd);text-align:center;color:#fff}
+.card h4{position:absolute;left:28px;top:118px;margin:0;font:700 20px var(--hd);letter-spacing:-.01em}
+.card .vend{position:absolute;left:28px;top:150px;font:500 13px var(--bd);color:var(--muted)}
+.card .desc{position:absolute;left:28px;top:186px;width:360px;font:400 14.5px/1.55 var(--bd);color:#544c4a}
+.card .price{position:absolute;left:28px;top:288px;font:700 40px var(--hd);letter-spacing:-.02em}
+.card .per{position:absolute;left:28px;top:342px;font:400 13px var(--bd);color:var(--muted)}
+.card .add{position:absolute;left:28px;right:28px;bottom:28px;height:46px;border-radius:9px;background:var(--or);color:#fff;font:600 15px/46px var(--bd);text-align:center}
+.new{position:absolute;right:28px;top:28px;height:24px;padding:0 10px;border-radius:12px;background:var(--tint);color:#c2491a;font:600 12px/24px var(--bd)}
+#cart{position:absolute;left:1000px;top:0;width:440px;height:900px;background:#fff;box-shadow:-20px 0 60px rgba(33,30,30,.18)}
+/* cursor */
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px;z-index:50}
+#cursor svg{width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:3px solid var(--or);background:rgba(240,96,35,.15);z-index:49}
+/* end */
+#wipeO,#wipeW{position:absolute;left:960px;top:540px;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;border-radius:50%}
+#wipeO{background:var(--or)}#wipeW{background:#fff}
+.cta{position:absolute;left:820px;top:760px;width:280px;height:62px;border-radius:12px;background:var(--or);color:#fff;font:700 20px/62px var(--hd);text-align:center}
+#ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(20,20,20,.85);padding:8px 14px;border-radius:10px;color:#ddd;font:12px sans-serif;z-index:99;opacity:.15;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{background:#333;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+#ui input{width:460px}
+
+/* D6 storefront */
+.wd{position:absolute;top:13px;width:9px;height:9px;border-radius:50%;background:#d8d1ce}
+.area{white-space:normal!important;line-height:1.4!important;padding:10px 12px!important}
+.input{font-size:14px}
+.li{position:absolute;left:14px;width:200px;height:60px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.li svg{position:absolute;left:12px;top:14px;padding:6px;width:32px;height:32px;border-radius:8px;background:var(--tint);fill:none;stroke:#c2491a;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.li b{position:absolute;left:54px;top:12px;font:600 14px var(--bd);white-space:nowrap}.li span{position:absolute;left:54px;top:33px;font:400 11.5px var(--bd);color:var(--muted);white-space:nowrap}
+.li i{position:absolute;inset:-1px;border:2px solid var(--or);border-radius:10px;opacity:0}
+.ghost{position:absolute;left:14px;top:12px;height:46px;padding:0 20px 0 18px;border-radius:10px;background:#fff;border:2px solid var(--or);font:700 15px/42px var(--bd);box-shadow:0 18px 40px rgba(33,30,30,.28);z-index:48;opacity:0;white-space:nowrap}
+.kb{position:absolute;left:0;width:1100px}
+.sel{position:absolute;inset:0;border:4px solid var(--or);opacity:0;z-index:4}.sel u{position:absolute;left:0;top:0;height:32px;padding:0 14px;background:var(--or);color:#fff;font:600 17px/30px var(--bd);text-decoration:none}
+.snav{position:absolute;left:0;top:0;width:1100px;height:76px;background:#fff;border-bottom:1px solid var(--line);z-index:6}.snav b{position:absolute;left:96px;top:0;font:700 20px/76px var(--hd)}.snav span{position:absolute;top:0;font:500 16px/76px var(--bd);white-space:nowrap}.slogo{position:absolute;left:56px;top:24px;width:28px;height:28px;border-radius:9px 14px 9px 14px;background:var(--or)}
+.hero{position:absolute;inset:0;overflow:hidden}.hero.lt{background:linear-gradient(115deg,#fff1ea,#ffd9c7);--tl:#fff;--tb:#f3d9cd}.hero.dk{background:radial-gradient(circle at 85% 40%,#5a2a16,#211E1E 62%);color:#fff;--tl:#2f2928;--tb:#4a3d39}
+.hh{left:56px;top:88px;width:600px;font:700 42px/1.16 var(--hd);letter-spacing:-.025em}
+.sbtn{height:46px;padding:0 22px;border-radius:9px;background:var(--or);color:#fff;font:600 16px/46px var(--bd);white-space:nowrap;min-width:60px}.sbtn.alt{background:none;border:1.5px solid currentColor;color:inherit;line-height:43px}.sbtn.alt2{background:#fff;color:#211E1E;border:1.5px solid #211E1E;line-height:43px}
+.ttl{position:absolute;left:0;right:0;text-align:center;font:700 30px var(--hd);letter-spacing:-.02em}.stl{position:absolute;left:0;right:0;text-align:center;font:400 17px var(--bd);color:#6f6a68}
+.sc{position:absolute;width:316px;background:#fff;border:1px solid var(--line);border-radius:14px}.sc b,.sc span{position:absolute;white-space:nowrap}.sc em{position:absolute;right:18px;top:-14px;height:28px;padding:0 12px;border-radius:14px;background:var(--or);color:#fff;font:600 13px/28px var(--bd)}
+.nr{position:absolute;left:32px;width:476px;height:62px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 15px/60px var(--bd);padding-left:56px}.nr .hi{position:absolute;inset:-1px;border:2px solid var(--or);background:rgba(240,96,35,.06);border-radius:10px;opacity:0}
+.nr .cb,.opt .cb{left:20px;top:21px;width:19px;height:19px}.nr .cb i svg,.opt .cb i svg{left:1px;top:1px;width:17px;height:17px}.nr em{position:absolute;right:20px;font:400 13px/60px var(--bd);color:var(--muted)}
+.opt{position:absolute;left:25px;right:25px;height:70px;border:1px solid var(--line);border-radius:10px}
+#shade{background:linear-gradient(90deg,rgba(31,28,27,.98) 0%,rgba(31,28,27,.97) 31%,rgba(31,28,27,.88) 36%,rgba(31,28,27,.45) 42%,rgba(31,28,27,0) 48%)}
+#logoA,#logoB,#wipeO,#wipeW,#tag2,#cta{display:none!important}</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="abs" style="inset:0">
+    <div id="grid"></div><div id="glowA" class="glow"></div><div id="glowB" class="glow"></div>
+    <div class="star" style="left:310px;top:180px"></div><div class="star" style="left:1520px;top:820px"></div><div class="star" style="left:880px;top:950px"></div>
+    <div class="star" style="left:1700px;top:300px"></div><div class="star" style="left:150px;top:640px"></div><div class="star" style="left:1180px;top:110px"></div>
+    <div id="vig"></div>
+  </div>
+
+  <!-- intro logo (reversed colour: white type, orange mark) -->
+  <div id="logoA" class="logo" style="left:560px;top:391px">
+    <div class="ringglow" id="aGlow"></div>
+    <img id="aRing" src="assets/logo_ring.png" alt="">
+    <img id="aRk" src="assets/logo_rk_w.png" alt="">
+    <img id="aEasy" src="assets/logo_easy_w.png" alt="">
+    <img id="aTag" src="assets/logo_tag.png" alt="">
+  </div>
+
+  <!-- hook -->
+  <div id="h1" class="big" style="top:474px;font-size:84px">Your branded storefront, <span class="dual">in minutes.<span class="o">in minutes.</span></span></div>
+  <div id="h2" class="big" style="top:470px;font-size:92px">No code. <span class="dual">Just drag and drop.<span class="o">Just drag and drop.</span></span></div>
+  <div id="h3" class="big" style="top:482px;font-size:76px"><span class="muted">From blank page</span> to live, in five steps.</div>
+
+  <!-- device -->
+  <div id="device">
+    <div class="chrome"><span class="d"></span><span class="d"></span><span class="d"></span>
+      <div class="url"><span id="url1" class="abs" style="left:0;right:0">app.racknapeasy.com</span><span id="url2" class="abs" style="left:0;right:0;opacity:0">contoso.racknap.com/microsoft-365-for-business</span></div></div>
+    <div id="screen">
+      <div class="hdr">
+        <img src="assets/logo.png" alt="">
+        <div class="crumb"><span id="crL"><span style="position:static;color:var(--muted)">Settings&nbsp;&nbsp;›&nbsp;&nbsp;</span>CMS management</span><span id="crB" style="opacity:0"><span style="position:static;color:var(--muted)">CMS management&nbsp;&nbsp;›&nbsp;&nbsp;</span>Page builder</span></div>
+        <div class="hsearch">Search anything…</div>
+        <div class="hbtn" style="left:942px">Quick links</div><div class="hbtn" style="left:1084px">Contoso Cloud</div>
+        <div class="avatar">AM</div><div class="uname">Alex Morgan<small>Partner admin</small></div>
+      </div>
+      <div class="side">
+        <div class="abs" style="left:12px;top:342px;width:228px;height:44px;border-radius:8px;background:var(--tint)"></div>
+        <div class="ni" style="top:13px"><svg viewBox="0 0 18 18"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/><rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>Dashboard</div>
+        <div class="ni" style="top:60px"><svg viewBox="0 0 18 18"><circle cx="8" cy="6" r="4"/><path d="M1 17c1-4 4-5 7-5s6 1 7 5"/></svg>Accounts</div>
+        <div class="ni" style="top:107px"><svg viewBox="0 0 18 18"><path d="M9 1l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V4z"/></svg>Subscriptions</div>
+        <div class="ni" style="top:154px"><svg viewBox="0 0 18 18"><path d="M3 15A7 7 0 1 1 15 6"/><path d="M9 9l6-6"/></svg>Marketing</div>
+        <div class="ni" style="top:201px"><svg viewBox="0 0 18 18"><rect x="3" y="1" width="12" height="16" rx="2"/><path d="M6 6h6M6 10h6"/></svg>Billing</div>
+        <div class="ni" style="top:248px"><svg viewBox="0 0 18 18"><path d="M9 16S1 11 1 6a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/></svg>Support</div>
+        <div class="ni" style="top:295px"><svg viewBox="0 0 18 18"><path d="M2 1v16h15M6 13V9M10 13V5M14 13V8"/></svg>Reports</div>
+        <div class="ni" style="top:342px;font-weight:600"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="9" r="7"/></svg>Settings</div>
+        <div class="vline" style="top:394px;height:170px"></div>
+        <div class="sub" style="top:402px">User management</div>
+        <div class="sub" style="top:437px;color:#a13e12;font-weight:600">CMS management<span class="dot" style="opacity:1"></span></div>
+        <div class="sub" style="top:472px">Themes</div><div class="sub" style="top:507px">Notifications</div><div class="sub" style="top:542px">Email &amp; system URLs</div>
+      </div>
+
+      <!-- ===== Storefront pages ===== -->
+      <div id="pList" class="page">
+        <div class="eyebrow">CMS MANAGEMENT</div><div class="h1">Storefront pages</div>
+        <div id="bNav" class="btn" style="left:744px;top:38px"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Header &amp; navigation</div>
+        <div class="btn" style="left:934px;top:38px">Footer</div>
+        <div id="bAdd" class="btn pri" style="left:1012px;top:38px;width:144px;justify-content:center"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>Add page</div>
+        <div class="cs" style="left:33px;top:92px;font-size:14px">Pages that appear on contoso.racknap.com</div>
+        <div class="panel" style="left:32px;top:128px;width:1124px;height:640px">
+          <div class="abs" style="left:0;right:0;top:0;height:50px;background:#faf9f8"></div>
+          <div class="th" style="left:28px;top:17px">Page name</div><div class="th" style="left:380px;top:17px">Page URL</div><div class="th" style="left:680px;top:17px">Page type</div><div class="th" style="left:850px;top:17px">Status</div><div class="th" style="left:986px;top:17px">Updated</div>
+          <div class="abs" style="left:0;right:0;top:50px;height:600px;overflow:hidden"><div id="lNew" class="row" style="top:0;height:66px;background:#fff6f1;opacity:0"><div class="cm" style="left:28px;top:23px;font-size:15px">Microsoft 365 for Business</div><div class="cell" style="left:380px;top:23px;color:#6f6a68">/microsoft-365-for-business</div><div class="cell" style="left:680px;top:23px">Landing page</div><div class="badge b-err" style="left:850px;top:23px">Draft</div><div class="cell" style="left:986px;top:23px">Just now</div></div><div id="lRows" class="abs" style="left:0;right:0;top:0"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== Builder ===== -->
+      <div id="pBuild" class="abs" style="left:0;top:0;width:1440px;height:900px;opacity:0;pointer-events:none">
+        <div class="abs" style="left:252px;top:66px;width:1188px;height:834px;background:#efecea"></div>
+        <!-- canvas -->
+        <div class="abs" style="left:500px;top:144px;width:660px;height:756px;border-radius:12px 12px 0 0;background:#fff;box-shadow:0 10px 34px rgba(33,30,30,.13);overflow:hidden">
+          <div class="abs" style="left:0;right:0;top:0;height:34px;background:#f7f5f4;border-bottom:1px solid var(--line)"><i class="wd" style="left:14px"></i><i class="wd" style="left:29px"></i><i class="wd" style="left:44px"></i><div class="abs" style="left:150px;width:360px;top:6px;height:22px;border-radius:6px;background:#fff;border:1px solid var(--line);font:500 11px/20px var(--bd);text-align:center;color:#6f6a68">contoso.racknap.com/microsoft-365-for-business</div></div>
+          <div class="abs" style="left:0;top:34px;width:660px;height:722px;overflow:hidden"><div style="position:absolute;width:1100px;transform:scale(.6);transform-origin:0 0"><div id="pgIn" class="abs" style="width:1100px">
+            <div class="abs" id="dz" style="left:26px;right:26px;top:102px;height:300px;border:3px dashed #d5cdc9;border-radius:18px"><div class="abs" id="dzOn" style="inset:-3px;border:3px dashed var(--or);border-radius:18px;background:#fff3ec;opacity:0"></div><div class="abs" style="left:0;right:0;top:112px;text-align:center;font:700 24px var(--hd)">Drag blocks here<div style="font:400 19px var(--bd);color:#6f6a68;margin-top:10px">Pick a block from the library and drop it on the page</div></div></div>
+            <div class="snav"><div class="slogo"></div><b>Contoso Cloud</b><span  style="right:462px;">Home</span><span  style="right:366px;">Products</span><span  style="right:282px;">Support</span><span id="n365" style="right:44px;color:#c2491a;font-weight:600">Microsoft 365</span><span id="nCon" style="right:172px">Contact us</span></div><div id="kHero" class="kb" style="height:330px;top:0"><div class="hero lt"><div class="abs" style="left:56px;top:44px;height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--tb);background:var(--tl);font:600 14px/30px var(--bd)">Microsoft 365</div><div class="hh abs"></div><div class="abs" style="left:56px;top:200px;width:620px;font:400 18px/1.5 var(--bd);opacity:.78">Buy, provision and manage Microsoft 365 licenses from one storefront.</div><div class="abs" style="left:56px;top:266px;display:flex;gap:12px"><div class="sbtn hb"></div><div class="sbtn alt">Compare plans</div></div><div class="abs" style="left:704px;top:56px"><div class="abs" style="left:0px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></div><div class="abs" style="left:112px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg></div><div class="abs" style="left:224px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.500 4.500 0 0 1 0 9z"/></svg></div><div class="abs" style="left:0px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4z"/></svg></div><div class="abs" style="left:112px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg></div><div class="abs" style="left:224px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div></div></div><div id="hDark" class="abs" style="inset:0"><div class="hero dk"><div class="abs" style="left:56px;top:44px;height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--tb);background:var(--tl);font:600 14px/30px var(--bd)">Microsoft 365</div><div class="hh abs"></div><div class="abs" style="left:56px;top:200px;width:620px;font:400 18px/1.5 var(--bd);opacity:.78">Buy, provision and manage Microsoft 365 licenses from one storefront.</div><div class="abs" style="left:56px;top:266px;display:flex;gap:12px"><div class="sbtn hb"></div><div class="sbtn alt">Compare plans</div></div><div class="abs" style="left:704px;top:56px"><div class="abs" style="left:0px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></div><div class="abs" style="left:112px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg></div><div class="abs" style="left:224px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.500 4.500 0 0 1 0 9z"/></svg></div><div class="abs" style="left:0px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4z"/></svg></div><div class="abs" style="left:112px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg></div><div class="abs" style="left:224px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div></div></div></div><div class="sel" id="sHero"><u>Hero banner</u></div></div><div id="kPlans" class="kb" style="height:430px;top:0;background:#fff"><div class="ttl" style="top:38px">Choose your plan</div><div class="stl" style="top:82px">Monthly or annual commitment. Prices per user, excluding tax.</div><div class="sc" style="left:56px;top:136px;height:258px"><b style="left:24px;top:26px;font:700 18px var(--hd)">Business Basic</b><b style="left:24px;top:58px;font:700 34px var(--hd);letter-spacing:-.02em">$6.00<small style="font:400 15px var(--bd);color:#6f6a68;letter-spacing:0"> user/month</small></b><span style="left:24px;top:116px;font:400 15px/1.65 var(--bd);color:#4a4240">✓ Web &amp; mobile Office apps<br>✓ 1 TB OneDrive</span><div class="sbtn alt2" style="position:absolute;left:24px;right:24px;bottom:22px;padding:0;text-align:center">Buy now</div></div><div class="sc" style="left:392px;top:136px;height:258px;border:2px solid var(--or)"><b style="left:24px;top:26px;font:700 18px var(--hd)">Business Standard</b><b style="left:24px;top:58px;font:700 34px var(--hd);letter-spacing:-.02em">$12.50<small style="font:400 15px var(--bd);color:#6f6a68;letter-spacing:0"> user/month</small></b><span style="left:24px;top:116px;font:400 15px/1.65 var(--bd);color:#4a4240">✓ Desktop Office apps<br>✓ Everything in Basic</span><div class="sbtn " style="position:absolute;left:24px;right:24px;bottom:22px;padding:0;text-align:center">Buy now</div><em>Most popular</em></div><div class="sc" style="left:728px;top:136px;height:258px"><b style="left:24px;top:26px;font:700 18px var(--hd)">Business Premium</b><b style="left:24px;top:58px;font:700 34px var(--hd);letter-spacing:-.02em">$22.00<small style="font:400 15px var(--bd);color:#6f6a68;letter-spacing:0"> user/month</small></b><span style="left:24px;top:116px;font:400 15px/1.65 var(--bd);color:#4a4240">✓ Advanced security<br>✓ Everything in Standard</span><div class="sbtn alt2" style="position:absolute;left:24px;right:24px;bottom:22px;padding:0;text-align:center">Buy now</div></div><div class="sel" id="sPlans"><u>Plans &amp; pricing</u></div></div><div id="kFeat" class="kb" style="height:300px;top:0;background:#f7f5f4"><div class="ttl" style="top:36px">Why buy from Contoso Cloud</div><div class="stl" style="top:80px">A local partner handles licensing, billing and support.</div><div class="sc" style="left:56px;top:126px;height:140px"><svg class="abs" style="left:22px;top:22px" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b style="left:22px;top:62px;font:700 18px var(--hd)">Instant provisioning</b><span style="left:22px;top:92px;font:400 15px var(--bd);color:#6f6a68">Seats are live minutes after checkout.</span></div><div class="sc" style="left:392px;top:126px;height:140px"><svg class="abs" style="left:22px;top:22px" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><b style="left:22px;top:62px;font:700 18px var(--hd)">One monthly invoice</b><span style="left:22px;top:92px;font:400 15px var(--bd);color:#6f6a68">All vendors on a single bill.</span></div><div class="sc" style="left:728px;top:126px;height:140px"><svg class="abs" style="left:22px;top:22px" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="2" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg><b style="left:22px;top:62px;font:700 18px var(--hd)">Local support</b><span style="left:22px;top:92px;font:400 15px var(--bd);color:#6f6a68">Real people, same time zone.</span></div><div class="sel" id="sFeat"><u>Feature grid</u></div></div><div id="kCta" class="kb" style="height:220px;top:0;background:#211E1E"><div class="ttl" style="top:46px;color:#fff">Not sure which plan fits?</div><div class="stl" style="top:92px;color:#c9c0bc">Our licensing team replies within one business day.</div><div class="sbtn" style="position:absolute;left:470px;top:140px;width:160px;padding:0;text-align:center">Talk to sales</div><div class="sel" id="sCta"><u>Call to action</u></div></div><div id="kFoot" class="kb" style="height:60px;top:0;color:#8a8381;font:400 14px/60px var(--bd);padding:0 56px;background:#fff">© 2026 Contoso Cloud<span style="position:absolute;right:56px">Powered by RackNap Easy</span></div>
+            <div id="dl" class="abs" style="left:0;width:1100px;top:0;height:0;opacity:0;z-index:9"><div class="abs" style="left:0;right:0;top:-4px;height:8px;border-radius:4px;background:var(--or)"></div><div class="abs" style="left:480px;top:-19px;width:140px;height:38px;border-radius:19px;background:var(--or);color:#fff;font:700 18px/38px var(--bd);text-align:center">Drop here</div></div>
+          </div></div></div>
+        </div>
+        <!-- library -->
+        <div class="abs" style="left:252px;top:124px;width:228px;height:776px;background:#fff;border-right:1px solid var(--line)"><div class="abs" style="left:16px;top:16px;font:700 14px var(--hd)">Block library</div><div id="lib"></div></div>
+        <!-- inspector -->
+        <div class="abs" style="left:1180px;top:124px;width:260px;height:776px;background:#fff;border-left:1px solid var(--line)">
+          <div id="iPage" class="abs" style="inset:0"><div class="abs" style="left:20px;top:20px;font:700 15px var(--hd)">Page settings</div>
+            <div class="lbl" style="left:20px;top:66px">Page name</div><div class="input" style="left:20px;top:90px;width:220px;font-size:13.5px">Microsoft 365 for Business</div>
+            <div class="lbl" style="left:20px;top:152px">Page URL</div><div class="input" style="left:20px;top:176px;width:220px;font-size:13.5px;overflow:hidden">/microsoft-365-for-business</div>
+            <div class="lbl" style="left:20px;top:238px">Page type</div><div class="input" style="left:20px;top:262px;width:220px;font-size:13.5px">Landing page</div>
+            <div class="abs" style="left:20px;top:334px;width:220px;padding:14px;border-radius:10px;background:var(--tint);color:#a13e12;font:500 13px/1.45 var(--bd)">Select a block to edit its text, colour and layout.</div></div>
+          <div id="iHero" class="abs" style="inset:0;background:#fff;opacity:0"><div class="abs" style="left:20px;top:20px;font:700 15px var(--hd)">Hero banner</div>
+            <div class="lbl" style="left:20px;top:70px">Heading</div><div class="input area" style="left:20px;top:94px;width:220px;height:64px"><span id="tHead"></span><div class="ring" id="r1"></div></div>
+            <div class="lbl" style="left:20px;top:174px">Body text</div><div class="input area" style="left:20px;top:198px;width:220px;height:84px">Buy, provision and manage Microsoft 365 licenses from one storefront.</div>
+            <div class="lbl" style="left:20px;top:298px">Button label</div><div class="input" style="left:20px;top:322px;width:220px"><span id="tBtn"></span><div class="ring" id="r2"></div></div>
+            <div class="lbl" style="left:20px;top:384px">Background</div>
+            <div class="abs" style="left:20px;top:412px;width:34px;height:34px;border-radius:50%;background:#ffe3d6;border:1px solid #ddd5d1"></div><div class="abs" style="left:64px;top:412px;width:34px;height:34px;border-radius:50%;background:#211E1E;border:1px solid #ddd5d1"></div><div class="abs" style="left:108px;top:412px;width:34px;height:34px;border-radius:50%;background:#f1eeec;border:1px solid #ddd5d1"></div><div class="abs" style="left:152px;top:412px;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #ddd5d1"></div>
+            <div id="swR" class="abs" style="left:16px;top:408px;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--or)"></div>
+            <div class="lbl" style="left:20px;top:474px">Alignment</div><div class="abs" style="left:20px;top:498px;width:220px;height:38px;border-radius:8px;background:#f1eeec"><div class="abs" style="left:3px;top:3px;width:107px;height:32px;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);font:600 13px/32px var(--bd);text-align:center">Left</div><div class="abs" style="left:110px;top:3px;width:107px;font:500 13px/32px var(--bd);text-align:center;color:#6f6a68">Center</div></div></div>
+        </div>
+        <!-- toolbar -->
+        <div class="abs" style="left:252px;top:66px;width:1188px;height:58px;background:#fff;border-bottom:1px solid var(--line)">
+          <div id="bBack" class="abs" style="left:14px;top:11px;width:36px;height:36px;border:1px solid var(--line);border-radius:8px"><svg class="abs" style="left:9px;top:9px" width="16" height="16" fill="none" stroke="#211E1E" stroke-width="2"><path d="M10 2L4 8l6 6"/></svg></div>
+          <div class="cm" style="left:64px;top:20px;font:700 15px var(--hd)">Microsoft 365 for Business</div><div class="badge b-err" style="left:292px;top:19px">Draft</div><div id="bdPub" class="badge b-ok" style="left:292px;top:19px;opacity:0">Published</div>
+          <div class="abs" style="left:520px;top:10px;width:126px;height:38px;border-radius:9px;background:#f1eeec"><div class="abs" style="left:3px;top:3px;width:40px;height:32px;border-radius:7px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)"></div><svg class="abs" style="left:14px;top:10px" width="104" height="18" fill="none" stroke="#4a4240" stroke-width="1.7"><rect x="1" y="2" width="16" height="11" rx="1.5"/><path d="M6 16h6"/><rect x="43" y="1" width="12" height="16" rx="2"/><rect x="85" y="1" width="9" height="16" rx="2"/></svg></div>
+          <div id="bSave" class="btn" style="left:938px;top:10px">Save draft</div><div id="bPub" class="btn pri" style="left:1046px;top:10px;width:124px;justify-content:center"><svg viewBox="0 0 16 16"><path d="M8 10V2M4 6l4-4 4 4M2 14h12"/></svg>Publish</div>
+        </div>
+      </div>
+
+      <!-- ===== Header & navigation ===== -->
+      <div id="bk2" class="backdrop" style="opacity:0"></div>
+      <div id="sheet" class="abs" style="left:900px;top:0;width:540px;height:900px;background:#fff;box-shadow:-20px 0 60px rgba(33,30,30,.2);opacity:0">
+        <div class="abs" style="left:32px;top:32px;font:700 21px var(--hd);letter-spacing:-.01em">Header &amp; navigation management</div><div class="cs" style="left:32px;top:66px;font-size:14px">Choose the pages shown in your storefront header</div>
+        <div id="nRows"></div>
+        <div class="abs" style="left:0;right:0;bottom:0;height:88px;border-top:1px solid var(--line);background:#faf9f8"><div class="btn" style="left:246px;top:22px;height:44px">Cancel</div><div id="bNSave" class="btn pri" style="left:338px;top:22px;height:44px;width:170px;justify-content:center">Save navigation</div></div>
+      </div>
+
+      <!-- ===== Add page ===== -->
+      <div id="bk1" class="backdrop" style="opacity:0"></div>
+      <div id="mAdd" class="modal" style="left:430px;top:170px;width:580px;height:560px;opacity:0">
+        <div class="mhead"><h3>Add page</h3><p>Create a new page for your storefront.</p><div class="mx">×</div></div>
+        <div class="lbl" style="left:25px;top:108px">Page name</div><div class="input" style="left:25px;top:132px;width:530px"><span id="tName"></span><div class="ring" id="r3"></div></div>
+        <div class="lbl" style="left:25px;top:194px">Page URL</div><div class="input" style="left:25px;top:218px;width:530px"><span style="color:#8a8381">contoso.racknap.com/</span><span id="tSlug"></span></div>
+        <div class="lbl" style="left:25px;top:280px">Page type</div><div class="abs" style="left:25px;top:304px;width:530px;height:44px;border-radius:9px;background:#f1eeec"><div id="ptPill" class="abs" style="left:4px;top:4px;width:259px;height:36px;border-radius:7px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.14)"></div><div class="abs" style="left:4px;width:259px;font:600 14px/44px var(--bd);text-align:center">Content page</div><div class="abs" style="left:267px;width:259px;font:600 14px/44px var(--bd);text-align:center">Landing page</div></div>
+        <div class="lbl" style="left:25px;top:366px">Start from</div>
+        <div class="abs" style="left:25px;top:390px;width:259px;height:76px;border-radius:10px;border:2px solid var(--or);background:#fff6f1"><div class="cm" style="left:16px;top:15px;font-size:15px">Blank canvas</div><div class="cs" style="left:16px;top:41px;font-size:12.5px">Build with drag-and-drop blocks</div></div>
+        <div class="abs" style="left:296px;top:390px;width:259px;height:76px;border-radius:10px;border:1px solid var(--line)"><div class="cm" style="left:16px;top:16px;font-size:15px">Product template</div><div class="cs" style="left:16px;top:42px;font-size:12.5px">Hero, plans and FAQ ready-made</div></div>
+        <div class="mfoot"><div class="btn" style="left:276px;top:15px">Cancel</div><div id="bCreate" class="btn pri" style="left:363px;top:15px;width:192px;justify-content:center">Create &amp; open builder</div></div>
+      </div>
+
+      <!-- ===== Publish ===== -->
+      <div id="mPub" class="modal" style="left:460px;top:250px;width:520px;height:368px;opacity:0">
+        <div class="mhead"><h3>Publish page</h3><p>This page goes live on your storefront.</p><div class="mx">×</div></div>
+        <div class="opt" style="top:110px"><div class="cb on"><i style="opacity:1"><svg viewBox="0 0 13 13"><path d="M2.5 6.5l3 3 5-6"/></svg></i></div><div class="cm" style="left:50px;top:14px;font-size:15px">Add link to header navigation</div><div class="cs" style="left:50px;top:38px;font-size:12.5px">Shown as “Microsoft 365” in the storefront menu</div></div>
+        <div class="opt" style="top:194px"><div class="cb on"><i id="ckS"><svg viewBox="0 0 13 13"><path d="M2.5 6.5l3 3 5-6"/></svg></i></div><div class="cm" style="left:50px;top:14px;font-size:15px">Show on marketplace search</div><div class="cs" style="left:50px;top:38px;font-size:12.5px">Lets customers find the page from the catalog</div></div>
+        <div class="mfoot"><div class="btn" style="left:270px;top:15px">Cancel</div><div id="bGo" class="btn pri" style="left:357px;top:15px;width:138px;justify-content:center"><span id="goTxt">Publish now</span><div id="spGo" class="spin wh" style="opacity:0;left:59px;top:9px"></div></div></div>
+      </div>
+
+      <!-- ===== Live storefront ===== -->
+      <div id="live" class="abs" style="inset:0;background:#fff;opacity:0;overflow:hidden"><div style="position:absolute;width:1100px;transform:scale(1.30909);transform-origin:0 0"><div id="lvIn" class="abs" style="width:1100px"><div class="snav"><div class="slogo"></div><b>Contoso Cloud</b><span  style="right:462px;">Home</span><span  style="right:366px;">Products</span><span  style="right:282px;">Support</span><span  style="right:172px;">Contact us</span><span  style="right:44px;color:#c2491a;font-weight:600">Microsoft 365</span></div><div class="kb" style="top:76px;height:330px"><div class="hero dk"><div class="abs" style="left:56px;top:44px;height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--tb);background:var(--tl);font:600 14px/30px var(--bd)">Microsoft 365</div><div class="hh abs">Microsoft 365, provisioned in minutes</div><div class="abs" style="left:56px;top:200px;width:620px;font:400 18px/1.5 var(--bd);opacity:.78">Buy, provision and manage Microsoft 365 licenses from one storefront.</div><div class="abs" style="left:56px;top:266px;display:flex;gap:12px"><div class="sbtn hb">See plans &amp; pricing</div><div class="sbtn alt">Compare plans</div></div><div class="abs" style="left:704px;top:56px"><div class="abs" style="left:0px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></div><div class="abs" style="left:112px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg></div><div class="abs" style="left:224px;top:0px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.500 4.500 0 0 1 0 9z"/></svg></div><div class="abs" style="left:0px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4z"/></svg></div><div class="abs" style="left:112px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg></div><div class="abs" style="left:224px;top:112px;width:98px;height:98px;border-radius:18px;background:var(--tl);border:1px solid var(--tb)"><svg class="abs" style="left:29px;top:29px" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d0480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div></div></div></div><div id="vF" class="kb" style="top:406px;height:300px;background:#f7f5f4"><div class="ttl" style="top:36px">Why buy from Contoso Cloud</div><div class="stl" style="top:80px">A local partner handles licensing, billing and support.</div><div class="sc" style="left:56px;top:126px;height:140px"><svg class="abs" style="left:22px;top:22px" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b style="left:22px;top:62px;font:700 18px var(--hd)">Instant provisioning</b><span style="left:22px;top:92px;font:400 15px var(--bd);color:#6f6a68">Seats are live minutes after checkout.</span></div><div class="sc" style="left:392px;top:126px;height:140px"><svg class="abs" style="left:22px;top:22px" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><b style="left:22px;top:62px;font:700 18px var(--hd)">One monthly invoice</b><span style="left:22px;top:92px;font:400 15px var(--bd);color:#6f6a68">All vendors on a single bill.</span></div><div class="sc" style="left:728px;top:126px;height:140px"><svg class="abs" style="left:22px;top:22px" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F06023" stroke-width="2" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg><b style="left:22px;top:62px;font:700 18px var(--hd)">Local support</b><span style="left:22px;top:92px;font:400 15px var(--bd);color:#6f6a68">Real people, same time zone.</span></div></div><div id="vP" class="kb" style="top:706px;height:430px;background:#fff"><div class="ttl" style="top:38px">Choose your plan</div><div class="stl" style="top:82px">Monthly or annual commitment. Prices per user, excluding tax.</div><div class="sc" style="left:56px;top:136px;height:258px"><b style="left:24px;top:26px;font:700 18px var(--hd)">Business Basic</b><b style="left:24px;top:58px;font:700 34px var(--hd);letter-spacing:-.02em">$6.00<small style="font:400 15px var(--bd);color:#6f6a68;letter-spacing:0"> user/month</small></b><span style="left:24px;top:116px;font:400 15px/1.65 var(--bd);color:#4a4240">✓ Web &amp; mobile Office apps<br>✓ 1 TB OneDrive</span><div class="sbtn alt2" style="position:absolute;left:24px;right:24px;bottom:22px;padding:0;text-align:center">Buy now</div></div><div class="sc" style="left:392px;top:136px;height:258px;border:2px solid var(--or)"><b style="left:24px;top:26px;font:700 18px var(--hd)">Business Standard</b><b style="left:24px;top:58px;font:700 34px var(--hd);letter-spacing:-.02em">$12.50<small style="font:400 15px var(--bd);color:#6f6a68;letter-spacing:0"> user/month</small></b><span style="left:24px;top:116px;font:400 15px/1.65 var(--bd);color:#4a4240">✓ Desktop Office apps<br>✓ Everything in Basic</span><div class="sbtn " style="position:absolute;left:24px;right:24px;bottom:22px;padding:0;text-align:center">Buy now</div><em>Most popular</em></div><div class="sc" style="left:728px;top:136px;height:258px"><b style="left:24px;top:26px;font:700 18px var(--hd)">Business Premium</b><b style="left:24px;top:58px;font:700 34px var(--hd);letter-spacing:-.02em">$22.00<small style="font:400 15px var(--bd);color:#6f6a68;letter-spacing:0"> user/month</small></b><span style="left:24px;top:116px;font:400 15px/1.65 var(--bd);color:#4a4240">✓ Advanced security<br>✓ Everything in Standard</span><div class="sbtn alt2" style="position:absolute;left:24px;right:24px;bottom:22px;padding:0;text-align:center">Buy now</div></div></div><div class="kb" style="top:1136px;height:220px;background:#211E1E"><div class="ttl" style="top:46px;color:#fff">Not sure which plan fits?</div><div class="stl" style="top:92px;color:#c9c0bc">Our licensing team replies within one business day.</div><div class="sbtn" style="position:absolute;left:470px;top:140px;width:160px;padding:0;text-align:center">Talk to sales</div></div></div></div></div>
+
+      <div class="ghost" id="g0">Hero banner</div><div class="ghost" id="g1">Plans &amp; pricing</div><div class="ghost" id="g2">Feature grid</div><div class="ghost" id="g3">Feature grid</div><div class="ghost" id="g4">Call to action</div>
+      <div id="toast1" class="toast" style="opacity:0">Draft saved</div><div id="toast2" class="toast" style="opacity:0">Changes saved</div><div id="toast3" class="toast" style="opacity:0">Published. Your page is live</div>
+      <div id="ripples"></div>
+      <div id="cursor"><svg viewBox="0 0 30 30"><path d="M4 2l20 11-9 2-4 9z" fill="#211E1E" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div id="shade"></div>
+  <div id="c0" class="cap"><div class="num">YOUR STOREFRONT</div><h2>Every page,<br><em>in one place</em></h2><p>Manage storefront pages, navigation and footer from RackNap Easy.</p></div>
+  <div id="c1" class="cap"><div class="num">STEP 01</div><h2>Create a <em>page</em></h2><p>Name it and the URL fills itself in. Start from a blank canvas.</p></div>
+  <div id="c2" class="cap"><div class="num">STEP 02</div><h2>Drag. Drop.<br><em>Done.</em></h2><p>Hero, plans, features and more. Every section is a ready-made block.</p></div>
+  <div id="c3" class="cap"><div class="num">STEP 03</div><h2>Make it <em>yours</em></h2><p>Edit the text and colours. The page updates as you type.</p></div>
+  <div id="c4" class="cap"><div class="num">STEP 04</div><h2>Set your <em>navigation</em></h2><p>Tick the pages you want in the storefront header, then save.</p></div>
+  <div id="c5" class="cap"><div class="num">STEP 05</div><h2>Publish and<br><em>go live</em></h2><p>Your page and its menu link go live together.</p></div>
+  <div id="c6" class="cap"><div class="num">THE RESULT</div><h2>Ready for<br><em>customers</em></h2><p>A branded storefront page with plans your customers can buy.</p></div>
+  <div id="stepper"><div class="st"><div class="bar"><i id="sb1"></i></div><div class="lab">Create<b id="sl1">Create</b></div></div><div class="st"><div class="bar"><i id="sb2"></i></div><div class="lab">Build<b id="sl2">Build</b></div></div><div class="st"><div class="bar"><i id="sb3"></i></div><div class="lab">Customize<b id="sl3">Customize</b></div></div><div class="st"><div class="bar"><i id="sb4"></i></div><div class="lab">Navigate<b id="sl4">Navigate</b></div></div><div class="st"><div class="bar"><i id="sb5"></i></div><div class="lab">Publish<b id="sl5">Publish</b></div></div></div>
+  <div id="o1" class="big" style="top:480px;font-size:74px"><span id="ow1">Create.</span> <span id="ow2">Build.</span> <span id="ow3">Customize.</span> <span id="ow4">Navigate.</span> <span class="dual" id="ow5">Publish.<span class="o" id="ow5o">Publish.</span></span></div>
+  <div id="o2" class="big" style="top:470px;font-size:92px">Your marketplace. <span class="or">Your brand.</span></div>
+  <div id="wipeO"></div><div id="wipeW"></div>
+  <div id="logoB" class="logo" style="left:560px;top:330px">
+    <img id="bRing" src="assets/logo_ring.png" alt=""><img id="bRk" src="assets/logo_rk_d.png" alt=""><img id="bEasy" src="assets/logo_easy_d.png" alt=""><img id="bTag" src="assets/logo_tag.png" alt="">
+  </div>
+  <div id="tag2" class="big" style="top:680px;font-size:30px;font-weight:600;color:var(--sec)">Cloud commerce, made easy.</div>
+  <div id="cta" class="cta">Book a demo</div>
+  <div id="black"></div>
+</div>
+
+<div id="ui"><button id="pp">Pause</button><button id="rs">Restart</button><input id="sc" type="range" min="0" max="1000" value="0"><span id="tm">0.0s</span></div>
+
+<script>
+/* ---------------- data (from the RackNap Easy page builder) ---------------- */
+const PAGES=[['Home','/','Content page',1,'2 days ago'],['Products','/products','Content page',1,'1 week ago'],['Support','/support','Content page',1,'2 weeks ago'],['About us','/about-us','Content page',1,'3 weeks ago'],['Contact us','/contact','Content page',1,'1 month ago'],['Azure for startups','/azure-startups','Landing page',0,'Yesterday']];
+document.getElementById('lRows').innerHTML=PAGES.map((p,i)=>`<div class="row" style="top:${i*66}px;height:66px"><div class="cm" style="left:28px;top:23px;font-size:15px">${p[0]}</div><div class="cell" style="left:380px;top:23px;color:#6f6a68">${p[1]}</div><div class="cell" style="left:680px;top:23px">${p[2]}</div><div class="badge ${p[3]?'b-ok':'b-err'}" style="left:850px;top:23px">${p[3]?'Published':'Draft'}</div><div class="cell" style="left:986px;top:23px">${p[4]}</div></div>`).join('');
+const LIB=[['Hero banner','Headline, intro, buttons','M3 5h18v10H3zM7 9h7M6 19h12'],['Image + text','Screenshot beside copy','M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6'],['Feature grid','Three benefits with icons','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['Plans &amp; pricing','Live plans from catalog','M3 12V4h8l10 10-8 8zM7.5 7.5h.01'],['Testimonial','Customer quote','M6 8h4v4c0 3-2 5-4 6M14 8h4v4c0 3-2 5-4 6'],['Call to action','Banner with one button','M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6'],['FAQ','Common questions','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17h.01M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.6.3-1 .9-1 1.700']];
+document.getElementById('lib').innerHTML=LIB.map((l,i)=>`<div class="li" style="top:${48+i*70}px"><svg viewBox="0 0 24 24"><path d="${l[2]}"/></svg><b>${l[0]}</b><span>${l[1]}</span><i id="lh${i}"></i></div>`).join('');
+const TICK='<svg viewBox="0 0 13 13"><path d="M2.5 6.5l3 3 5-6"/></svg>';
+const NAVP=[['Microsoft 365 for Business','Draft',0],['Home','Published',1],['Products','Published',1],['Support','Published',1],['About us','Published',0],['Contact us','Published',0]];
+document.getElementById('nRows').innerHTML=NAVP.map((n,i)=>`<div class="nr" style="top:${116+i*74}px"><div class="hi" id="nh${i}"></div><div class="cb"><i id="nk${i}" style="opacity:${n[2]}">${TICK}</i></div>${n[0]}<em>${n[1]}</em></div>`).join('');
+
+/* ---------------- timeline engine (stateless, seekable) ---------------- */
+const TW=[];const DEF={opacity:1,x:0,y:0,s:1,sx:1,rx:0,ry:0,rz:0,blur:0,w:0,ls:0,type:'',num:0,ang:0,cx:960,cy:540,ux:720,uy:470,S:1};
+const EZ={lin:p=>p,out:p=>1-Math.pow(1-p,4),in:p=>p*p*p,inout:p=>p<.5?8*p*p*p*p:1-Math.pow(-2*p+2,4)/2,back:p=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},soft:p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2};
+const Q=s=>typeof s==='string'?[...document.querySelectorAll(s)]:[s];
+function tw(sel,s,d,props,e){const els=Q(sel);if(!els.length)console.warn('missing',sel);els.forEach(el=>{for(const k in props){const v=props[k];TW.push(Array.isArray(v)?{el,k,from:v[0],to:v[1],s,d,e:e||'out'}:{el,k,to:v,s,d,e:e||'out'})}})}
+const set=(sel,s,props)=>tw(sel,s,0,props,'lin');
+let G;function build(){const m=new Map();TW.forEach((w,i)=>{w.i=i;let a=m.get(w.el);if(!a)m.set(w.el,a={});(a[w.k]||(a[w.k]=[])).push(w)});for(const [,a] of m)for(const k in a)a[k].sort((p,q)=>p.s-q.s||p.i-q.i);G=m}
+function lerp(a,b,p,k){if(k==='type'){a=a||'';if(b.startsWith(a))return b.slice(0,a.length+Math.floor((b.length-a.length)*p+1e-6));return p<1?a:b}return a+(b-a)*p}
+function val(g,t){const k=g[0].k;if(t<g[0].s)return g[0].from!==undefined?g[0].from:DEF[k];let cur=DEF[k];for(const w of g){if(w.s>t)break;const f=w.from!==undefined?w.from:cur;const p=w.d<=0?1:Math.min(1,(t-w.s)/w.d);cur=lerp(f,w.to,EZ[w.e](p),k)}return cur}
+function fmt(el,n){const f=el.dataset.f;if(f==='money')return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(f==='pct1')return n.toFixed(1)+'%';return Math.round(n).toLocaleString('en-US')}
+function render(t){for(const [el,a] of G){const v={};for(const k in a)v[k]=val(a[k],t);const st=el.style;
+  if('cx' in v)st.transform=`translate(${v.cx}px,${v.cy}px) rotateX(${v.rx}deg) rotateY(${v.ry}deg) scale(${v.S}) translate(${-v.ux}px,${-v.uy}px)`;
+  else if(['x','y','s','sx','rx','ry','rz'].some(k=>k in v))st.transform=`translate(${v.x||0}px,${v.y||0}px) rotateX(${v.rx||0}deg) rotateY(${v.ry||0}deg) rotate(${v.rz||0}deg) scale(${v.s??1}) scaleX(${v.sx??1})`;
+  if('opacity' in v){st.opacity=v.opacity;st.visibility=v.opacity<=.002?'hidden':'visible'}
+  if('blur' in v)st.filter=v.blur>.05?`blur(${v.blur.toFixed(2)}px)`:'none';
+  if('w' in v)st.width=v.w+'%';if('ls' in v)st.letterSpacing=v.ls+'em';
+  if('ang' in v){const m=v.ang>=359.9?'none':`conic-gradient(from 200deg at 80% 50%,#000 ${v.ang}deg,transparent ${v.ang+.5}deg)`;st.webkitMaskImage=m;st.maskImage=m}
+  if('type' in v&&el.textContent!==v.type)el.textContent=v.type;if('num' in v)el.textContent=fmt(el,v.num)}}
+
+/* ---------------- helpers ---------------- */
+const SY=40;let CAM={S:.8,ux:720,uy:470,cx:960,cy:545,rx:0,ry:0};
+function cam(t,d,to,e){const f={...CAM},n={...CAM,...to},p={};for(const k in n)p[k]=[f[k],n[k]];tw('#device',t,d,p,e||'inout');CAM=n}
+let C={x:1180,y:620};function mv(t,d,x,y,e){tw('#cursor',t,d,{x:[C.x,x],y:[C.y,y]},e||'inout');C={x,y}}
+function click(t,btn){tw('#cursor',t,.07,{s:[1,.8]});tw('#cursor',t+.07,.2,{s:[.8,1]});const r=document.createElement('div');r.className='ripple';r.style.left=(C.x-30)+'px';r.style.top=(C.y-30)+'px';document.getElementById('ripples').appendChild(r);
+  set(r,0,{opacity:0,s:.2});tw(r,t,.55,{opacity:[.9,0],s:[.2,1.6]});if(btn){tw(btn,t,.07,{s:[1,.94]});tw(btn,t+.07,.22,{s:[.94,1]})}}
+const typeIn=(sel,t,d,str)=>tw(sel,t,d,{type:['',str]},'lin');
+const blurIn=(sel,t,d=.7,o={})=>tw(sel,t,d,{opacity:[0,1],blur:[o.b??28,0],s:[o.s??1.12,1],ls:[o.ls??.18,0]});
+const smearOut=(sel,t,d=.35)=>tw(sel,t,d,{opacity:[1,0],blur:[0,22],sx:[1,1.35],x:[0,80]},'in');
+const fadeOut=(sel,t,d=.3)=>tw(sel,t,d,{opacity:[1,0]},'soft'),fadeIn=(sel,t,d=.3)=>tw(sel,t,d,{opacity:[0,1]},'soft');
+function capIn(n,t){const c='#c'+n;tw(c,t,.8,{opacity:[0,1],blur:[18,0],x:[-40,0]});tw(c+' .num',t,.6,{opacity:[0,1],y:[14,0]});tw(c+' p',t+.25,.7,{opacity:[0,1],y:[18,0]});
+  if(n>=1&&n<=5){tw('#sb'+n,t,.6,{w:[0,100]});tw('#sl'+n,t,.4,{opacity:[0,1]});if(n>1)tw('#sl'+(n-1),t,.4,{opacity:[1,0]})}}
+const capOut=(n,t)=>tw('#c'+n,t,.35,{opacity:[1,0],blur:[0,14],x:[0,-30]},'in');
+function logoBuild(p,t){ // p = 'a' or 'b'
+  tw('#'+p+'Ring',t,1.3,{ang:[0,360]},'inout');tw('#'+p+'Ring',t,.3,{opacity:[0,1]},'soft');
+  tw('#'+p+'Rk',t+.55,.8,{opacity:[0,1],x:[-60,0],blur:[16,0]});
+  tw('#'+p+'Easy',t+1.0,.6,{opacity:[0,1],s:[.6,1],blur:[10,0]},'back');
+  tw('#'+p+'Tag',t+1.35,.8,{opacity:[0,1],ls:[.4,0],y:[10,0]});}
+/* ---------------- TIMELINE ---------------- */
+set('#black',0,{opacity:0});
+['#h1','#h2','#h3','#o1','#o2','#shade','#stepper','#cursor','#toast1','#toast2','#toast3','#tag2','#cta','#wipeO','#wipeW','#logoB','#lNew','#pBuild','#kHero','#kPlans','#kFeat','#kCta','#kFoot','#hDark','#n365','#nCon','#sheet','#bk1','#bk2','#mAdd','#mPub','#live','#iHero','#bdPub','#dl','#dzOn','#r1','#r2','#r3','#ckS','#spGo','#g0','#g1','#g2','#g3','#g4','#sHero','#sPlans','#sFeat','#sCta','#nk0','#nk5'].forEach(s=>set(s,0,{opacity:0}));
+for(let i=0;i<=6;i++)set('#c'+i,0,{opacity:0});for(let i=1;i<=5;i++){set('#sl'+i,0,{opacity:0});set('#sb'+i,0,{w:0})}
+['#ow1','#ow2','#ow3','#ow4','#ow5','#aRing','#aRk','#aEasy','#aTag','#bRing','#bRk','#bEasy','#bTag','#aGlow'].forEach(s=>set(s,0,{opacity:0}));
+set('#device',0,{opacity:0});
+tw('#glowA',0,100,{x:[0,260],y:[0,-140]},'lin');tw('#glowB',0,100,{x:[0,-280],y:[0,160]},'lin');tw('#grid',0,100,{s:[1,1.15]},'lin');
+
+// LOGO INTRO (replaced by the client logo animation in the final cut)
+tw('#logoA',0,4,{s:[.92,1]},'lin');logoBuild('a',.2);tw('#logoA',3.4,.5,{opacity:[1,0],blur:[0,24]},'in');
+
+// HOOK 4.3 - 11.5
+blurIn('#h1',4.3,.8,{b:40,s:1.4,ls:.05});tw('#h1 .o',5.3,.45,{opacity:[0,1]},'soft');smearOut('#h1',6.6);
+blurIn('#h2',6.95,.75,{b:34,s:1.18});tw('#h2 .o',7.8,.45,{opacity:[0,1]},'soft');smearOut('#h2',9.0);
+blurIn('#h3',9.35,.7,{b:30,s:1.1});tw('#h3',11.1,.4,{opacity:[1,0],blur:[0,20],s:[1,.92]},'in');
+
+// STOREFRONT PAGES 11.4 - 19
+CAM={S:1.9,ux:1100,uy:300,cx:1500,cy:420,rx:18,ry:-38};cam(0,0,{});
+tw('#device',11.4,.5,{opacity:[0,1]},'soft');tw('#device',11.4,1.1,{blur:[18,0]});
+cam(11.4,1.7,{S:.8,ux:720,uy:470,cx:960,cy:545,rx:0,ry:0},'out');
+cam(13.2,.9,{S:.74,cx:1250,cy:560,rx:2,ry:-7});fadeIn('#shade',13.2,.7);capIn(0,13.5);
+cam(14.6,1.5,{S:.98,ux:640,uy:300+SY});cam(16.6,1.7,{S:.96,ux:800,uy:320+SY});
+set('#cursor',0,{x:C.x,y:C.y});fadeIn('#cursor',18.0,.25);capOut(0,18.9);fadeIn('#stepper',19.0,.5);
+
+// STEP 1 create  B=19.2
+let B=19.2;capIn(1,B);
+mv(B-.2,1.0,1336,123);click(B+1.1,'#bAdd');
+fadeIn('#bk1',B+1.2,.3);tw('#mAdd',B+1.2,.4,{opacity:[0,1],s:[.95,1],y:[16,0]});cam(B+1.2,1.0,{S:.96,ux:730,uy:450+SY});
+mv(B+1.7,.6,640,323);click(B+2.4);fadeIn('#r3',B+2.4,.15);typeIn('#tName',B+2.6,1.7,'Microsoft 365 for Business');typeIn('#tSlug',B+2.75,1.7,'microsoft-365-for-business');fadeOut('#r3',B+4.7,.15);
+mv(B+4.7,.6,850,496);click(B+5.4);tw('#ptPill',B+5.42,.35,{x:[0,263]},'inout');
+mv(B+6.2,.7,890,696);click(B+7.2,'#bCreate');
+tw('#mAdd',B+7.35,.3,{opacity:[1,0],s:[1,.96]},'in');fadeOut('#bk1',B+7.4,.3);fadeOut('#pList',B+7.5,.35);fadeIn('#pBuild',B+7.45,.4);fadeOut('#crL',B+7.45,.2);fadeIn('#crB',B+7.45,.2);
+cam(B+7.4,1.2,{S:.78,ux:760,uy:470});
+
+// STEP 2 build  B=28.2
+B=28.2;capOut(1,B-.1);capIn(2,B+.2);
+const OR=2;/* block drag: library item -> page */
+cam(B+.2,1.2,{S:.95,ux:505,cx:1195,uy:440+SY,ry:-5});
+function drag(g,t,d,x0,y0,x1,y1){mv(t-.75,.6,x0,y0);tw('#cursor',t,.1,{s:[1,.85]});tw(g,t+.05,.2,{opacity:[0,1]});tw(g,t+.25,d,{x:[x0,x1],y:[y0,y1],rz:[-3,-3]},'inout');set(g,0,{x:x0,y:y0,rz:-3});tw('#cursor',t+.25,d,{x:[x0,x1],y:[y0,y1]},'inout');C={x:x1,y:y1};const e=t+.25+d+.1;tw(g,e,.2,{opacity:[1,0],s:[1,.9]},'soft');tw('#cursor',e,.15,{s:[.85,1]});return e}
+function land(k,s,t,y){tw(k,t,.55,{opacity:[0,1],y:[y+46,y]});tw(s,t,.2,{opacity:[0,1]});tw(s,t+1.0,.35,{opacity:[1,0]},'soft')}
+const line=(t0,t1,y)=>{set('#dl',t0-.01,{y});fadeIn('#dl',t0,.2);fadeOut('#dl',t1,.12)};
+const libY=i=>172+48+i*70+30-48;
+const LY=i=>124+48+i*70+30;
+let e=(fadeIn('#lh0',B+1.3,.15),drag('#g0',B+1.75,1.0,366,LY(0),800,330));fadeOut('#lh0',e,.2);fadeIn('#dzOn',B+2.3,.25);
+land('#kHero','#sHero',e,76);fadeOut('#dz',e,.15);tw('#kFoot',e,.5,{opacity:[0,1]});set('#kFoot',0,{y:406});
+fadeIn('#lh3',B+4.6,.15);e=drag('#g1',B+5.05,1.0,366,LY(3),800,440);fadeOut('#lh3',e,.2);line(B+5.6,e,410);
+land('#kPlans','#sPlans',e,406);tw('#kFoot',e,.5,{y:[406,836]});
+cam(B+6.6,1.1,{uy:520+SY},'soft');
+fadeIn('#lh2',B+7.8,.15);e=drag('#g2',B+8.25,1.0,366,LY(2),800,690);fadeOut('#lh2',e,.2);line(B+8.8,e,840);
+land('#kFeat','#sFeat',e,836);tw('#kFoot',e,.5,{y:[836,1136]});
+/* move the feature grid above the plans */
+mv(B+10.3,.55,560,690);tw('#sFeat',B+10.7,.2,{opacity:[0,1]});
+e=drag('#g3',B+11.6,1.0,560,690,640,424);tw('#kFeat',B+11.7,.25,{opacity:[1,.35]});line(B+12.2,e,410);
+tw('#kFeat',e,.6,{y:[836,406],opacity:[.35,1]},'inout');tw('#kPlans',e,.6,{y:[406,706]},'inout');fadeOut('#sFeat',e+.9,.3);
+/* call to action at the end, page scrolls */
+fadeIn('#lh5',B+13.9,.15);tw('#pgIn',B+14.4,1.0,{y:[0,-213]},'inout');e=drag('#g4',B+14.35,1.0,366,LY(5),800,730);fadeOut('#lh5',e,.2);line(B+15.0,e,1132);
+land('#kCta','#sCta',e,1136);tw('#kFoot',e,.5,{y:[1136,1356]});
+
+// STEP 3 customize  B=46.2
+B=46.2;capOut(2,B-.1);capIn(3,B+.2);tw('#pgIn',B+.1,.9,{y:[-213,0]},'inout');
+set('.hh:not(#lvIn .hh)',0,{type:'Cloud software for every business'});set('#tHead',0,{type:'Cloud software for every business'});
+set('#tBtn',0,{type:'Browse plans'});set('#kHero .hb',0,{type:'Browse plans'});
+mv(B+.3,.9,700,270);click(B+1.4);fadeIn('#sHero',B+1.4,.2);fadeIn('#iHero',B+1.45,.3);
+cam(B+1.6,1.1,{S:1.06,ux:985,cx:1425,uy:380+SY,ry:-6});
+mv(B+2.0,.8,1310,250);click(B+2.9);fadeIn('#r1',B+2.9,.15);
+{const s='Microsoft 365, provisioned in minutes';for(const q of ['#kHero .hh','#tHead']){set(q,B+3.15,{type:' '});tw(q,B+3.25,1.9,{type:['',s]},'lin')}}
+fadeOut('#r1',B+5.4,.15);
+mv(B+5.4,.7,1261,553);click(B+6.2);tw('#swR',B+6.22,.35,{x:[0,44]},'inout');tw('#hDark',B+6.25,.6,{opacity:[0,1]},'soft');
+mv(B+7.0,.6,1310,467);click(B+7.7);fadeIn('#r2',B+7.7,.15);
+for(const q of ['#kHero .hb','#tBtn']){set(q,B+7.9,{type:' '});tw(q,B+8.0,1.0,{type:['','See plans & pricing']},'lin')}
+fadeOut('#r2',B+9.2,.15);cam(B+9.0,1.0,{S:.98,ux:960,uy:450,ry:-5});
+mv(B+9.3,.7,1240,95);click(B+10.1,'#bSave');tw('#toast1',B+10.2,.35,{opacity:[0,1],y:[20,0]});fadeOut('#toast1',B+11.4,.25);fadeOut('#sHero',B+10.3,.3);
+
+// STEP 4 navigation  B=57.8
+B=57.8;capOut(3,B-.1);capIn(4,B+.2);
+cam(B,.9,{S:.86,ux:760,cx:1330,uy:440+SY});
+mv(B+.1,1.0,284,95);click(B+1.2,'#bBack');
+set('#lNew',B+1.1,{opacity:1});set('#lRows',B+1.1,{y:66});
+fadeOut('#pBuild',B+1.3,.3);fadeIn('#pList',B+1.25,.3);fadeOut('#crB',B+1.3,.2);fadeIn('#crL',B+1.3,.2);
+mv(B+1.8,.9,1080,123);click(B+2.8,'#bNav');
+fadeIn('#bk2',B+2.9,.3);tw('#sheet',B+2.9,.5,{opacity:[0,1],x:[540,0]});cam(B+2.9,1.1,{S:1.06,ux:1170,cx:1420,uy:400+SY,ry:-5});
+mv(B+3.4,.9,961,147);click(B+4.5);tw('#nk0',B+4.52,.25,{opacity:[0,1],s:[.5,1]},'back');fadeIn('#nh0',B+4.5,.2);
+mv(B+5.1,.8,961,517);click(B+6.0);tw('#nk5',B+6.02,.25,{opacity:[0,1],s:[.5,1]},'back');fadeIn('#nh5',B+6.0,.2);
+cam(B+6.2,1.0,{uy:560+SY});
+mv(B+6.6,.8,1323,856);click(B+7.6,'#bNSave');
+tw('#sheet',B+7.8,.4,{opacity:[1,0],x:[0,540]},'in');fadeOut('#bk2',B+7.9,.3);tw('#toast2',B+8.0,.35,{opacity:[0,1],y:[20,0]});fadeOut('#toast2',B+9.4,.25);
+set('#nCon',B+8.5,{opacity:1});
+cam(B+7.9,1.0,{S:.86,ux:800,cx:1330,uy:440+SY});
+mv(B+8.3,.8,640,277);click(B+9.3);
+fadeIn('#pBuild',B+9.4,.35);fadeOut('#pList',B+9.45,.35);fadeOut('#crL',B+9.4,.2);fadeIn('#crB',B+9.4,.2);
+
+// STEP 5 publish  B=68.0
+B=68.0;capOut(4,B-.1);capIn(5,B+.2);
+cam(B,1.0,{S:.98,ux:950,cx:1400,uy:350+SY});mv(B+.2,.8,1360,95);click(B+1.1,'#bPub');
+fadeIn('#bk1',B+1.2,.3);tw('#mPub',B+1.2,.4,{opacity:[0,1],s:[.95,1],y:[16,0]});cam(B+1.2,.9,{S:1.0,ux:720,cx:1300,uy:430+SY});
+mv(B+1.8,.6,514,474);click(B+2.5);tw('#ckS',B+2.52,.25,{opacity:[0,1],s:[.5,1]},'back');
+mv(B+2.8,.6,886,584);click(B+3.6,'#bGo');
+fadeOut('#goTxt',B+3.65,.12);fadeIn('#spGo',B+3.65,.1);tw('#spGo',B+3.65,.8,{rz:[0,500]},'lin');
+tw('#mPub',B+4.4,.3,{opacity:[1,0],s:[1,.96]},'in');fadeOut('#bk1',B+4.45,.3);
+tw('#bdPub',B+4.7,.35,{opacity:[0,1],s:[.6,1]},'back');tw('#n365',B+4.8,.5,{opacity:[0,1],y:[-14,0]},'back');tw('#toast3',B+4.7,.35,{opacity:[0,1],y:[20,0]});
+cam(B+4.4,1.0,{S:.96,ux:940,cx:1390,uy:460});fadeOut('#cursor',B+5.0,.3);fadeOut('#toast3',B+6.2,.25);
+
+// RESULT  B=74.6
+B=74.6;capOut(5,B-.1);capIn(6,B+.2);
+cam(B-.3,1.1,{S:.8,ux:720,uy:470,cx:1330,cy:560,rx:2,ry:-7});
+fadeIn('#live',B,.45);fadeOut('#url1',B,.3);fadeIn('#url2',B,.3);
+cam(B+1.0,5.4,{S:.86,uy:490,rx:3,ry:-9},'soft');
+tw('#lvIn',B+2.0,1.6,{y:[0,-330]},'inout');tw('#lvIn',B+4.2,1.3,{y:[-330,-500]},'inout');
+tw('#vF',B+.35,.8,{opacity:[0,1],y:[50,0]});tw('#vP',B+1.9,.9,{opacity:[0,1],y:[60,0]});
+
+// OUTRO  B=81.3
+B=81.3;capOut(6,B);fadeOut('#stepper',B,.3);fadeOut('#shade',B+.1,.4);
+tw('#device',B+.1,.6,{opacity:[1,0],blur:[0,24]},'in');cam(B+.1,.7,{S:.55,cx:1300,cy:600,ry:-25},'in');
+set('#o1',B+.5,{opacity:1});['#ow1','#ow2','#ow3','#ow4','#ow5'].forEach((s,i)=>tw(s,B+.6+i*.32,.55,{opacity:[0,1],blur:[22,0],y:[30,0]}));
+tw('#ow5o',B+2.4,.4,{opacity:[0,1]},'soft');tw('#o1',B+3.6,.35,{opacity:[1,0],blur:[0,20],s:[1,1.08]},'in');
+blurIn('#o2',B+4.0,.8,{b:34,s:1.15});smearOut('#o2',B+6.3);
+
+// LOGO END  B=88.1 : orange then white circle wipe, full-colour logo
+B=88.1;
+tw('#wipeO',B,.9,{opacity:[1,1],s:[0,1]},'inout');tw('#wipeW',B+.35,.9,{opacity:[1,1],s:[0,1]},'inout');
+set('#logoB',B+1.0,{opacity:1});tw('#logoB',B+1.0,7,{s:[.95,1.02]},'lin');logoBuild('b',B+1.1);
+blurIn('#tag2',B+3.0,.8,{b:14,s:1.04,ls:.08});
+tw('#cta',B+3.5,.5,{opacity:[0,1],y:[16,0],s:[.9,1]},'back');
+tw('#black',B+9.0,.9,{opacity:[0,1]},'soft');
+const DURATION=98.2;
+build();
+
+/* ---------------- player ---------------- */
+const stage=document.getElementById('stage'),qs=new URLSearchParams(location.search);
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+let playing=true,tNow=0,last=performance.now();const sc=document.getElementById('sc'),tm=document.getElementById('tm'),pp=document.getElementById('pp');
+function show(t){tNow=t;render(t);sc.value=Math.round(t/DURATION*1000);tm.textContent=t.toFixed(1)+'s'}
+function loop(now){if(playing){tNow+=(now-last)/1000;if(tNow>DURATION)tNow=0;show(tNow)}last=now;requestAnimationFrame(loop)}
+pp.onclick=()=>{playing=!playing;pp.textContent=playing?'Pause':'Play'};
+document.getElementById('rs').onclick=()=>{show(0);playing=true;pp.textContent='Pause'};
+sc.oninput=()=>{playing=false;pp.textContent='Play';show(sc.value/1000*DURATION)};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pp.click()}});
+if(qs.has('render')){document.getElementById('ui').style.display='none';playing=false;fit()}
+if(qs.has('t')){playing=false;pp.textContent='Play'}
+show(qs.has('t')?+qs.get('t'):0);if(!qs.has('render'))requestAnimationFrame(loop);
+window.render=render;window.DURATION=DURATION;
+</script>
+</body>
+</html>
