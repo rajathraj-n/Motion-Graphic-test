@@ -21,3 +21,10 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `capture.js`: app screens at 3x plus the position of every part that floats. `scene.html`: the whole animation, driven by `render(t)`; headlines are in `HEAD`. `shoot.js`: saves stills or frames.
 - `voice40.py`, `audio40.py`: voice lines and mix. `build40.sh 720 720p`: renders both versions.
 - The margin dial and dark total card are drawn for the video; their numbers follow the app's own margin formula.
+
+## walkthrough/premium-a2/ : "Version A2", sunlit gallery (40 s preview, awaiting the client's choice between A1 and A2)
+- Deliberately light: warm stone, daylight, brand orange as accent. Departs from the dark background rule at the top because the client asked for a different design from A1. Do not overwrite A2 either.
+- Same timing, voice, music and product screens as A1 (`premium/work/ui`, `premium/work/mix.wav`), so build A1's captures and mix first.
+- `layout.json`: where every screen stands. `path.py`: camera path. `gallery.py`: the 3D set (Blender/Cycles; about 7 s per view, 226 views). `between.py`: exact in-between frames from depth. `scene.html`: screens and text placed in the room, driven by `render(t)`. `build.sh 720 720p`: both versions.
+- Commands before `build.sh`: `python3 path.py`; `python3 gallery.py work/key 1280 12 2 0 2` and `... 1 2` side by side; `DEPTH=1 python3 gallery.py work/z 1280 1 2 0 1`; `DEPTH=1 python3 gallery.py work/zz 1920 1 2 all`; `python3 between.py`.
+- "Your margin" and "Monthly total" on the dark blocks are drawn for the video; they follow the quote's own numbers.
