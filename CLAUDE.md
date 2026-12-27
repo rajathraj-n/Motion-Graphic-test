@@ -14,3 +14,9 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `voice.py`: Kokoro TTS, voice `af_heart`. `timeline.py`: times the picture to the speech. `audio.py`: mix, subtitles, chapters. `render.py`: draws the frames.
 - `bash build.sh 720 720p <kokoro dir>` or `bash build.sh 2160 4K <kokoro dir>`. Model files: github.com/thewh1teagle/kokoro-onnx, release `model-files-v1.0`.
 - Not in the client's app, made for the video: the customer shop front, "Pay now" and the saved card for the customer role, the customer menu and dashboard labels, and the vendor's "provisioned" confirmation.
+
+## walkthrough/premium/ : new premium look (40 s preview; full video only after approval)
+- `studio.py` (Blender/Cycles, `pip install bpy`): loop of satin rings in the shape of the logo outline (`pebble.json`). Render once with `STEP=2 python3 studio.py work/loop 1280 24 72 0 72`, then `bg.py` makes 288 sharp and blurred frames.
+- `capture.js`: app screens at 3x plus the position of every part that floats. `scene.html`: the whole animation, driven by `render(t)`; headlines are in `HEAD`. `shoot.js`: saves stills or frames.
+- `voice40.py`, `audio40.py`: voice lines and mix. `build40.sh 720 720p`: renders both versions.
+- The margin dial and dark total card are drawn for the video; their numbers follow the app's own margin formula.
