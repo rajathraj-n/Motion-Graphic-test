@@ -15,7 +15,8 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `bash build.sh 720 720p <kokoro dir>` or `bash build.sh 2160 4K <kokoro dir>`. Model files: github.com/thewh1teagle/kokoro-onnx, release `model-files-v1.0`.
 - Not in the client's app, made for the video: the customer shop front, "Pay now" and the saved card for the customer role, the customer menu and dashboard labels, and the vendor's "provisioned" confirmation.
 
-## walkthrough/premium/ : new premium look (40 s preview; full video only after approval)
+## walkthrough/premium/ : "Version A1", the premium look (40 s preview; full video only after approval)
+- **The client calls this design "version A1".** Saved state: commit `80d4401`; videos: `walkthrough/final/W1 Premium walkthrough preview (with text|no text) 720p.mp4`. Do not overwrite A1: build later variations under a new version name and new file names.
 - `studio.py` (Blender/Cycles, `pip install bpy`): loop of satin rings in the shape of the logo outline (`pebble.json`). Render once with `STEP=2 python3 studio.py work/loop 1280 24 72 0 72`, then `bg.py` makes 288 sharp and blurred frames.
 - `capture.js`: app screens at 3x plus the position of every part that floats. `scene.html`: the whole animation, driven by `render(t)`; headlines are in `HEAD`. `shoot.js`: saves stills or frames.
 - `voice40.py`, `audio40.py`: voice lines and mix. `build40.sh 720 720p`: renders both versions.
