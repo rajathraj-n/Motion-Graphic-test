@@ -5,6 +5,7 @@ Two versions with identical timing: **with text** and **no text** (no chapter ca
 **Readable time (client's rule, every video):** text fully visible and still for at least 0.3 s per word, never under 2.5 s; enlarged details at least 2.5 s. Measure before delivery.
 
 ## vendor-setup/ : "W2 - Vendor & catalog setup" (6:26, six steps, voice-over)
+- Approved; 4K finals and 720p previews of both versions are in `vendor-setup/final/`.
 - Built on the AW1 template (branch `claude/eloquent-lovelace-oal0p2`, `walkthrough/`). AW1 itself is unchanged.
 - `source/RacknapEasy-Dashboard.html`: client's dashboard, never edited. `script.js`: narration, captions, app actions. **Edit wording here.**
 - Build: `bash build.sh 720 720p <kokoro dir>` (or `2160 4K`), then `python3 check.py` (reading time) and `python3 script_doc.py` (final/SCRIPT.md). Kokoro model files: github.com/thewh1teagle/kokoro-onnx, release `model-files-v1.0`.
