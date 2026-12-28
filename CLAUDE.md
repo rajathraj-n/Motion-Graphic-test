@@ -7,6 +7,8 @@ Preview at 720p first; 4K only after approval. File names: `<Title> (with text) 
 Brand: `#F06023`, `#211E1E`, Montserrat (headings), Archivo (body).
 
 ## walkthrough/ : "W1 Full product walkthrough" (about 10.5 min, six chapters, voice-over)
+- **The client calls this video "AW1".** The 10:27 full version in the original, simpler design. Saved state: commit `4e1458c`; files: `walkthrough/final/W1 Full product walkthrough (with text|no text) 720p.mp4`, `subtitles.srt`, `chapters.txt`. Do not overwrite: a premium rebuild gets a new name and new file names.
+
 Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboard, vendors, products, marketplace, quote-to-cash, customer panel. Sent by sales after a first meeting.
 - `source/RacknapEasy-Dashboard.html`: client's dashboard, never edited.
 - `script.js`: narration, captions and app actions. **Edit wording here.**
