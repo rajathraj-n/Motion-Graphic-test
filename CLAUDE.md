@@ -59,7 +59,8 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - Uses AW1's `work/plates` and A1's `premium/work/ui`, so build those captures first.
 - "Your margin" and "Monthly total" are drawn for the video; they follow the quote's own numbers. The shop front is made for the video too.
 
-## AW1 2.5D, 60 s 4K version (in progress)
+## AW1 2.5D, 60 s 4K version (delivered)
+- Videos: `walkthrough/final/AW1 2.5D walkthrough (with text|no text) 4K.mp4`. Do not overwrite.
 - The folder below now holds the 60 s timing (`warp.json`), for 4K. The delivered 45 s review is commit `76bdaf0`. Order: `kit.py` with `OUT=$PWD/work/k4 RSTEP=.2` (platforms `K=2 S=20`, icons `K=1.5 S=32`, `ring:0..199` `K=1.8 S=10`), `prep.py 4K`, `SC=3` and `SC=6 node capture4k.js`, `audio60.py`, `build.sh 2160 4K 2`.
 
 ## walkthrough/aw1-iso/ : "AW1 2.5D", the 2.5D SaaS design of AW1 (45 s review, awaiting the client's choice between AW1 Premium and AW1 2.5D)
