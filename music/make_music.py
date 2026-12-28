@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Synthesise a logo-sting + tech-corporate bed + end-logo score fitted to a video.
+"""Synthesise a premium logo-sting + cinematic-tech bed + end-logo score fitted to a video.
 
-  python3 make_music.py --total 42.9333 --drop 11.6 --break 30.4 --name video1
+  python3 make_music.py --total 42.9333 --name video1 \\
+      --cuts 11.6 14.03 16.5 19.23 21.97 24.7 27.43 30.17
 
-The opening (3 s) and ending (6 s 2 f) logo music is identical for every length;
-only the middle changes. Its tempo is nudged so it is always a whole number of
-bars, so the end-logo hit lands on a downbeat. Everything is generated here: no
-samples, no third-party audio. Needs numpy, scipy, ffmpeg.
+--cuts are the times the feature cards change (last one = features end). The beat
+is fitted to them so each card gets its own chord. The opening (3 s) and ending
+(6 s 2 f) logo music has the same notes and timing at every length. Everything is generated
+here: no samples, no third-party audio. Needs numpy, scipy, ffmpeg.
 """
 import argparse, os, re, subprocess
 import numpy as np
@@ -14,7 +15,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
 SR = 48000
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(11)
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 tt = lambda d: np.arange(int(d * SR)) / SR
 
@@ -24,7 +25,7 @@ def filt(x, kind, fc, order=2):
 
 
 class Bus:
-    def __init__(s, dur): s.b = np.zeros((int((dur + 8) * SR), 2))
+    def __init__(s, dur): s.b = np.zeros((int((dur + 10) * SR), 2))
     def add(s, t, x, g=1.0, pan=0.0):
         i = int(round(t * SR))
         if i < 0: x, i = x[-i:], 0
@@ -37,164 +38,224 @@ class Bus:
 
 def ends(x, a=.002, r=.02):
     n, m = max(1, int(a * SR)), int(r * SR)
-    x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m)
-    return x
+    e = np.ones(len(x)); e[:n] = np.linspace(0, 1, n); e[-m:] *= np.linspace(1, 0, m)
+    return x * (e[:, None] if x.ndim == 2 else e)
 
 # ---------- instruments ----------
-def pluck(m, d=.45, bright=1.0):
-    t, x = tt(d), 0
-    for k in range(1, 15):
-        if f(m) * k > 11000: break
-        x = x + np.sin(2*np.pi*f(m)*k*t + k) / k * np.exp(-t * (6 + 4.5 * k / bright))
-    return ends(x)
+def saw(freq):
+    """Band-limited (polyBLEP) saw from a per-sample frequency array."""
+    dt = freq / SR; p = (np.cumsum(dt) + rng.uniform()) % 1; y = 2*p - 1
+    a = p < dt; u = p[a]/dt[a]; y[a] -= u + u - u*u - 1
+    b = p > 1 - dt; u = (p[b] - 1)/dt[b]; y[b] -= u*u + u + u + 1
+    return y
 
-def bell(m, d=2.6):
-    t, w = tt(d), 2 * np.pi * f(m)
-    x = np.sin(w*t + 1.6*np.exp(-t*7)*np.sin(w*2*t)) * np.exp(-t*2.1)
-    x += .28 * np.sin(w*2.002*t) * np.exp(-t*3.2) + .10 * np.sin(w*5.01*t) * np.exp(-t*11)
-    return ends(x, .002, .2)
-
-def piano(m, d=2.2):
-    t, x = tt(d), 0
-    for k in range(1, 11):
-        fk = f(m) * k * np.sqrt(1 + .0004 * k * k)
-        if fk > 9000: break
-        x = x + np.sin(2*np.pi*fk*t + k*k) / k**1.35 * np.exp(-t * (1.3 + .75*k))
-    return ends(x, .003, .15)
-
-def pad(ms, d, a=.35, r=.6, cut=2200):
-    t, out = tt(d + r), np.zeros((int((d + r) * SR), 2))
+def ensemble(ms, d, a, r, cut0, cut1, voices=4, spread=.10, vib=0.0, hp=90):
+    """Detuned drifting saws; the filter opens from cut0 to cut1 over the note."""
+    t = tt(d + r); out = np.zeros((len(t), 2))
     for m in ms:
         for c in (0, 1):
-            for det in (-.09, .02, .11):
-                f0 = f(m + (det if c == 0 else -det)); ph = rng.uniform(0, 6.3)
-                for k in range(1, 24):
-                    if f0 * k > 9000: break
-                    lp = 1 / (1 + (f0 * k / cut) ** 3)
-                    out[:, c] += np.sin(2*np.pi*f0*k*t + ph*k) / k * lp
-    env = np.minimum(1, t/a) * np.minimum(1, np.maximum(0, (d + r - t) / r))
-    return out * env[:, None] / len(ms) / 3
+            for v in range(voices):
+                det = spread * (2*(v + .5)/voices - 1) * (1 if c else -1)
+                drift = .035*np.sin(2*np.pi*rng.uniform(.1, .4)*t + rng.uniform(0, 6.3))
+                vb = vib*np.sin(2*np.pi*rng.uniform(4.6, 5.6)*t + rng.uniform(0, 6.3))*np.minimum(1, t/.8)
+                out[:, c] += saw(f(m + det + drift + vb))
+    lo, hi = filt(out, "lowpass", cut0), filt(out, "lowpass", cut1)
+    x = np.clip(t/d, 0, 1)[:, None]
+    env = np.sin(np.pi/2*np.minimum(1, t/a))**2 * np.sin(np.pi/2*np.clip((d + r - t)/r, 0, 1))**2
+    return filt(lo*(1-x) + hi*x, "highpass", hp) * env[:, None] / (len(ms)*voices)**.5 * .5
 
-def bass(m, d):
+def felt(m, d=3.0, vel=.6):
+    """Soft felt piano: three detuned strings, muted overtones, hammer thud."""
+    t = tt(d); out = np.zeros((len(t), 2)); slow = 2 ** ((60 - m)/26)
+    for s, det in enumerate((-.022, .0, .025)):
+        for k in range(1, 13):
+            fk = f(m + det)*k*np.sqrt(1 + .00035*k*k)
+            if fk > 8000: break
+            amp = np.exp(-k*(.95 - .5*vel)) * (1 - .35*(k == 7))
+            dec = np.exp(-t*(.55 + .42*k)/slow)*.65 + .35*np.exp(-t*(3 + k)/slow)
+            y = amp*np.sin(2*np.pi*fk*t + rng.uniform(0, .6))*dec
+            out[:, 0] += y*(1.15 - .3*s); out[:, 1] += y*(.55 + .3*s)
+    th = filt(rng.normal(size=len(t))*np.exp(-t*70), "bandpass", [140, 900], 1)
+    return ends(out*1.1 + .10*th[:, None], .004, .3)
+
+def glass(m, d=3.2):
     t = tt(d); w = 2*np.pi*f(m)
-    x = np.sin(w*t) + .45*np.sin(2*w*t)*np.exp(-t*5) + .22*np.sin(3*w*t)*np.exp(-t*8)
-    return ends(np.tanh(1.3*x) * np.exp(-t*1.5), .005, .04)
+    x = np.sin(w*t + .7*np.exp(-t*9)*np.sin(3*w*t))*np.exp(-t*1.7) + .12*np.sin(2.756*w*t)*np.exp(-t*6)
+    return ends(x, .006, .4)
+
+def pulse(m, bright, d=.30):
+    t = tt(d); x = 0
+    for k in range(1, 22):
+        if f(m)*k > 9000: break
+        x = x + np.sin(2*np.pi*f(m)*k*t)/k * np.exp(-t*(7 + 2.6*k/bright)) / (1 + (k/(9*bright))**2)
+    return ends(np.tanh(1.2*x), .003, .03)
+
+def sub(m, d):
+    t = tt(d); w = 2*np.pi*f(m)
+    x = np.tanh(1.5*np.sin(w*t)) + .12*np.sin(2*w*t)
+    return ends(x*(.75 + .25*np.exp(-t*2)), .012, .10)
 
 def kick():
-    t = tt(.32); ph = 2*np.pi*(48*t + 95/32*(1 - np.exp(-t*32)))
-    return ends(np.sin(ph) * np.exp(-t*11) + .15*rng.normal(size=len(t))*np.exp(-t*400), .0008)
+    t = tt(.5); ph = 2*np.pi*(44*t + 75/26*(1 - np.exp(-t*26)))
+    ck = filt(rng.normal(size=len(t))*np.exp(-t*260), "bandpass", [900, 4500], 1)
+    return ends(np.tanh(1.5*np.sin(ph)*np.exp(-t*7.5)) + .16*ck, .0008, .05)
 
-def clap():
-    t = tt(.28); n = rng.normal(size=(len(t), 2)); e = .7*np.exp(-t*19)
-    for o in (0, .011, .022): e = e + np.where(t >= o, np.exp(-(t-o)*230), 0)
-    return filt(filt(n * e[:, None], "highpass", 900), "lowpass", 7500) * .5
+def snare():
+    """Layered finger-snap / soft clap: short, wide, mostly carried by the hall."""
+    t = tt(.35); n = rng.normal(size=(len(t), 2)); e = .5*np.exp(-t*24)
+    for o in (0, .009, .019): e = e + np.where(t >= o, np.exp(-(t-o)*260), 0)
+    body = np.sin(2*np.pi*190*t)*np.exp(-t*38)
+    return filt(filt(n*e[:, None], "highpass", 1100), "lowpass", 8500)*.42 + .30*body[:, None]
 
-def hat(d=.05):
-    t = tt(d + .03); return filt(rng.normal(size=len(t)) * np.exp(-t*4/d), "highpass", 7500)
+def shaker(v):
+    t = tt(.09); e = np.minimum(1, t/.012)*np.exp(-t*48)
+    return filt(rng.normal(size=len(t))*e, "bandpass", [5200, 12500], 1)*v
 
-def impact(d=2.6, g=1.0):
-    t = tt(d); ph = 2*np.pi*(36.7*t + 70/14*(1 - np.exp(-t*14)))
-    sub = np.sin(ph) * np.exp(-t*2.4)
-    air = filt(rng.normal(size=(len(t), 2)) * np.exp(-t*5)[:, None], "lowpass", 2600)
-    return np.column_stack([ends(sub)]*2) + .28*g*air
+def boom(d=3.4):
+    t = tt(d); ph = 2*np.pi*(36.7*t + 38/9*(1 - np.exp(-t*9)))
+    s = np.tanh(1.4*np.sin(ph))*np.exp(-t*1.7)
+    a = filt(rng.normal(size=(len(t), 2))*np.exp(-t*7)[:, None], "lowpass", 900)
+    return np.column_stack([ends(s, .004, .3)]*2) + .35*a
 
-def sweep(d, up=True):
-    """Filtered-noise riser (up) or faller, with smoothly moving brightness."""
-    t = tt(d); p = t/d if up else 1 - t/d; out = 0
-    n = rng.normal(size=(len(t), 2)); cs = [400, 900, 1900, 3800, 7500]
-    for i, c in enumerate(cs):
-        w = np.exp(-((p*4 - i) / .9) ** 2)
-        out = out + filt(n, "bandpass", [c*.7, c*1.4], 1) * w[:, None]
-    return out * (p ** 2.2)[:, None] * np.minimum(1, (d-t)/.02)[:, None]
+def air(ms, d):
+    """Breath-like texture: noise ringing at the chord's own pitches."""
+    t = tt(d); out = np.zeros((len(t), 2))
+    for m in ms:
+        n = rng.normal(size=(len(t), 2)); out += filt(n, "bandpass", [f(m)*.992, f(m)*1.008], 1)
+    return out*(np.sin(np.pi*np.clip(t/d, 0, 1))**1.2)[:, None]
 
-def reverb(x, d=2.4, pre=.018):
-    t = tt(d); ir = rng.normal(size=(len(t), 2)) * np.exp(-t*6.9/d)[:, None]
-    ir = filt(filt(ir, "lowpass", 6000, 1), "highpass", 250); ir /= np.sqrt((ir**2).sum(0))
+def hall(x, d=3.4, pre=.028):
+    """Dense hall whose highs die away faster than its lows."""
+    t = tt(d); ir = np.zeros((len(t), 2))
+    for lo, hi, rt in ((180, 500, 1.0), (500, 1600, .92), (1600, 4500, .62), (4500, 11000, .36)):
+        ir += filt(rng.normal(size=(len(t), 2)), "bandpass", [lo, hi], 1)*np.exp(-t*6.9/(d*rt))[:, None]
+    ir *= np.minimum(1, t/.02)[:, None]; ir /= np.sqrt((ir**2).sum(0))
     ir = np.vstack([np.zeros((int(pre*SR), 2)), ir])
     return np.column_stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)])
 
-# ---------- score (D major) ----------
-# chord -> (bass, pad voicing, arpeggio)
-CH = {"D":  (38, [50,57,62,66], [62,66,69,74]), "A":  (33, [49,57,61,64], [61,64,69,73]),
-      "Bm": (35, [47,54,59,62], [62,66,71,74]), "G":  (31, [47,55,59,62], [62,67,71,74])}
-MOTIF = [(0, 69), (1, 74), (2, 78), (3, 81)]          # A D F# A: the logo signature
+def swell(ms, d):
+    """Reversed hall tail of a piano chord: an organic lead-in instead of a noise riser."""
+    b = np.zeros((int((d + .3)*SR), 2))
+    for m in ms: y = felt(m, d, .9); b[:len(y)] += y
+    y = hall(b, 2.6, 0)[:int(d*SR)][::-1]
+    return y/np.abs(y).max()*(np.linspace(0, 1, len(y))**1.6)[:, None]*np.minimum(1, np.arange(len(y))[::-1]/(.012*SR))[:, None]
 
-def score(total, intro, outro, drop, brk):
+# ---------- score (D major, open voicings) ----------
+# chord -> (sub note, pad voicing, piano top line [(beat, note)])
+CH = {"Dadd9": (38, [50,57,62,64,69], [(0,78),(2.5,76)]), "D/F#": (30, [54,57,62,64,69], [(0,76),(2.5,81)]),
+      "Gmaj9": (31, [55,59,62,66,69], [(0,78),(2.5,74)]), "Bm9":  (35, [47,54,57,61,66], [(0,73),(2.5,78)]),
+      "Asus":  (33, [52,57,59,62,64], [(0,76),(2.5,71)]), "Em9":  (28, [52,59,62,66,71], [(0,74),(2.5,78)])}
+MAIN = ["Gmaj9", "D/F#", "Bm9", "Asus", "Gmaj9", "D/F#", "Em9", "Asus"]
+INTRO = ["Dadd9", "Bm9", "Asus"]
+MOTIF = [(.06, 69), (.30, 74), (.54, 76), (.90, 81)]      # A D E A: open, unhurried signature
+
+def score(total, intro, outro, cuts):
     t0, t1 = intro, total - outro; mid = t1 - t0
-    bars = max(2, round(mid * 116 / 240)); bar = mid / bars; bt = bar / 4; s16 = bt / 4
-    db = min(max(round(((drop or t0 + mid*.25) - t0) / bar), 1), bars - 1)
-    bb = min(max(round(((brk or t0 + mid*.80) - t0) / bar), db + 1), bars)
-    L = Bus(total); M = Bus(total); D = Bus(total); K = Bus(total); S = Bus(total); FX = Bus(total)
+    if len(cuts) >= 3:                                    # least-squares bar grid through the cards
+        n = np.arange(len(cuts)); bar, m0 = np.polyfit(n, cuts, 1); nm = len(cuts) - 1
+        k = max(1, round(bar/2.67)); bar /= k; nm *= k    # keep the tempo near 90 bpm
+    else:
+        bar = 2.67; nm = max(1, round(mid*.56/bar)); m0 = t0 + max(1, round(mid*.24/bar))*bar
+    m1 = m0 + nm*bar; bt = bar/4
+    ni = max(1, round((m0 - t0)/bar)); ib = (m0 - t0)/ni  # whole bars before and whole beats after
+    nb = max(2, round((t1 - m1)/bt)); eb = (t1 - m1)/nb
+    P = Bus(total); L = Bus(total); M = Bus(total); D = Bus(total); K = Bus(total); B = Bus(total); X = Bus(total)
+    kicks = []
+    def K_(t, g): K.add(t, kick(), g); kicks.append((t, g))
 
-    # opening logo: hit on frame 0, signature, swell into the cut
-    FX.add(0, impact(), .55)
-    S.add(0, pad([50,57,62,66], intro - .2, a=.03, r=.8), .50)
-    for m in (50, 57, 62): L.add(0, piano(m), .16)
-    for i, m in MOTIF:
-        L.add(.08 + i*.19, bell(m), .26, -.25 + i*.17); L.add(.08 + i*.19, pluck(m-12), .2)
-    L.add(.08 + 4*.19 + .3, bell(86), .11, .3)
-    FX.add(intro - 1.1, sweep(1.1), .16)
+    def sig(t, g):                                        # the logo signature
+        for i, (o, m) in enumerate(MOTIF):
+            p = -.3 + .2*i
+            L.add(t + o, felt(m, 3, .75), .30*g); L.add(t + o, glass(m + 12), .075*g, p)
+            L.add(t + o, glass(m), .10*g, -p)
 
-    # middle
-    prog = ["D", "A", "Bm", "G"]; duck = np.ones(len(M.b)); kicks = []
-    for b in range(bars):
-        T = t0 + b*bar; c = prog[b % 4]
-        if b == bars - 1: c = "A"                     # dominant: pulls into the end logo
-        root, pv, arp = CH[c]
-        main = db <= b < bb; brkdn = b >= bb; second = main and b - db >= 4; last = b == bars - 1
-        S.add(T, pad(pv, bar, a=.12, r=.35, cut=2600 if main else 1500), .28 if main else .36)
-        pat = [0,2,1,3,2,1,3,2, 0,2,1,3,2,3,1,2]
+    # opening logo
+    X.add(0, boom(), .42); B.add(0, sub(38, intro - .3), .16)
+    P.add(0, ensemble([50,57,62,64,69], intro - .5, .05, 1.0, 900, 2600), .34)
+    for m in (38, 50, 57): L.add(0, felt(m, 3.5, .7), .30)
+    sig(0, 1); X.add(0, air([74, 81, 86], 3.0), .55)
+    X.add(t0 - 1.0, swell([57, 64, 69, 74], 1.0), .16)
+
+    # first section: piano, air, a distant pulse
+    for b in range(ni):
+        T = t0 + b*ib; q = ib/4; root, v, top = CH[(["Dadd9"] + INTRO[1:])[b % 3] if b < ni - 1 else "Asus"]
+        g = (b + 1)/ni
+        P.add(T, ensemble(v, ib, .5, .9, 700 + 300*g, 1100 + 900*g), .30)
+        X.add(T, air([v[2] + 12, v[4] + 12], ib + .8), .45)
+        B.add(T, sub(root, ib*.96), .13)
+        for m in v[:3]: L.add(T, felt(m, 3.5, .5), .17)
+        for p, m in top + [(1.5, v[3] + 12), (3.25, v[2] + 12)]: L.add(T + p*q, felt(m, 3, .55), .19)
         for i in range(16):
-            if brkdn and i % 2: continue
-            acc = 1 if i % 4 == 0 else .62 if i % 2 == 0 else .42
-            br = 1.5 if main else .7 + .6*min(1, b/max(db, 1))
-            M.add(T + i*s16, pluck(arp[pat[i]], .4, br), .19*acc*(1 if main else .9), .45*(-1)**i)
-        if main:
-            for n, (p, d) in enumerate([(0,1.4),(1.5,.45),(2,1.4),(3.5,.45)]):
-                D.add(T + p*bt, bass(root + (12 if n == 3 else 0), d*bt), .30)
-            for p in range(4): kicks.append(T + p*bt); K.add(T + p*bt, kick(), .50)
-            for p in (1, 3): D.add(T + p*bt, clap(), .20)
-            for i in range(16): D.add(T + i*s16, hat(.05 if i % 4 == 2 else .022), .10 if i % 4 == 2 else .045, .25)
-        else:
-            D.add(T, bass(root, bar*.95), .20)
-            if b >= db//2 and not brkdn:              # light pulse before the drop
-                for p in (0, 2): K.add(T + p*bt, kick(), .26); kicks.append(T + p*bt)
-                for i in range(2, 16, 4): D.add(T + i*s16, hat(.03), .03, .25)
-        for p in ([0, 1.5, 3] if main else [0]):
-            for m in pv[1:]: L.add(T + p*bt, piano(m, 1.8), .055 if main else .06)
-        if second or (brkdn and not last):            # sparse top line, leaves room for VO
-            line = {"D":[(0,78),(3,76)], "A":[(0,73),(2.5,76)], "Bm":[(0,74),(3,78)], "G":[(0,79),(2.5,74)]}[c]
-            for p, m in line: L.add(T + p*bt, bell(m, 2), .085, .2)
-        if last and bars > 4:                         # build
-            for i in range(8): D.add(T + i*bt/2, clap(), .03 + .013*i)
-            for i in range(8): D.add(T + 2*bt + i*s16, hat(.03), .02 + .005*i)
-    FX.add(t0 + db*bar - bar, sweep(bar), .17); FX.add(t0 + db*bar, impact(1.8), .30)
-    if bb < bars: FX.add(t0 + bb*bar, sweep(1.4, False), .10)
-    FX.add(t1 - bar, sweep(bar), .24)
+            if b or i >= 8: M.add(T + i*q/4, pulse(root + (24 if root < 36 else 12), .25 + .35*g), .05*(1 + g)*(1 if i % 4 == 0 else .6), .3*(-1)**i)
+    X.add(m0 - bar*.75, swell([55, 62, 66, 71], bar*.75), .32)
 
-    # ending logo: hit, same signature an octave wider, resolve and ring out
-    FX.add(t1, impact(3.2), .62)
-    S.add(t1, pad([50,57,62,66,69], outro - 1.8, a=.03, r=1.7, cut=2600), .60)
-    D.add(t1, bass(38, 2.4), .22)
-    for m in (38, 50, 57, 62, 66): L.add(t1, piano(m, 3.5), .13)
-    for i, m in MOTIF:
-        L.add(t1 + .08 + i*.19, bell(m), .28, -.25 + i*.17); L.add(t1 + .08 + i*.19, pluck(m-12), .22)
-    for i, (p, m) in enumerate([(1.3,79),(1.8,78),(2.35,86)]): L.add(t1 + p, bell(m, 3), .15, .3-.3*i)
-    for m in (50, 57, 62, 69, 74): L.add(t1 + 2.35, piano(m, 3.4), .09)
+    # feature cards: one chord per card, half-time groove that keeps gaining layers
+    for b in range(nm):
+        T = m0 + b*bar; root, v, top = CH[MAIN[b % 8] if b < nm - 1 else "Em9"]; g = b/max(1, nm - 1)
+        s = bt/4; sw = .012                               # slight swing
+        P.add(T, ensemble(v, bar, .18, .5, 1300 + 500*g, 2100 + 1300*g), .27)
+        B.add(T, sub(root, bt*2.6), .19); B.add(T + 2.75*bt, sub(root, bt*1.15), .17)
+        for m in v[:2]: L.add(T, felt(m, 3, .7), .20)
+        L.add(T, felt(v[4], 3, .8), .15)
+        for p, m in top: L.add(T + p*bt, felt(m, 3, .75), .23)
+        L.add(T, glass(top[0][1] + 12), .055, .25)        # small sparkle as each card lands
+        rr = root + (24 if root < 36 else 12)
+        for i in range(16):
+            n = rr + (12 if i in (3, 11, 14) else 7 if i in (6,) else 0)
+            M.add(T + i*s + (sw if i % 2 else 0), pulse(n, .55 + .55*g), .20*(1 if i % 4 == 0 else .7 if i % 2 == 0 else .5), .35*(-1)**i)
+            D.add(T + i*s + (sw if i % 2 else 0), shaker(1 if i % 4 == 2 else .45 + .1*rng.uniform()), .36 if b else .22, .3)
+        K_(T, .72); K_(T + 2.75*bt, .48)
+        if b % 2: K_(T + 1.5*bt, .36)
+        D.add(T + 2*bt, snare(), .62)
+        if b % 2: D.add(T + 3.75*bt, snare(), .13)
+        if b >= nm//2:                                    # strings and high arpeggio lift the second half
+            P.add(T, ensemble([v[2] + 12, v[4] + 12], bar, .7, .6, 2200, 4200, 4, .12, .07, 350), .15)
+            for i in range(8): L.add(T + i*bt/2, glass([v[2], v[4], v[3], v[4]][i % 4] + 12, 1.6), .035, .5*(-1)**i)
+    X.add(m0, boom(2.6), .22)
 
-    # mix: sidechain, delay, reverb
-    for k in kicks:
-        i = int(k*SR); t = tt(.26); duck[i:i+len(t)] = np.minimum(duck[i:i+len(t)], 1 - .38*np.exp(-t*13))
-    dl = np.zeros_like(M.b); q = int(3*s16*SR)
-    for r in (1, 2, 3): dl[q*r:] += .33**r * M.b[:-q*r][:, ::(-1)**r]
-    S.b *= duck[:, None]; M.b = (M.b + dl) * (.4 + .6*duck[:, None]); D.b *= (.55 + .45*duck[:, None])
-    wet = reverb(.30*M.b + .42*L.b + .28*S.b + .06*D.b + .22*FX.b)
-    x = filt(M.b + L.b + filt(S.b, "highpass", 110) + D.b + K.b + FX.b + wet, "highpass", 28)
-    x = x + 1.3*filt(x, "highpass", 2200, 1) - .25*filt(x, "bandpass", [170, 420], 1)  # air up, mud down
-    n = int(round(total*SR)); x = x[:n]
-    k = int(1.6*SR); x[-k:] *= (np.cos(np.linspace(0, np.pi, k))[:, None] + 1) / 2
-    info = dict(bpm=60/bt, bars=bars, drop=t0+db*bar, breakdown=t0+bb*bar, end_logo=t1)
-    return x, info
+    # payments: drums fall away, tension holds on the dominant, then the logo
+    half = max(1, nb//2)
+    for start, n, c in ((0, half, "Gmaj9"), (half, nb - half, "Asus")):
+        T = m1 + start*eb; root, v, top = CH[c]; last = start > 0
+        P.add(T, ensemble(v, n*eb, .3, .5, 1500 if last else 900, 3200 if last else 1300), .29)
+        B.add(T, sub(root, n*eb*.95), .15); X.add(T, air([v[2] + 12, v[4] + 12], n*eb + .5), .5)
+        for m in v[:3]: L.add(T, felt(m, 3.5, .55), .19)
+        for p, m in top: L.add(T + p*eb, felt(m, 3, .6), .22)
+        for i in range(n*4):
+            u = (start*4 + i)/(nb*4)
+            M.add(T + i*eb/4, pulse(root + 24, .25 + .8*u*u), .06 + .07*u, .3*(-1)**i)
+    P.add(m1 + half*eb, ensemble([69, 74, 76], (nb - half)*eb - .12, (nb - half)*eb*.95, .15, 1800, 4800, 4, .12, .07, 350), .27)
+    for i in range(min(8, nb*2)): K.add(t1 - (i + 1)*eb/2, kick(), .20*(1 - i/8)**1.3)
+    X.add(t1 - min(2.2, half*eb), swell([57, 62, 64, 69, 74], min(2.2, half*eb)), .50)
+
+    # ending logo: arrival, signature, answer, long ring-out
+    X.add(t1, boom(4), .55); B.add(t1, sub(38, 3.2), .20); K.add(t1, kick(), .35)
+    P.add(t1, ensemble([50,57,62,64,69], outro - 2.4, .05, 2.2, 3000, 1100), .36)
+    P.add(t1, ensemble([74, 78, 81], outro - 3.2, .25, 2.4, 3800, 1800, 4, .12, .07, 350), .17)
+    for m in (38, 45, 50, 57): L.add(t1, felt(m, 5, .8), .30)
+    sig(t1, 1.05); X.add(t1, air([74, 81, 86], 4.6), .7)
+    for o, m in ((1.75, 78), (2.15, 76), (2.75, 74)): L.add(t1 + o, felt(m, 3.3, .6), .25); L.add(t1 + o, glass(m + 12), .05, .2)
+    for m in (38, 50, 57, 66): L.add(t1 + 2.75, felt(m, 3.3, .55), .20)
+
+    # mix: sidechain, ping-pong delay, hall, glue
+    N = len(M.b); duck = np.ones(N)
+    for k, g in kicks:
+        i = int(k*SR); t = tt(.42); e = 1 - .75*g*np.exp(-t*8)*np.minimum(1, t/.004); duck[i:i+len(t)] = np.minimum(duck[i:i+len(t)], e)
+    du = duck[:, None]; dl = np.zeros_like(M.b); q = int(.75*bt*SR); src = filt(M.b*.5 + L.b*.35, "highpass", 500)
+    for r in (1, 2, 3, 4): dl[q*r:] += .42**r*src[:-q*r][:, ::(-1)**r]*(1 if r % 2 else .9)
+    P.b *= du; M.b *= .35 + .65*du; B.b *= du
+    wet = hall(.30*P.b + .55*L.b + .22*M.b + .55*dl + .45*D.b + .55*X.b*[1, 1])
+    x = filt(P.b, "highpass", 130) + L.b + M.b + .6*dl + D.b + K.b + B.b + X.b + .62*filt(wet, "highpass", 220)
+    x = filt(x, "highpass", 26)
+    mid_, side = x.mean(1), (x[:, 0] - x[:, 1])/2         # mono lows, wider highs
+    side = filt(side, "highpass", 130); side = side + .25*filt(side, "highpass", 1800, 1)
+    x = np.column_stack([mid_ + side, mid_ - side])
+    x = x + 1.1*filt(x, "highpass", 2400, 1) - .22*filt(x, "bandpass", [190, 420], 1)
+    lvl = np.sqrt(np.maximum(1e-9, sosfilt(butter(1, 5, "lowpass", fs=SR, output="sos"), (x**2).mean(1))))
+    th = np.percentile(lvl[:int(total*SR)], 55); x *= (np.maximum(1, lvl/th)**-.4)[:, None]   # 1.7:1 glue
+    x = x[:int(round(total*SR))]
+    k = int(1.5*SR); x[-k:] *= (np.cos(np.linspace(0, np.pi, k))[:, None] + 1)/2
+    return x, dict(bpm=60/bt, groove=m0, cards_end=m1, end_logo=t1, intro_bpm=240/ib, build_bpm=60/eb), [m0 + i*bar for i in range(nm + 1)]
 
 def write(path, x): wavfile.write(path, SR, (np.clip(x, -1, 1)*32767).astype(np.int16))
 
@@ -209,14 +270,13 @@ def main():
     p.add_argument("--fps", type=float, default=30)
     p.add_argument("--intro", type=float, default=3.0)
     p.add_argument("--outro", type=float, help="default: 6 s + 2 frames")
-    p.add_argument("--drop", type=float, help="time the full beat should enter (snaps to a bar)")
-    p.add_argument("--break", dest="brk", type=float, help="time the beat should drop out (snaps to a bar)")
+    p.add_argument("--cuts", type=float, nargs="*", default=[], help="feature-card change times")
     p.add_argument("--lufs", type=float, default=-16)
     p.add_argument("--name", default="music"); p.add_argument("--out", default="out")
     a = p.parse_args(); outro = a.outro or 6 + 2/a.fps
     if a.total < a.intro + outro + 4: p.error("video too short for both logo cards plus a middle")
     os.makedirs(a.out, exist_ok=True); path = f"{a.out}/{a.name}_full_mix.wav"
-    x, info = score(a.total, a.intro, outro, a.drop, a.brk)
+    x, info, grid = score(a.total, a.intro, outro, a.cuts)
     x = x / np.abs(x).max() * .8
     for _ in range(3):                                # loudness, with a soft ceiling
         write(path, x); x = x * 10**((a.lufs - lufs(path)[0])/20)
@@ -230,6 +290,7 @@ def main():
     # butt-joined pieces: placed end to end they equal the full mix
     e = a.total - outro
     cut("1_logo_intro", 0, a.intro, 0, .004); cut("2_background", a.intro, e, .004, .004); cut("3_logo_ending", e, a.total, .001, 0)
-    print({k: round(v, 3) for k, v in info.items()}, "LUFS/peak", lufs(path))
+    print({k: round(float(v), 3) for k, v in info.items()}, "LUFS/peak", lufs(path))
+    print("chord changes:", [round(float(g), 2) for g in grid])
 
 if __name__ == "__main__": main()
