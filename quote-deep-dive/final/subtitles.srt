@@ -1,0 +1,410 @@
+1
+00:00:04,700 --> 00:00:07,443
+Welcome to a closer look
+at quotes in Racknap
+
+2
+00:00:07,443 --> 00:00:10,369
+Easy, from the first draft
+to a confirmed order.
+
+3
+00:00:11,550 --> 00:00:15,564
+We'll build one from scratch, add
+products and pricing, send it, and
+
+4
+00:00:15,564 --> 00:00:19,105
+then see it the way your customer
+does, in their own portal.
+
+5
+00:00:19,505 --> 00:00:21,734
+Last, we'll turn their yes into an order.
+
+6
+00:00:22,454 --> 00:00:24,492
+Everything starts under quote management.
+
+7
+00:00:24,892 --> 00:00:27,158
+This list is your pipeline: every quote,
+
+8
+00:00:27,158 --> 00:00:29,878
+the customer, the monthly
+total, and the status.
+
+9
+00:00:30,278 --> 00:00:32,552
+The tabs follow the life of a quote,
+
+10
+00:00:32,552 --> 00:00:36,216
+from draft and approval, to
+sent, accepted, and converted.
+
+11
+00:00:36,936 --> 00:00:38,357
+Let's generate a new one.
+
+12
+00:00:38,757 --> 00:00:42,474
+First, who is it for: a customer
+directly, or a reseller?
+
+13
+00:00:42,874 --> 00:00:44,587
+This one's for Lakeshore Realty.
+
+14
+00:00:44,987 --> 00:00:48,421
+They already use Microsoft 365, and now they
+
+15
+00:00:48,421 --> 00:00:52,168
+want Copilot, and backup,
+for all twenty people.
+
+16
+00:00:52,888 --> 00:00:56,212
+Give it a clear subject, because
+the customer sees this too.
+
+17
+00:00:56,612 --> 00:00:58,526
+And set how long the offer is valid.
+
+18
+00:00:58,926 --> 00:01:00,460
+We'll give them thirty days.
+
+19
+00:01:02,230 --> 00:01:03,460
+Now for the products.
+
+20
+00:01:06,630 --> 00:01:09,219
+These plans come straight from your catalog,
+
+21
+00:01:09,219 --> 00:01:11,691
+every vendor together, at your own prices.
+
+22
+00:01:12,091 --> 00:01:16,736
+You can quote something new, or a change
+to a subscription the customer already has.
+
+23
+00:01:17,456 --> 00:01:19,411
+Search for Copilot, and add it.
+
+24
+00:01:20,115 --> 00:01:23,089
+Then find Acronis, for the
+backup, and add that too.
+
+25
+00:01:23,489 --> 00:01:25,934
+That's two vendors on one quote, with the
+
+26
+00:01:25,934 --> 00:01:28,736
+cost, sell price, and
+margin already filled in.
+
+27
+00:01:29,456 --> 00:01:30,594
+Set the quantities.
+
+28
+00:01:30,994 --> 00:01:35,400
+Twenty licenses of Copilot, and
+twenty of Acronis Cyber Protect.
+
+29
+00:01:35,800 --> 00:01:40,184
+The quote total updates as you type:
+eight hundred and forty dollars a month.
+
+30
+00:01:40,904 --> 00:01:44,165
+Now, say Lakeshore asks for
+ten percent off Copilot.
+
+31
+00:01:44,565 --> 00:01:47,681
+Your margin on it drops from
+twenty percent, to eleven.
+
+32
+00:01:48,081 --> 00:01:48,874
+That's thin.
+
+33
+00:01:49,274 --> 00:01:52,678
+So offer five percent instead,
+and you keep almost sixteen.
+
+34
+00:01:53,078 --> 00:01:55,538
+The new total is eight
+hundred and ten dollars.
+
+35
+00:01:55,938 --> 00:01:58,825
+You know what the discount
+costs you, before you offer it.
+
+36
+00:01:59,545 --> 00:02:01,943
+Add your terms: the commitment, the billing,
+
+37
+00:02:01,943 --> 00:02:04,504
+and anything else the
+customer should agree to.
+
+38
+00:02:04,904 --> 00:02:08,403
+If you're not finished, save it
+as a draft and come back later.
+
+39
+00:02:08,803 --> 00:02:10,570
+We're ready, so save the quote.
+
+40
+00:02:12,340 --> 00:02:14,749
+The quote is built, so
+let's get it approved.
+
+41
+00:02:17,340 --> 00:02:19,877
+It's at the top of the
+list, saved as a draft.
+
+42
+00:02:20,277 --> 00:02:22,326
+Open it, and check it line by line.
+
+43
+00:02:22,726 --> 00:02:27,223
+Two plans, twenty licenses each, and
+the discount, just as we set them.
+
+44
+00:02:27,943 --> 00:02:29,293
+Now request approval.
+
+45
+00:02:29,693 --> 00:02:33,170
+The status changes, and nothing
+has gone to the customer yet.
+
+46
+00:02:33,570 --> 00:02:36,119
+Next, a manager approves it internally.
+
+47
+00:02:36,519 --> 00:02:40,278
+Only admins can do that, so a
+discount never goes out unchecked.
+
+48
+00:02:40,998 --> 00:02:42,736
+Before it goes out, preview it.
+
+49
+00:02:43,136 --> 00:02:46,966
+The customer will see the products,
+the monthly total, and the end date.
+
+50
+00:02:47,366 --> 00:02:49,605
+Your cost and margin are never shown.
+
+51
+00:02:50,005 --> 00:02:51,243
+So, send the quote.
+
+52
+00:02:51,643 --> 00:02:53,020
+It's now marked as sent.
+
+53
+00:02:55,743 --> 00:02:58,907
+Now let's switch sides, and
+see what your customer sees.
+
+54
+00:02:59,843 --> 00:03:03,135
+Andrew, at Lakeshore, signs
+in to his customer portal.
+
+55
+00:03:03,535 --> 00:03:06,171
+And first on his list,
+there's a quote to review.
+
+56
+00:03:06,891 --> 00:03:10,081
+He opens the quotes page
+from his menu, and here it
+
+57
+00:03:10,081 --> 00:03:13,708
+is, with the monthly total,
+and the date it's valid until.
+
+58
+00:03:14,108 --> 00:03:15,874
+One click shows him the details.
+
+59
+00:03:16,594 --> 00:03:20,984
+Every product is listed, with its
+licenses, price, and monthly cost.
+
+60
+00:03:21,384 --> 00:03:23,874
+His five percent discount is easy to see.
+
+61
+00:03:24,274 --> 00:03:27,769
+And so is the total: eight
+hundred and ten dollars a month.
+
+62
+00:03:28,489 --> 00:03:31,614
+Your terms are here too, so he
+knows what he's agreeing to.
+
+63
+00:03:32,014 --> 00:03:34,616
+If something isn't right,
+he can decline, and
+
+64
+00:03:34,616 --> 00:03:37,102
+you can revise the quote and send it again.
+
+65
+00:03:37,502 --> 00:03:40,096
+But this works for him,
+so he chooses accept.
+
+66
+00:03:40,816 --> 00:03:43,393
+He types in his full name to sign, ticks the
+
+67
+00:03:43,393 --> 00:03:46,262
+box to agree to the terms,
+and accepts the quote.
+
+68
+00:03:46,662 --> 00:03:48,733
+His answer is recorded right away.
+
+69
+00:03:49,133 --> 00:03:49,896
+That's it.
+
+70
+00:03:50,296 --> 00:03:53,873
+No printing, no scanning,
+and no email back and forth.
+
+71
+00:03:55,643 --> 00:03:58,263
+Lakeshore said yes, so
+let's make it an order.
+
+72
+00:03:59,743 --> 00:04:04,031
+Back in your own workspace, filter the
+quotes to accepted, and there's Lakeshore.
+
+73
+00:04:04,431 --> 00:04:06,348
+The answer came straight from the portal.
+
+74
+00:04:07,068 --> 00:04:09,554
+Open the quote, and choose convert to order.
+
+75
+00:04:09,954 --> 00:04:11,785
+Check the summary, and create it.
+
+76
+00:04:12,185 --> 00:04:15,209
+The customer, the products,
+the quantities, and the
+
+77
+00:04:15,209 --> 00:04:18,232
+discount all carry over,
+so nothing is typed twice.
+
+78
+00:04:18,952 --> 00:04:19,955
+Here's the order.
+
+79
+00:04:20,355 --> 00:04:23,470
+It's approved, and fulfillment
+is already processing.
+
+80
+00:04:23,870 --> 00:04:27,401
+Both products are on it,
+twenty licenses each, with the
+
+81
+00:04:27,401 --> 00:04:31,574
+same total the customer agreed
+to: eight hundred and ten dollars.
+
+82
+00:04:32,294 --> 00:04:35,458
+Go back to your quotes, and
+this one's marked as converted.
+
+83
+00:04:36,098 --> 00:04:38,467
+Open it, and the order is one click away.
+
+84
+00:04:38,867 --> 00:04:42,416
+So anyone on your team can trace
+a sale back to what was agreed.
+
+85
+00:04:43,136 --> 00:04:44,537
+And that's quote management.
+
+86
+00:04:44,937 --> 00:04:48,355
+You built a quote, protected
+your margin, got it approved,
+
+87
+00:04:48,355 --> 00:04:51,243
+and turned a yes into an
+order, all in one place.
+
+88
+00:04:51,643 --> 00:04:54,309
+To see it with your own products and prices,
+
+89
+00:04:54,309 --> 00:04:57,035
+just reply to the email
+this video came with.
+
+90
+00:04:57,435 --> 00:04:58,683
+Thanks for watching.
