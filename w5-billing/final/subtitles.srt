@@ -1,0 +1,411 @@
+1
+00:00:04,700 --> 00:00:05,445
+Welcome.
+
+2
+00:00:05,845 --> 00:00:07,879
+In the next few minutes, we'll take one
+
+3
+00:00:07,879 --> 00:00:10,487
+order all the way through
+billing in Racknap Easy.
+
+4
+00:00:10,887 --> 00:00:14,100
+We'll follow it from its first
+status, to a proforma, to
+
+5
+00:00:14,100 --> 00:00:17,486
+the final invoice, and then to
+the payment and the receipt.
+
+6
+00:00:18,206 --> 00:00:20,370
+Open billing, and start with orders.
+
+7
+00:00:20,770 --> 00:00:22,601
+Every order has two statuses.
+
+8
+00:00:23,001 --> 00:00:26,605
+Commercial status tells you whether
+the order has been approved.
+
+9
+00:00:27,005 --> 00:00:30,100
+Fulfillment tells you whether
+the vendor has delivered it.
+
+10
+00:00:30,820 --> 00:00:33,180
+Pending means it's
+waiting for your approval.
+
+11
+00:00:33,580 --> 00:00:36,247
+Processing means the
+vendor is working on it.
+
+12
+00:00:36,647 --> 00:00:39,655
+Provisioned means the
+customer has their licenses.
+
+13
+00:00:40,055 --> 00:00:42,276
+And failed means it needs your attention.
+
+14
+00:00:42,996 --> 00:00:45,437
+Use the tabs to see one status at a time.
+
+15
+00:00:45,837 --> 00:00:47,347
+Here's the order that failed.
+
+16
+00:00:47,747 --> 00:00:52,039
+The vendor didn't respond in time, so
+your team can review it and try again.
+
+17
+00:00:52,439 --> 00:00:53,830
+And back to the full list.
+
+18
+00:00:55,600 --> 00:00:58,197
+Now, two documents that are easy to mix up.
+
+19
+00:00:59,050 --> 00:01:00,909
+First, the proforma invoice.
+
+20
+00:01:01,309 --> 00:01:04,927
+You'll find one here for every
+quote you've approved, sent or won.
+
+21
+00:01:05,327 --> 00:01:08,911
+It tells the customer what to
+expect, before anything is owed.
+
+22
+00:01:09,631 --> 00:01:11,541
+This one is for Lakeshore Realty.
+
+23
+00:01:11,941 --> 00:01:17,648
+Twenty licenses of Microsoft 365
+Copilot, at thirty dollars each.
+
+24
+00:01:18,048 --> 00:01:20,624
+That's six hundred dollars
+a month, before tax.
+
+25
+00:01:21,024 --> 00:01:23,921
+Notice it has a valid
+until date, not a due date.
+
+26
+00:01:24,321 --> 00:01:25,855
+It's an offer, not a bill.
+
+27
+00:01:26,575 --> 00:01:29,255
+Lakeshore said yes, so
+open the linked order.
+
+28
+00:01:29,655 --> 00:01:33,343
+It's pending, with the same plan
+and the same twenty licenses.
+
+29
+00:01:33,743 --> 00:01:35,875
+And now, sales tax is included.
+
+30
+00:01:36,595 --> 00:01:37,732
+Approve the order.
+
+31
+00:01:38,263 --> 00:01:42,482
+You get one last check: the amount,
+and whether to generate the invoice.
+
+32
+00:01:42,882 --> 00:01:45,820
+Confirm, and the order is
+approved and processing.
+
+33
+00:01:48,116 --> 00:01:51,661
+Go to invoices, and there it
+is: the final invoice, with
+
+34
+00:01:51,661 --> 00:01:54,890
+its own number, a due date,
+and a status of unpaid.
+
+35
+00:01:55,290 --> 00:01:57,058
+So the proforma is the offer.
+
+36
+00:01:57,458 --> 00:02:00,072
+The final invoice is the one that gets paid.
+
+37
+00:02:05,892 --> 00:02:07,048
+Open the invoice.
+
+38
+00:02:07,448 --> 00:02:11,595
+At the top, you'll find the invoice
+number, the invoice date, and the due date.
+
+39
+00:02:11,995 --> 00:02:13,690
+Below that, who it's billed to.
+
+40
+00:02:14,410 --> 00:02:18,900
+Further down is the part customers ask
+about most: how the total is built.
+
+41
+00:02:19,300 --> 00:02:21,786
+The taxable value is six hundred dollars.
+
+42
+00:02:22,186 --> 00:02:25,357
+Sales tax, at eight percent,
+is forty-eight dollars.
+
+43
+00:02:25,757 --> 00:02:28,193
+So the total is six hundred and forty-eight.
+
+44
+00:02:28,593 --> 00:02:32,352
+The rate comes from the order, so
+nobody has to work it out by hand.
+
+45
+00:02:33,072 --> 00:02:34,649
+Not every sale is taxed.
+
+46
+00:02:35,049 --> 00:02:39,112
+Go back to the list, and open this
+one for Cascade Cloud Services.
+
+47
+00:02:39,512 --> 00:02:43,779
+Here the rate is zero percent, so the
+subtotal and the total are the same.
+
+48
+00:02:44,499 --> 00:02:46,459
+Your reports keep tax separate too.
+
+49
+00:02:46,859 --> 00:02:49,939
+Open billing reports,
+then daily profitability.
+
+50
+00:02:50,339 --> 00:02:55,035
+Net sales are shown without tax, so the
+tax you collect never looks like income.
+
+51
+00:02:59,162 --> 00:03:02,394
+When someone needs a copy,
+go back to the invoice, and
+
+52
+00:03:02,394 --> 00:03:05,326
+at the end of the page,
+choose print or save PDF.
+
+53
+00:03:06,046 --> 00:03:09,321
+You get a clean document,
+with no menus and no buttons.
+
+54
+00:03:09,721 --> 00:03:12,475
+The items, the tax and
+the total are all there.
+
+55
+00:03:12,875 --> 00:03:14,638
+Save it, and it's ready to send.
+
+56
+00:03:15,358 --> 00:03:18,107
+Need a reference number for
+your compliance records?
+
+57
+00:03:18,507 --> 00:03:20,323
+In the invoice list, select the
+
+58
+00:03:20,323 --> 00:03:23,545
+invoice, choose generate
+reference number, and confirm.
+
+59
+00:03:23,945 --> 00:03:27,136
+On the compliance page,
+it now shows as generated.
+
+60
+00:03:27,890 --> 00:03:32,088
+And when your accountant wants
+a list, filter the invoices,
+
+61
+00:03:32,088 --> 00:03:35,931
+for example to unpaid, then
+export them as a CSV file.
+
+62
+00:03:38,201 --> 00:03:39,608
+Now let's switch sides.
+
+63
+00:03:41,101 --> 00:03:44,987
+This is Andrew, at Lakeshore
+Realty, in his own customer panel.
+
+64
+00:03:45,387 --> 00:03:47,561
+He can see what's due
+as soon as he signs in.
+
+65
+00:03:48,281 --> 00:03:50,759
+Under invoices, he sees only his own.
+
+66
+00:03:51,159 --> 00:03:53,497
+The new one is unpaid, so he opens it.
+
+67
+00:03:53,897 --> 00:03:58,930
+It's the same invoice your finance team
+sees, with the same tax and the same total.
+
+68
+00:03:59,650 --> 00:04:04,169
+He can save his own PDF here too, so
+he doesn't have to ask you for a copy.
+
+69
+00:04:04,889 --> 00:04:09,326
+To pay, he selects pay now, checks
+the amount and his card, and confirms.
+
+70
+00:04:11,048 --> 00:04:15,428
+The status changes to paid, and
+today's date is added as the paid date.
+
+71
+00:04:20,098 --> 00:04:23,525
+Back on your side, the same
+invoice already shows as paid.
+
+72
+00:04:23,925 --> 00:04:25,273
+Now open receipts.
+
+73
+00:04:25,673 --> 00:04:28,022
+There's one for Andrew's payment, with the
+
+74
+00:04:28,022 --> 00:04:30,763
+invoice number, the amount,
+and the payment date.
+
+75
+00:04:31,163 --> 00:04:32,812
+Nobody had to type it in.
+
+76
+00:04:33,532 --> 00:04:36,899
+But what if a customer pays
+by check, or by bank transfer?
+
+77
+00:04:37,299 --> 00:04:38,489
+Go to invoices.
+
+78
+00:04:38,889 --> 00:04:41,861
+Hudson Trading has just
+settled this overdue one.
+
+79
+00:04:42,261 --> 00:04:44,827
+Open its menu, and choose review payment.
+
+80
+00:04:45,227 --> 00:04:47,404
+Check the amount, and record the payment.
+
+81
+00:04:50,157 --> 00:04:53,469
+Overdue becomes paid, and
+its receipt joins the list.
+
+82
+00:04:54,237 --> 00:04:56,475
+For the full history, open your customer
+
+83
+00:04:56,475 --> 00:04:58,936
+list, choose Lakeshore, and open the ledger.
+
+84
+00:05:00,279 --> 00:05:04,624
+Every invoice is listed, with what was
+charged, what was paid, and what's left.
+
+85
+00:05:05,024 --> 00:05:07,104
+For Lakeshore, the balance is zero.
+
+86
+00:05:07,824 --> 00:05:09,651
+And that's billing in Racknap Easy.
+
+87
+00:05:10,051 --> 00:05:13,586
+The order was approved, the
+invoice was created with the right
+
+88
+00:05:13,586 --> 00:05:17,064
+tax, the customer paid it, and
+the receipt was there waiting.
+
+89
+00:05:17,464 --> 00:05:21,604
+If you'd like to see this with your own
+orders, get in touch, and we'll set it up.
+
+90
+00:05:22,004 --> 00:05:23,252
+Thanks for watching.

@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W5 Order to invoice to payment</title>
+<style>/*FONTS*/
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#161414;color:#fff;font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column}#fit{flex:1;position:relative;overflow:hidden;min-height:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#211e1e}
+#grid,#g1,#g2,#logo{position:absolute;inset:0}#grid{background-image:linear-gradient(rgba(240,96,35,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(240,96,35,.13) 1px,transparent 1px);background-size:160px 160px;background-position:0 60px;-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%)}
+#g1,#g2{width:1400px;height:1400px;inset:auto;border-radius:50%;background:radial-gradient(circle,rgba(240,96,35,.42),transparent 68%)}#g1{left:-640px;top:320px}#g2{left:1160px;top:-460px;opacity:.9}
+#persp{position:absolute;inset:0;perspective:4224px;perspective-origin:50% 50%}
+#win{position:absolute;left:161px;top:20px;width:1598px;height:929px;border-radius:14px;overflow:hidden;box-shadow:0 14px 60px rgba(0,0,0,.6);background:#2d2e33}
+#bar{height:30px;position:relative;font:500 14px/21px Archivo;color:#ced0d6;text-align:center}#bar i{position:absolute;top:10.5px;width:9px;height:9px;border-radius:50%;background:#5e6169}#url{display:inline-block;min-width:420px;height:21px;margin-top:4.5px;padding:0 30px;background:#3e4046;border-radius:6px}
+#view{position:relative;width:1598px;height:899px;overflow:hidden}#cv{width:1598px;height:899px;display:block}
+#cur{position:absolute;left:0;top:0;width:44px;height:54px;transform-origin:0 0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+#dim{position:absolute;inset:0;background:#141212;opacity:0}
+#cap{position:absolute;left:161px;top:968px;white-space:nowrap}#cap b{display:block;font:700 15px/18px Montserrat;letter-spacing:2.2px;color:#ff7a3d;text-transform:uppercase}#cap strong{display:block;font:700 32px/42px Montserrat;margin-top:2px}#cap span{display:block;font:400 20px/26px Archivo;color:#c4bab5}
+#steps{position:absolute;left:972px;top:992px;display:flex;gap:11px}#steps div{width:122px;font:500 16px/20px Archivo;color:#968d89}#steps div.on{color:#fff;font-weight:600}#steps i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin-bottom:9px;overflow:hidden}#steps u{display:block;height:4px;background:#f06023;width:0}
+#card{position:absolute;left:0;right:0;top:390px;text-align:center;opacity:0}#card b{display:block;font:700 21px/28px Montserrat;letter-spacing:4px;color:#ff7a3d}#card strong{display:block;font:700 82px/108px Montserrat;margin:14px 0 6px}#card span{font:400 31px/40px Archivo;color:#ded4cf}
+#logo{width:100%;height:100%;object-fit:cover}
+.notext #cap,.notext #steps,.notext #card{display:none}
+#play0{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:0;background:#f06023;color:#211e1e;font-size:40px;cursor:pointer}
+#ctl{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#211e1e;border-top:1px solid #38322f;font-size:14px;flex-wrap:wrap}
+#ctl button{background:#322d2b;color:#fff;border:1px solid #4a423e;border-radius:7px;padding:8px 13px;font:500 14px Archivo,sans-serif;cursor:pointer}#ctl button:hover{background:#443c38}#ctl button.on{background:#f06023;border-color:#f06023;color:#211e1e;font-weight:600}#ctl button:focus-visible,#seek:focus-visible,#play0:focus-visible{outline:3px solid #ffb08c;outline-offset:2px}
+#seek{flex:1;min-width:160px;accent-color:#f06023}#time{font-variant-numeric:tabular-nums;color:#cfc5c0;white-space:nowrap}.grp{display:flex;gap:6px;flex-wrap:wrap}
+</style></head><body><div id="app"><div id="fit"><div id="stage">
+<div id="g1"></div><div id="g2"></div><div id="grid"></div>
+<div id="persp"><div id="win"><div id="bar"><i style="left:16px"></i><i style="left:33px"></i><i style="left:50px"></i><span id="url"></span></div><div id="view"><canvas id="cv" width="1598" height="899"></canvas><svg id="cur" viewBox="0 0 30 37"><path d="M4 2 24 13 15 15 11 24Z" transform="scale(1.05)" fill="#1e1e21" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/></svg></div><div id="dim"></div></div></div>
+<div id="cap"><b></b><strong></strong><span></span></div><div id="steps"></div><div id="card"><b></b><strong></strong><span></span></div>
+<video id="logo" muted playsinline preload="auto"></video></div><button id="play0" aria-label="Play">&#9654;</button></div>
+<div id="ctl"><button id="pp">Play</button><span id="time"></span><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Position"><span class="grp" id="chs"></span><span class="grp"><button id="wt" class="on">With text</button><button id="nt">No text</button></span><button id="fs">Full screen</button></div></div>
+<audio id="au" preload="auto"></audio>
+<script>
+const P=/*PLAN*/0,IMG=/*IMAGES*/0,AU=/*AUDIO*/0,LG=/*LOGO*/0;
+const $=s=>document.querySelector(s),W=1440,H=810,CW=1598,CH=899,K=CW/W,END=P.end+P.endc;
+const blob=(b,t)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:t}));
+const au=$('#au'),lg=$('#logo');au.src=blob(AU,'audio/mpeg');lg.src=blob(LG,'video/mp4');
+const cl=u=>Math.min(1,Math.max(0,u)),ease=u=>{u=cl(u);return u<.5?4*u**3:1-(-2*u+2)**3/2},out=u=>1-(1-cl(u))**3;
+const cache=new Map();function plate(id){let i=cache.get(id);if(!i){i=new Image();i.src='data:image/webp;base64,'+IMG[id];i.onload=()=>{dirty=true};cache.set(id,i)}return i}
+const last=(a,t,g=x=>x[0])=>{let l=0,r=a.length;while(l<r){const m=l+r>>1;g(a[m])<=t?l=m+1:r=m}return l-1};
+const g=$('#cv').getContext('2d');g.imageSmoothingQuality='high';let dirty=true;
+function cam(t){let z=[W/2,H/2,1];for(const [a,q0] of P.zooms){if(a>t)break;const u=ease((t-a)/.95),q=q0||[W/2,H/2,1];z=z.map((p,i)=>p+(q[i]-p)*u)}return z}
+function rr(x,y,x2,y2,r){g.beginPath();g.roundRect(x,y,x2-x,y2-y,r);g.stroke()}
+function draw(t){
+ $('#logo').style.opacity=t<3.4?1:t<4?1-(t-3.4)/.6:t>=END?cl((t-END)/.6):0;
+ const lt=t<4.1?t:t>=END?t-END:-1;if(lt>=0&&lg.duration){const w=Math.min(lt,lg.duration-.04);if(au.paused){if(Math.abs(lg.currentTime-w)>.03)lg.currentTime=w;if(!lg.paused)lg.pause()}else{if(Math.abs(lg.currentTime-w)>.25)lg.currentTime=w;if(lg.paused&&w<lg.duration-.1)lg.play().catch(()=>{})}}else if(!lg.paused)lg.pause();
+ const z=cam(t),cs=K*z[2],px=(x,y)=>[(x-z[0])*cs+CW/2,(y-z[1])*cs+CH/2],o=px(0,0);
+ let i=Math.max(0,last(P.plates,t));const [a,id,fd]=P.plates[i],put=(p,al)=>{const m=plate(p);if(m.complete&&m.naturalWidth){g.globalAlpha=al;g.drawImage(m,o[0],o[1],W*cs,H*cs);g.globalAlpha=1}};
+ const u0=fd&&i?out((t-a)/fd):1;if(u0<1||!plate(id).complete)put(P.plates[Math.max(0,i-1)][1],1);put(id,u0);for(let j=1;j<12;j++)if(P.plates[i+j])plate(P.plates[i+j][1]);
+ g.strokeStyle='#f06023';for(const [a,b,r] of P.hls)if(a<=t&&t<b+.3){const u=out((t-a)/.4),al=t>b?1-out((t-b)/.3):1,pad=(7+10*(1-u))*1.3,[x,y]=px(r[0],r[1]),[x2,y2]=px(r[0]+r[2],r[1]+r[3]);const X=Math.max(4,x-pad),Y=Math.max(4,y-pad),X2=Math.min(CW-4,x2+pad),Y2=Math.min(CH-4,y2+pad);if(X2-X>12&&Y2-Y>12){g.globalAlpha=u*al;g.lineWidth=3.2;rr(X,Y,X2,Y2,Math.min(14,(Y2-Y)/3));g.globalAlpha=1}}
+ let [x,y]=P.moves[0].slice(2,4),tm=0;for(const m of P.moves){if(m[0]>t)break;const u=ease((t-m[0])/m[1]);x=m[2]+(m[4]-m[2])*u;y=m[3]+(m[5]-m[3])*u-Math.sin(Math.PI*u)*Math.min(26,Math.abs(m[4]-m[2])*.05);tm=m[0]}
+ let hid=0;for(const h of P.hide)if(h[0]<=t&&h[0]>tm)hid=out((t-h[0])/.2);let sc=1;
+ for(const [a,cx,cy] of P.clicks)if(a-.09<=t&&t<a+.55){if(t<a+.2)sc=1-.16*Math.sin(Math.PI*(t-a+.09)/.29);if(t>=a){const u=(t-a)/.55,q=px(cx,cy);g.globalAlpha=(1-u)*.9;g.lineWidth=3*(1-u)+1;g.beginPath();g.arc(q[0],q[1],8+34*out(u),0,7);g.stroke();g.globalAlpha=1}}
+ const q=px(x,y),G=sc*(1+.22*(z[2]-1));$('#cur').style.cssText=`opacity:${out((t-P.moves[0][0]+.3)/.3)*(1-hid)};transform:translate(${q[0]-6*G}px,${q[1]-3*G}px) scale(${G})`;
+ const url=P.urls[Math.max(0,last(P.urls,t))][1];if($('#url').textContent!==url)$('#url').textContent=url;
+ let v=0,tw=0;for(const [a,d,c] of P.cards)if(a<=t&&t<a+d)v=c===0?1-ease((t-a-d+1)):Math.min(ease((t-a)/.75),1-ease(t-a-d+1));if(t>=P.end)v=ease((t-P.end)/.9);for(const a of P.cuts)if(a<=t&&t<a+1)tw=Math.sin(Math.PI*(t-a));
+ const f=P.cards[0],notext=document.body.classList.contains('notext');
+ $('#win').style.transform=v||tw?`translateY(${v*55.5}px) scale(${1-.3*v-.07*tw}) rotateY(${13*v-7*tw}deg) rotateX(${7*v}deg)`:'none';$('#win').style.opacity=t<f[0]+f[1]?out((t-f[0]-f[1]+1.35)/.6):1;$('#dim').style.opacity=Math.max((notext?.5:.8)*v,.35*tw);
+ $('#g1').style.transform=`translate(${34*4*Math.sin(t/26)}px,${-28*4*Math.cos(t/31)}px)`;$('#g2').style.transform=`translate(${-38*4*Math.sin(t/26)}px,${34*4*Math.cos(t/31)}px)`;
+ const c=P.caps.filter(c=>c[0]<=t&&t<c[1]+.25).pop(),ce=$('#cap');if(c){const e=ce.children;if(e[1].textContent!==c[3][1]||e[0].textContent!==c[3][0])c[3].forEach((s,i)=>e[i].textContent=s);const u=out((t-c[0])/.45);ce.style.opacity=u*(t>c[1]?1-out((t-c[1])/.25):1);ce.style.transform=`translateY(${(1-u)*12}px)`}else ce.style.opacity=0;
+ const ci=Math.max(0,last(P.chapters,t));$('#steps').style.opacity=1-v;[...$('#steps').children].forEach((d,i)=>{const s=P.chapters[i][0],e=P.chapters[i+1]?.[0]??P.end;d.className=i===ci?'on':'';d.querySelector('u').style.width=100*cl((t-s)/(e-s))+'%'});
+ let op=0;for(const [a,d,c] of [...P.cards,[P.end+.35,P.endc+.3,-1]])if(a<=t&&t<a+d){op=out((t-a-(c===0?.5:.3))/.5)*(c>=0?1-out((t-a-d+.95)/.4):1);const T=c===0?['BILLING WALKTHROUGH','Order to invoice to payment',P.chapters.map(x=>x[1]).join('  ·  ')]:c<0?['THANK YOU FOR WATCHING','One connected workflow.','From the first order to the final receipt']:[`CHAPTER ${c+1} OF ${P.chapters.length}`,P.chapters[c][1],P.chapters[c][2]];[...$('#card').children].forEach((e,i)=>{if(e.textContent!==T[i])e.textContent=T[i]});$('#card').style.transform=`translateY(${(1-out((t-a-.3)/.6))*22}px)`}$('#card').style.opacity=op;
+}
+$('#steps').innerHTML=P.chapters.map(c=>`<div><i><u></u></i>${c[1]}</div>`).join('');
+$('#chs').innerHTML=P.chapters.map((c,i)=>`<button data-t="${c[0]}">${c[1]}</button>`).join('');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');$('#seek').max=P.total;let prev=-1;
+function loop(){const t=au.currentTime;if(t!==prev||dirty){dirty=false;prev=t;draw(t);if(!drag)$('#seek').value=t;$('#time').textContent=fmt(t)+' / '+fmt(P.total);const ci=last(P.chapters,t);[...$('#chs').children].forEach((b,i)=>b.classList.toggle('on',i===ci))}requestAnimationFrame(loop)}
+let drag=false;const go=t=>{au.currentTime=Math.min(P.total-.05,Math.max(0,t));dirty=true},toggle=()=>au.paused?au.play():au.pause();
+au.onplay=()=>{$('#play0').hidden=true;$('#pp').textContent='Pause'};au.onpause=()=>{$('#pp').textContent='Play'};au.onended=()=>{$('#play0').hidden=false};au.onseeking=()=>{$('#play0').hidden=true};lg.onloadedmetadata=()=>dirty=true;
+$('#pp').onclick=$('#play0').onclick=toggle;$('#fit').addEventListener('click',e=>{if(e.target.id!=='play0')toggle()});
+$('#seek').oninput=e=>{drag=true;go(+e.target.value)};$('#seek').onchange=()=>drag=false;$('#chs').onclick=e=>e.target.dataset.t&&go(+e.target.dataset.t);
+const mode=n=>{document.body.classList.toggle('notext',n);$('#nt').classList.toggle('on',n);$('#wt').classList.toggle('on',!n);dirty=true};$('#wt').onclick=()=>mode(false);$('#nt').onclick=()=>mode(true);
+$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#app').requestFullscreen();
+document.onkeydown=e=>{if(e.target.matches('button')&&e.key===' ')return;if(e.key===' '){e.preventDefault();toggle()}if(e.target.id==='seek')return;if(e.key==='ArrowRight')go(au.currentTime+5);if(e.key==='ArrowLeft')go(au.currentTime-5)};
+const fit=()=>{const r=$('#fit').getBoundingClientRect(),s=Math.min(r.width/1920,r.height/1080);$('#stage').style.transform=`scale(${s}) translate(-50%,-50%)`};addEventListener('resize',fit);fit();document.fonts.ready.then(()=>dirty=true);
+window.W5={draw,go,mode,P};loop();
+</script></body></html>
