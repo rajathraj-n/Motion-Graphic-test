@@ -203,7 +203,7 @@ def score(total, intro, outro, cuts):
         for i in range(16):
             n = rr + (12 if i in (3, 11, 14) else 7 if i in (6,) else 0)
             M.add(T + i*s + (sw if i % 2 else 0), pulse(n, .55 + .55*g), .20*(1 if i % 4 == 0 else .7 if i % 2 == 0 else .5), .35*(-1)**i)
-            D.add(T + i*s + (sw if i % 2 else 0), shaker(1 if i % 4 == 2 else .45 + .1*rng.uniform()), .36 if b else .22, .3)
+            D.add(T + i*s + (sw if i % 2 else 0), shaker(1 if i % 4 == 2 else .45 + .1*rng.uniform()), .19 if b else .13, .3)
         K_(T, .72); K_(T + 2.75*bt, .48)
         if b % 2: K_(T + 1.5*bt, .36)
         D.add(T + 2*bt, snare(), .62)
