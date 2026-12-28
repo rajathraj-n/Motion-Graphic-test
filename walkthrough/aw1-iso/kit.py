@@ -83,7 +83,7 @@ def stage(n):
 def icon(k,f):
     lights(1.05)
     if k=='ring':
-        z=2.0;a=math.radians(9+f*.25)
+        z=2.0;a=math.radians(9+f*float(os.environ.get('RSTEP','.25')))
         for s,th,e,m in((1.75,.21,.2,orange),(1.50,.035,.30,cream)):
             cu=bpy.data.curves.new('r','CURVE');cu.dimensions='3D';sp=cu.splines.new('NURBS');q=peb(s);sp.points.add(len(q)-1);sp.use_cyclic_u=True;sp.order_u=4
             for p,(u,v) in zip(sp.points,q):p.co=(u,v,0,1)
