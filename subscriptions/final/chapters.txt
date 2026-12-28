@@ -1,0 +1,6 @@
+0:00 MSP list
+1:02 MSP detail
+1:40 MSP actions
+2:35 Customer list
+3:11 Customer detail
+3:53 Side by side

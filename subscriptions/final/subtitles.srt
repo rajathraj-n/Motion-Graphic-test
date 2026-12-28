@@ -1,0 +1,369 @@
+1
+00:00:04,700 --> 00:00:05,445
+Welcome.
+
+2
+00:00:05,845 --> 00:00:08,683
+This is subscription
+management in Racknap Easy.
+
+3
+00:00:10,700 --> 00:00:14,875
+We'll look at the subscription
+list and the detail view twice:
+
+4
+00:00:14,875 --> 00:00:18,108
+first as an MSP, then
+as one of its customers.
+
+5
+00:00:18,508 --> 00:00:20,562
+And we'll see what each side can manage.
+
+6
+00:00:21,282 --> 00:00:22,902
+This is the subscription list.
+
+7
+00:00:23,302 --> 00:00:26,089
+Every customer's
+subscriptions are on one page.
+
+8
+00:00:26,489 --> 00:00:29,736
+Each row shows the product
+and customer, the licenses,
+
+9
+00:00:29,736 --> 00:00:33,224
+the commitment, the billing
+cycle, and the date it renews.
+
+10
+00:00:33,944 --> 00:00:35,827
+The tabs split the list by status.
+
+11
+00:00:36,227 --> 00:00:40,003
+Here, one subscription is suspended,
+so it's easy to follow up.
+
+12
+00:00:40,403 --> 00:00:41,483
+Then back to all.
+
+13
+00:00:42,203 --> 00:00:45,553
+Search for a product, like
+Acronis, and you see who has it.
+
+14
+00:00:45,953 --> 00:00:47,656
+You can also sort any column.
+
+15
+00:00:48,748 --> 00:00:52,064
+Sort by renewal date, and
+the next ones due come first.
+
+16
+00:00:52,784 --> 00:00:54,968
+Columns lets you choose what the list shows.
+
+17
+00:00:55,368 --> 00:00:58,764
+Add the identifier, and each
+customer's domain appears.
+
+18
+00:00:59,164 --> 00:01:01,946
+The same list can be exported
+whenever you need it.
+
+19
+00:01:03,716 --> 00:01:05,210
+Next, the detail view.
+
+20
+00:01:07,816 --> 00:01:09,262
+Open one from the list.
+
+21
+00:01:09,662 --> 00:01:13,823
+This is Hudson Trading's Microsoft 365 plan.
+
+22
+00:01:14,223 --> 00:01:17,695
+You get the quantity, the
+commitment, the billing frequency,
+
+23
+00:01:17,695 --> 00:01:21,109
+and the next renewal, plus
+whether it renews automatically.
+
+24
+00:01:21,829 --> 00:01:24,281
+As the MSP, you also see the money
+
+25
+00:01:24,281 --> 00:01:28,369
+side: the monthly selling price,
+your cost, and your margin.
+
+26
+00:01:28,769 --> 00:01:32,346
+Keep that in mind, because your
+customer won't see those last two.
+
+27
+00:01:33,066 --> 00:01:36,334
+At the bottom, linked records
+take you to the orders and
+
+28
+00:01:36,334 --> 00:01:39,893
+invoices for this customer, so
+the history is one click away.
+
+29
+00:01:41,663 --> 00:01:43,303
+So what can you manage from here?
+
+30
+00:01:43,703 --> 00:01:44,939
+First, the renewal.
+
+31
+00:01:46,013 --> 00:01:47,772
+Choose review renewal change.
+
+32
+00:01:48,172 --> 00:01:52,263
+Hudson is growing, so we'll go from
+twenty-five licenses to thirty.
+
+33
+00:01:52,663 --> 00:01:55,110
+Auto-renew can be switched
+on or off here too.
+
+34
+00:01:55,830 --> 00:02:00,740
+Next, you see the financial impact before
+anything changes: the current charge,
+
+35
+00:02:00,740 --> 00:02:05,090
+the new charge, and the difference
+of sixty-two dollars fifty a month.
+
+36
+00:02:05,490 --> 00:02:08,812
+Confirm, and the change is
+scheduled for the renewal date.
+
+37
+00:02:09,532 --> 00:02:12,617
+Back in the list, Hudson now
+shows a scheduled change.
+
+38
+00:02:13,017 --> 00:02:15,557
+The current terms stay
+as they are until then.
+
+39
+00:02:16,277 --> 00:02:17,295
+Second, billing.
+
+40
+00:02:17,695 --> 00:02:22,021
+Tick the subscriptions you want, and
+choose generate invoice or renewal.
+
+41
+00:02:22,421 --> 00:02:25,095
+The same window can also schedule renewals.
+
+42
+00:02:25,495 --> 00:02:27,240
+We'll keep invoice, and confirm.
+
+43
+00:02:29,458 --> 00:02:34,244
+Under billing, both renewal invoices are
+there, with the right customer and amount.
+
+44
+00:02:36,014 --> 00:02:37,421
+Now let's switch sides.
+
+45
+00:02:39,514 --> 00:02:42,997
+Andrew, at Lakeshore Realty,
+signs in to his own panel.
+
+46
+00:02:43,397 --> 00:02:45,956
+His dashboard shows his monthly spend, his
+
+47
+00:02:45,956 --> 00:02:48,941
+active subscriptions, and
+what's due for renewal.
+
+48
+00:02:49,661 --> 00:02:51,112
+He opens subscriptions.
+
+49
+00:02:51,512 --> 00:02:55,800
+It's the same kind of list, but with
+only his company's three subscriptions.
+
+50
+00:02:56,200 --> 00:02:57,800
+No other customers appear.
+
+51
+00:02:58,520 --> 00:03:02,546
+He sees the same licenses, renewal
+dates, and status that you do.
+
+52
+00:03:02,946 --> 00:03:06,755
+He can search, filter, choose
+columns, and export his own list.
+
+53
+00:03:07,155 --> 00:03:09,410
+What he doesn't get is the invoice button.
+
+54
+00:03:09,810 --> 00:03:11,093
+Billing stays with you.
+
+55
+00:03:12,863 --> 00:03:14,428
+Now, his detail view.
+
+56
+00:03:17,213 --> 00:03:21,106
+He opens Microsoft 365 Business Premium.
+
+57
+00:03:21,506 --> 00:03:24,412
+The terms are all here,
+along with his monthly price.
+
+58
+00:03:24,846 --> 00:03:27,021
+But there's no cost, and no margin.
+
+59
+00:03:27,741 --> 00:03:31,341
+His team is growing before the
+renewal on November twenty-eighth.
+
+60
+00:03:31,741 --> 00:03:34,136
+So he opens the renewal change, moves
+
+61
+00:03:34,136 --> 00:03:37,501
+from twenty licenses to
+twenty-five, and reviews it.
+
+62
+00:03:39,220 --> 00:03:41,603
+That's one hundred and
+ten dollars more a month.
+
+63
+00:03:42,323 --> 00:03:44,243
+He confirms, and it's scheduled.
+
+64
+00:03:44,643 --> 00:03:47,736
+The new quantity and date are
+saved on the subscription.
+
+65
+00:03:48,136 --> 00:03:52,887
+And if plans change, he can open it again
+and cancel it before the renewal date.
+
+66
+00:03:54,657 --> 00:03:56,097
+Let's bring the two together.
+
+67
+00:03:58,157 --> 00:04:02,841
+Back on the MSP side, Andrew's
+change is already in your list.
+
+68
+00:04:03,241 --> 00:04:05,063
+Open the menu, and review it.
+
+69
+00:04:05,463 --> 00:04:07,599
+You can keep the change, or cancel it.
+
+70
+00:04:07,999 --> 00:04:09,815
+Nobody had to send an email.
+
+71
+00:04:10,535 --> 00:04:11,922
+So, side by side.
+
+72
+00:04:12,322 --> 00:04:14,462
+You see every customer's subscriptions.
+
+73
+00:04:14,862 --> 00:04:16,828
+Your customer sees only their own.
+
+74
+00:04:17,228 --> 00:04:19,260
+You see price, cost, and margin.
+
+75
+00:04:19,660 --> 00:04:20,885
+They see their price.
+
+76
+00:04:21,605 --> 00:04:23,736
+Both of you can change licenses at
+
+77
+00:04:23,736 --> 00:04:27,372
+renewal, switch auto-renew,
+and cancel a scheduled change.
+
+78
+00:04:27,772 --> 00:04:31,761
+Only you can generate invoices,
+and schedule renewals in bulk.
+
+79
+00:04:32,481 --> 00:04:35,292
+That's subscription
+management in Racknap Easy.
+
+80
+00:04:35,692 --> 00:04:37,762
+One record, two clear views, and a
+
+81
+00:04:37,762 --> 00:04:40,807
+renewal change that never
+needed a support ticket.
+
+82
+00:04:41,207 --> 00:04:42,455
+Thanks for watching.
