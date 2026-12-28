@@ -1,0 +1,280 @@
+1
+00:00:04,700 --> 00:00:07,862
+This is customer account
+management in Racknap Easy.
+
+2
+00:00:08,262 --> 00:00:10,683
+We'll add a new customer, then open their
+
+3
+00:00:10,683 --> 00:00:14,403
+profile, and read their products,
+invoices, orders, and ledger.
+
+4
+00:00:14,803 --> 00:00:17,763
+Everything starts under
+accounts, in the customer list.
+
+5
+00:00:18,483 --> 00:00:19,890
+Select add customer.
+
+6
+00:00:20,290 --> 00:00:22,147
+The form has six short sections.
+
+7
+00:00:22,547 --> 00:00:24,179
+Start with the main contact.
+
+8
+00:00:24,579 --> 00:00:26,973
+Nina Patel, at Harborline Dental.
+
+9
+00:00:28,973 --> 00:00:31,854
+Set a password for the account,
+and add a phone number.
+
+10
+00:00:32,254 --> 00:00:34,607
+If something's missing, or a number isn't
+
+11
+00:00:34,607 --> 00:00:37,190
+complete, the form tells
+you before you save.
+
+12
+00:00:37,910 --> 00:00:40,319
+Next, the company name,
+and then the address.
+
+13
+00:00:40,719 --> 00:00:43,793
+It's worth getting this
+right the first time, because
+
+14
+00:00:43,793 --> 00:00:47,562
+Harborline's invoices will use
+the same company name and address.
+
+15
+00:00:51,472 --> 00:00:55,312
+In billing details, add the address
+that should receive invoices.
+
+16
+00:00:55,712 --> 00:01:00,070
+Payment terms are set to net thirty, and
+you can change them for each customer.
+
+17
+00:01:00,790 --> 00:01:05,319
+Then choose an account manager, so everyone
+knows who looks after this customer.
+
+18
+00:01:05,719 --> 00:01:06,402
+Save.
+
+19
+00:01:07,589 --> 00:01:11,071
+Harborline Dental is now at
+the top of your customer list.
+
+20
+00:01:11,471 --> 00:01:14,456
+The account is active, and
+ready for its first order.
+
+21
+00:01:16,226 --> 00:01:20,357
+Now let's move ahead two months, once
+Harborline has been buying from you.
+
+22
+00:01:20,757 --> 00:01:23,833
+Here's the same customer,
+now with two subscriptions.
+
+23
+00:01:24,233 --> 00:01:26,273
+Select the name to open the profile.
+
+24
+00:01:26,993 --> 00:01:29,230
+At the top, the current balance: two
+
+25
+00:01:29,230 --> 00:01:32,398
+hundred and sixteen dollars,
+on one unpaid invoice.
+
+26
+00:01:32,798 --> 00:01:34,657
+Beside it, the account manager.
+
+27
+00:01:35,057 --> 00:01:37,636
+And below, the contact details you entered.
+
+28
+00:01:38,036 --> 00:01:39,428
+Need to correct something?
+
+29
+00:01:39,828 --> 00:01:40,817
+Select edit.
+
+30
+00:01:42,587 --> 00:01:44,516
+First, what does Harborline have?
+
+31
+00:01:46,937 --> 00:01:49,273
+Open subscriptions to see their products.
+
+32
+00:01:49,673 --> 00:01:54,830
+Microsoft 365 Business Premium,
+and Acronis Cyber Protect.
+
+33
+00:01:55,230 --> 00:01:57,892
+Both are active, and both renew in November.
+
+34
+00:01:58,612 --> 00:02:02,863
+The pricing tab adds the detail
+behind each one: eighteen licenses
+
+35
+00:02:02,863 --> 00:02:06,856
+of each product, the price per
+license, and the billing cycle.
+
+36
+00:02:08,626 --> 00:02:10,519
+Next, let's see what they've been billed.
+
+37
+00:02:12,976 --> 00:02:14,206
+Open invoices.
+
+38
+00:02:14,606 --> 00:02:15,934
+There are four so far.
+
+39
+00:02:16,334 --> 00:02:18,534
+Three are paid, and one is still open.
+
+40
+00:02:19,254 --> 00:02:20,924
+Open it for the full invoice.
+
+41
+00:02:21,324 --> 00:02:23,229
+It shows the issue date and the due
+
+42
+00:02:23,229 --> 00:02:26,060
+date, then the product, the
+quantity, and the total.
+
+43
+00:02:26,460 --> 00:02:28,533
+When you're done, go back to the profile.
+
+44
+00:02:31,775 --> 00:02:34,334
+Now, what have they bought,
+and has it been delivered?
+
+45
+00:02:36,125 --> 00:02:37,485
+Orders has the answer.
+
+46
+00:02:37,885 --> 00:02:39,452
+The first two are provisioned.
+
+47
+00:02:39,852 --> 00:02:43,848
+The newest, for five Copilot
+licenses, is still processing.
+
+48
+00:02:44,568 --> 00:02:48,153
+Open the order, and you'll see the
+status, the items, and the total.
+
+49
+00:02:48,553 --> 00:02:51,589
+So if Nina calls to ask,
+you already have the answer.
+
+50
+00:02:53,359 --> 00:02:56,325
+The last stop is the ledger,
+where everything adds up.
+
+51
+00:02:56,725 --> 00:02:58,850
+Go back to the profile, and open it.
+
+52
+00:03:00,299 --> 00:03:02,071
+Each invoice has its own line.
+
+53
+00:03:02,471 --> 00:03:03,937
+Debit is what you billed.
+
+54
+00:03:04,337 --> 00:03:05,889
+Credit is what they paid.
+
+55
+00:03:06,289 --> 00:03:07,683
+Balance is what's left.
+
+56
+00:03:08,403 --> 00:03:10,357
+Three lines are settled, at zero.
+
+57
+00:03:10,757 --> 00:03:13,565
+One still has two hundred
+and sixteen dollars to pay.
+
+58
+00:03:13,965 --> 00:03:16,554
+And that's the same balance
+you saw on the overview.
+
+59
+00:03:16,954 --> 00:03:18,531
+The numbers always agree.
+
+60
+00:03:19,251 --> 00:03:21,240
+So that's customer account management.
+
+61
+00:03:21,640 --> 00:03:24,470
+You added a customer,
+and read their products,
+
+62
+00:03:24,470 --> 00:03:27,607
+invoices, orders, and
+ledger, all from one profile.
+
+63
+00:03:28,007 --> 00:03:29,255
+Thanks for watching.

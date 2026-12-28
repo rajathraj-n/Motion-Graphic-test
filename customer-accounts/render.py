@@ -136,7 +136,7 @@ class R:
         return im
     def mkcard(s,ci):
         k=s.k;im=Image.new('RGBA',(int(1500*k),int(330*k)),(0,0,0,0));d=ImageDraw.Draw(im);W=1500*k
-        a,b,c=(('FULL WALKTHROUGH','Racknap Easy, end to end','Dashboard  ·  Vendors  ·  Products  ·  Marketplace  ·  Quote to cash  ·  Customer panel') if ci==0 else ('THANK YOU FOR WATCHING','One connected workspace.','From the first quote to a paid invoice') if ci<0 else (f'CHAPTER {ci+1} OF {len(P["chapters"])}',P['chapters'][ci][1],P['chapters'][ci][2]))
+        a,b,c=(('WALKTHROUGH','Customer account management','Add customer  ·  Profile  ·  Products  ·  Invoices  ·  Orders  ·  Ledger') if ci==0 else ('THANK YOU FOR WATCHING','One profile, the full picture.','Products, invoices, orders and ledger') if ci<0 else (f'CHAPTER {ci+1} OF {len(P["chapters"])}',P['chapters'][ci][1],P['chapters'][ci][2]))
         f=F('Montserrat',21*k,700);tw=sum(d.textlength(ch,f)+4*k for ch in a);x=(W-tw)/2
         for ch in a:d.text((x,10*k),ch,(255,122,61,255),f);x+=d.textlength(ch,f)+4*k
         d.text((W/2,112*k),b,(255,255,255,255),F('Montserrat',88*k,700),anchor='mm');d.text((W/2,214*k),c,(222,212,207,255),F('Archivo',31*k,400),anchor='mm');return im

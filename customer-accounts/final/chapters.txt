@@ -1,0 +1,6 @@
+0:00 Add customer
+1:15 Profile
+1:41 Products
+2:07 Invoices
+2:30 Orders
+2:52 Ledger

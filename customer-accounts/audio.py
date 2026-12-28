@@ -46,5 +46,5 @@ wrap=lambda s:s if len(s)<=44 else (lambda w:min((' '.join(w[:i])+'\n'+' '.join(
 open(D+'/final/subtitles.srt','w').write('\n'.join(f'{i+1}\n{ts(a)} --> {ts(b)}\n{wrap(s)}\n' for i,(a,b,s) in enumerate(cues)))
 ch=P['chapters'];open(D+'/final/chapters.txt','w').write('\n'.join('%d:%02d %s'%(a//60,int(a)%60,n) for a,n,_ in ch)+'\n')
 meta=lambda title:';FFMETADATA1\ntitle='+title+'\n'+''.join(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(a*1000)}\nEND={int((ch[i+1][0] if i+1<len(ch) else P["total"])*1000)}\ntitle={n}\n' for i,(a,n,_) in enumerate(ch))
-for t,n in (('text','with text'),('notext','no text')):open(D+f'/work/meta_{t}.txt','w').write(meta('W1 Full product walkthrough'))
+for t,n in (('text','with text'),('notext','no text')):open(D+f'/work/meta_{t}.txt','w').write(meta('W7 Customer account management'))
 print('music joins',round(t if isinstance(t,float) else 0,2),'total',P['total'],'peak',float(np.abs(mix).max()))
