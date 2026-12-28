@@ -37,10 +37,10 @@ def snap():
 
 def score(total, intro, outro, cuts):
     t0, t1 = intro, total - outro; mid = t1 - t0
-    n = max(12, 2*round(mid/.4704/2)); bt = mid/n; s = bt/4; at = lambda b: t0 + b*bt
+    n = max(12, round(mid/.4704)); bt = mid/n; s = bt/4; at = lambda b: t0 + b*bt
     c0, c1 = (cuts[0], cuts[-1]) if len(cuts) > 1 else (t0 + .25*mid, t0 + .80*mid)
     d0 = min(max(2*round((c0 - t0)/bt/2), 4), n - 8)
-    nm = max(1, min(round((c1 - t0 - d0*bt)/bt/4), (n - d0 - 4)//4)); d1 = d0 + 4*nm; nb = n - d1
+    nm = max(1, min(round((c1 - t0 - d0*bt)/bt/4), (n - d0 - 1)//4)); d1 = d0 + 4*nm; nb = n - d1
     P, L, M, D, K, B, X = (Bus(total) for _ in range(7)); kicks = []
     low = lambda r: r + 12*(r < 31)
     def K_(t, g=.8): K.add(t, KICK, g); kicks.append((t, g))
@@ -122,7 +122,11 @@ def score(total, intro, outro, cuts):
         q = t0 + round((c - t0)/s)*s; X.add(q, crash(.8), .08); X.add(q - .35, riser(.35), .08); L.add(q, glass(88, 1.8), .06, .3); M.add(q + s, blip(100), .09, -.4)
 
     # ---- payments: strip back, then climb
-    X.add(at(d1), boom(2.2), .28); X.add(at(d1), crash(2), .10)
+    short = nb < 4                                                # no room for a breakdown: climb over the last cards instead
+    if short:
+        w = 8*bt; X.add(t1 - w, riser(w), .26); X.add(t1 - w/2, swell([56, 59, 64, 71, 76], w/2), .46)
+        for i in range(14): D.add(t1 - 4*bt + i*s, CLAP, .10 + .024*i)
+    else: X.add(at(d1), boom(2.2), .28); X.add(at(d1), crash(2), .10)
     for b in range(0, nb, 4):
         ln = min(4, nb - b); T = at(d1 + b); last = b + ln == nb; c = "E" if last else ["D", "F#m", "Bm"][(b//4) % 3]; root, v = CH[c]; u = (b + ln)/nb
         L_ = ln*bt - (.09 if last else 0)
@@ -134,9 +138,9 @@ def score(total, intro, outro, cuts):
             if b: K_(T + q*bt, .60)
             D.add(T + q*bt, snap(), .30 if q % 2 else 0)
     K_(at(d1), .6); rl = min(6, nb)
-    for i in range(4*rl - 2):
+    for i in range(0 if short else 4*rl - 2):
         if i % 2 == 0 or i >= 2*rl: D.add(at(n - rl) + i*s, CLAP, .08 + .34*i/(4*rl))
-    X.add(at(n - rl), riser(rl*bt), .26); X.add(at(n - min(4, nb)), swell([56, 59, 64, 71, 76], min(4, nb)*bt), .52)
+    if not short: X.add(at(n - rl), riser(rl*bt), .26); X.add(at(n - min(4, nb)), swell([56, 59, 64, 71, 76], min(4, nb)*bt), .52)
     for i in (3, 2, 1): K.add(t1 - i*s, drum(37 + 2*i), .32)
 
     # ---- ending logo: groove, one event per on-screen event, tune resolved at the end
