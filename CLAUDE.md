@@ -54,3 +54,10 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `stage.py` (Blender/Cycles): dark stage, orange grid, one emblem per chapter, `python3 stage.py $PWD/work/st3 1280 12 2 <set:frame> ...` for sets 0 1 4 5, frames 0-90 step 3, split over two processes (about 20 min). `bg.py`: in-between frames, camera travel, lens blur, glow. `voice45.py`, `audio45.py`: voice and mix. `scene.html`: screens and text, driven by `render(t)`. `build.sh 720 720p`: both versions. Checks: `read.js` (reading time), `chk.py 1|0` (frame jumps).
 - Uses AW1's `work/plates` and A1's `premium/work/ui`, so build those captures first.
 - "Your margin" and "Monthly total" are drawn for the video; they follow the quote's own numbers. The shop front is made for the video too.
+
+## walkthrough/aw1-iso/ : "AW1 2.5D", the 2.5D SaaS design of AW1 (45 s review, awaiting the client's choice between AW1 Premium and AW1 2.5D)
+- Videos: `walkthrough/final/AW1 2.5D walkthrough review (with text|no text) 720p.mp4`. Do not overwrite; AW1 and AW1 Premium are unchanged.
+- Look: isometric glossy platforms with glowing edges, 3D icons, real screens split into floating layers, then turned to face the viewer for reading. Chapters 1, 4 and 5 only. Same voice lines as AW1 Premium.
+- `kit.py` (Blender/Cycles): platforms, floor, icons, logo ring. Commands before `build.sh`: `S=40 python3 kit.py stage0 stage1 floor bars donut cloud shop bag parcel page coins check server shield tag`; `S=14 K=.9 python3 kit.py ring:0 ... ring:159` (split over two processes); `python3 prep.py`; `python3 audio45.py`. `scene.html`: the whole animation, driven by `render(t)`. `blend.py`: motion blur for camera moves. `build.sh 720 720p`: both versions. Checks: `read.js`, `chk.py 1|0`.
+- Uses AW1's `work/plates`, A1's `premium/work/ui` and AW1 Premium's voice (`voice45.py`). For 4K, render `kit.py` with `K=2`.
+- "Your margin", "Monthly total" and the shop front are made for the video; the numbers follow the quote.
