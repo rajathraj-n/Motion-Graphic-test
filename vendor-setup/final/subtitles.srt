@@ -1,0 +1,516 @@
+1
+00:00:04,700 --> 00:00:09,100
+In this video, we'll set up a new
+vendor in Racknap Easy, step by step.
+
+2
+00:00:09,500 --> 00:00:12,836
+We'll connect it, pull in its
+catalog, and group the products.
+
+3
+00:00:13,236 --> 00:00:15,818
+Then we'll choose the SKUs, set the prices,
+
+4
+00:00:15,818 --> 00:00:18,761
+and decide what customers
+see in the marketplace.
+
+5
+00:00:19,481 --> 00:00:24,137
+Open PIM, your product information,
+and go to vendor management.
+
+6
+00:00:24,537 --> 00:00:27,242
+Every vendor you work
+with is listed here, with
+
+7
+00:00:27,242 --> 00:00:30,868
+its relationship, its connection,
+and the last successful sync.
+
+8
+00:00:31,588 --> 00:00:33,409
+Let's bring in Veeam, for backup.
+
+9
+00:00:33,809 --> 00:00:35,876
+Choose add vendor, and enter the name.
+
+10
+00:00:36,276 --> 00:00:37,977
+Next is the relationship.
+
+11
+00:00:38,377 --> 00:00:41,093
+Brand direct means you buy
+straight from the vendor.
+
+12
+00:00:41,493 --> 00:00:46,504
+The configuration owner is the person on
+your team who looks after this connection.
+
+13
+00:00:47,224 --> 00:00:49,757
+Continue, check the details, and create it.
+
+14
+00:00:50,157 --> 00:00:52,954
+Veeam is saved, and it
+starts as not connected.
+
+15
+00:00:53,354 --> 00:00:54,979
+We'll fix that in the next step.
+
+16
+00:00:55,699 --> 00:00:57,892
+A distributor is added the same way.
+
+17
+00:00:58,292 --> 00:00:59,748
+Choose add vendor again.
+
+18
+00:01:00,410 --> 00:01:02,610
+Enter TD SYNNEX as the name.
+
+19
+00:01:03,015 --> 00:01:05,810
+This time, set the
+relationship to distributor.
+
+20
+00:01:06,210 --> 00:01:08,406
+Continue to the review, and create it.
+
+21
+00:01:08,806 --> 00:01:12,196
+Now both are on your list, each
+with the right relationship.
+
+22
+00:01:17,066 --> 00:01:19,734
+With the vendor saved,
+we can pull its catalog.
+
+23
+00:01:20,134 --> 00:01:21,031
+Open Veeam.
+
+24
+00:01:21,431 --> 00:01:24,711
+You can see here that the
+connection still says not connected.
+
+25
+00:01:25,111 --> 00:01:26,528
+Run the synchronization.
+
+26
+00:01:26,928 --> 00:01:30,756
+The connection changes to connected,
+and the last sync is recorded.
+
+27
+00:01:31,476 --> 00:01:34,395
+The integration hub shows
+the same status for your
+
+28
+00:01:34,395 --> 00:01:38,249
+technical team, so everyone can
+see which connections are healthy.
+
+29
+00:01:38,969 --> 00:01:40,836
+Now open the product catalog.
+
+30
+00:01:41,236 --> 00:01:45,045
+Veeam's plans are here, next to
+your other vendors, each with a
+
+31
+00:01:45,045 --> 00:01:48,974
+plan ID, a SKU, the commitment,
+the billing cycle, and the price.
+
+32
+00:01:49,694 --> 00:01:51,818
+Search for Veeam to see only its plans.
+
+33
+00:01:52,218 --> 00:01:53,134
+There are six.
+
+34
+00:01:53,534 --> 00:01:56,995
+Open one to check the details
+before you decide to sell it.
+
+35
+00:01:57,395 --> 00:02:01,397
+And when the vendor changes something,
+plan sync refreshes the catalog.
+
+36
+00:02:06,267 --> 00:02:08,919
+The catalog is everything
+your vendors offer.
+
+37
+00:02:09,319 --> 00:02:12,056
+Products and listings is
+what you choose to sell.
+
+38
+00:02:12,456 --> 00:02:16,691
+It's organized into product groups,
+and each group belongs to one vendor.
+
+39
+00:02:17,411 --> 00:02:18,938
+Choose add product group.
+
+40
+00:02:19,338 --> 00:02:21,421
+We'll call this one Backup and Recovery.
+
+41
+00:02:21,823 --> 00:02:23,249
+Pick Veeam as the vendor.
+
+42
+00:02:23,649 --> 00:02:27,851
+Keep the vendor type as brand direct,
+because we buy from Veeam directly.
+
+43
+00:02:28,251 --> 00:02:29,453
+Then save the group.
+
+44
+00:02:30,371 --> 00:02:32,368
+Let's add one for the distributor too.
+
+45
+00:02:32,768 --> 00:02:34,254
+Add another product group.
+
+46
+00:02:34,654 --> 00:02:36,158
+Name it Cloud Security.
+
+47
+00:02:36,884 --> 00:02:39,385
+Choose TD SYNNEX as the vendor.
+
+48
+00:02:39,785 --> 00:02:41,823
+Set the vendor type to distributor, so
+
+49
+00:02:41,823 --> 00:02:44,343
+your team knows where
+these products come from.
+
+50
+00:02:44,743 --> 00:02:45,724
+Save the group.
+
+51
+00:02:46,124 --> 00:02:48,262
+Now both groups are ready for products.
+
+52
+00:02:53,532 --> 00:02:55,298
+Open Backup and Recovery.
+
+53
+00:02:55,698 --> 00:02:58,919
+It's empty, because nothing
+is listed until you choose it.
+
+54
+00:02:59,319 --> 00:03:03,640
+There are two ways to add plans: import
+a list, or add them one at a time.
+
+55
+00:03:04,360 --> 00:03:05,642
+We'll start with a list.
+
+56
+00:03:06,042 --> 00:03:07,355
+Choose import plans.
+
+57
+00:03:07,755 --> 00:03:11,130
+The file needs three columns:
+name, SKU, and price.
+
+58
+00:03:11,530 --> 00:03:13,543
+You can download a template to fill in.
+
+59
+00:03:13,943 --> 00:03:15,770
+Select your file, and import.
+
+60
+00:03:17,232 --> 00:03:18,417
+Three plans are in.
+
+61
+00:03:18,817 --> 00:03:21,587
+Notice that show on
+marketplace is set to no.
+
+62
+00:03:21,987 --> 00:03:25,976
+Imported plans stay hidden, so nothing
+goes on sale before you're ready.
+
+63
+00:03:26,696 --> 00:03:28,201
+Now we'll add one by hand.
+
+64
+00:03:28,601 --> 00:03:29,749
+Choose add plan.
+
+65
+00:03:30,149 --> 00:03:31,340
+Enter the plan name.
+
+66
+00:03:33,059 --> 00:03:36,122
+Then enter the SKU, exactly
+as the vendor lists it.
+
+67
+00:03:36,522 --> 00:03:38,744
+Set show on marketplace to no for now.
+
+68
+00:03:39,144 --> 00:03:40,413
+We'll price it first.
+
+69
+00:03:41,133 --> 00:03:43,362
+Then open the SKU integration settings.
+
+70
+00:03:43,762 --> 00:03:45,529
+Add the vendor's plan ID.
+
+71
+00:03:46,077 --> 00:03:50,996
+Set provisioning to automatic, so orders
+for this plan don't need manual setup.
+
+72
+00:03:51,396 --> 00:03:52,420
+Save the plan.
+
+73
+00:03:52,820 --> 00:03:56,066
+That's four plans in the group,
+out of the six Veeam offers.
+
+74
+00:04:00,936 --> 00:04:02,049
+Next, pricing.
+
+75
+00:04:02,449 --> 00:04:07,705
+Open Veeam Backup for Microsoft
+365, and go to the pricing tab.
+
+76
+00:04:08,105 --> 00:04:10,640
+Your cost is three
+dollars sixty per license.
+
+77
+00:04:11,040 --> 00:04:12,709
+We'll sell it for four fifty.
+
+78
+00:04:13,109 --> 00:04:16,240
+That gives you a twenty percent
+margin on every license.
+
+79
+00:04:16,960 --> 00:04:19,649
+Commitment can be one, twelve, or thirty-six
+
+80
+00:04:19,649 --> 00:04:22,400
+months, and billing can
+be monthly or annual.
+
+81
+00:04:22,800 --> 00:04:24,838
+We'll keep twelve months, billed monthly.
+
+82
+00:04:25,238 --> 00:04:26,469
+Save the changes.
+
+83
+00:04:27,658 --> 00:04:29,165
+Now Data Cloud Vault.
+
+84
+00:04:29,565 --> 00:04:31,006
+Go to the pricing tab.
+
+85
+00:04:31,406 --> 00:04:32,832
+The cost is ten fifty.
+
+86
+00:04:33,232 --> 00:04:35,199
+And we'll sell it for fourteen dollars.
+
+87
+00:04:35,599 --> 00:04:37,556
+That's a twenty-five percent margin.
+
+88
+00:04:37,956 --> 00:04:40,047
+Save it, and both plans are priced.
+
+89
+00:04:44,917 --> 00:04:46,699
+Now you decide what goes live.
+
+90
+00:04:47,099 --> 00:04:51,950
+Switch on Backup for Microsoft
+365, and Data Cloud Vault.
+
+91
+00:04:52,350 --> 00:04:55,127
+The other two still need a
+cost, so they stay hidden.
+
+92
+00:04:55,847 --> 00:04:57,454
+The status switch is different.
+
+93
+00:04:57,854 --> 00:05:02,208
+Set a plan to inactive when you want to
+stop selling it, but keep it on file.
+
+94
+00:05:02,928 --> 00:05:05,071
+There's more control inside each plan.
+
+95
+00:05:05,471 --> 00:05:08,850
+Open Backup for Microsoft 365.
+
+96
+00:05:09,250 --> 00:05:12,610
+Show on partner decides whether
+your resellers can see it.
+
+97
+00:05:13,010 --> 00:05:17,770
+And recommended product lets you pair it
+with another plan, like Data Cloud Vault.
+
+98
+00:05:18,170 --> 00:05:18,853
+Save.
+
+99
+00:05:20,290 --> 00:05:23,454
+You can also give the vendor a
+place in your marketplace menu.
+
+100
+00:05:23,854 --> 00:05:28,628
+Under settings, open CMS management,
+then header and navigation.
+
+101
+00:05:29,028 --> 00:05:30,934
+Tick Veeam in the list of pages.
+
+102
+00:05:31,334 --> 00:05:34,004
+It will show in the menu
+at the top of every page.
+
+103
+00:05:34,404 --> 00:05:35,967
+Then save the navigation.
+
+104
+00:05:36,687 --> 00:05:39,394
+Here's the marketplace,
+as your customer sees it.
+
+105
+00:05:39,794 --> 00:05:43,972
+Veeam is in the menu, right at the
+top, where customers will look first.
+
+106
+00:05:44,372 --> 00:05:45,908
+Open the backup category.
+
+107
+00:05:46,308 --> 00:05:49,691
+And there are the two plans we
+published, at the prices we set.
+
+108
+00:05:50,411 --> 00:05:51,921
+Changed your mind about one?
+
+109
+00:05:52,321 --> 00:05:56,005
+Back in the Backup and Recovery
+group, switch Data Cloud Vault off.
+
+110
+00:05:56,405 --> 00:05:57,459
+Now it says no.
+
+111
+00:05:57,859 --> 00:06:00,082
+And it's gone from the
+marketplace straight away.
+
+112
+00:06:00,482 --> 00:06:02,071
+Everything else stays on sale.
+
+113
+00:06:02,791 --> 00:06:04,103
+And that's the full setup.
+
+114
+00:06:04,503 --> 00:06:07,853
+The vendor is connected,
+its catalog is in, and only
+
+115
+00:06:07,853 --> 00:06:10,946
+the plans you chose are
+on sale, at your prices.
+
+116
+00:06:11,346 --> 00:06:14,616
+Follow the same steps for your
+next vendor or distributor.
