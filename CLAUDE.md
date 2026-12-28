@@ -8,6 +8,7 @@ Preview at 720p first; 4K only after approval. File names: `<Title> (with text) 
 Brand: `#F06023`, `#211E1E`, Montserrat (headings), Archivo (body).
 
 ## quote-deep-dive/ : "W4 Quote management deep dive" (5:11, five chapters, voice-over)
+Status: approved by the client; 720p and 4K delivered in `quote-deep-dive/final/`.
 Template: AW1 original (branch `claude/eloquent-lovelace-oal0p2`, `walkthrough/`, commit `4e1458c`). Same design, voice and music.
 Brief: 4-6 minute walkthrough of creating a quote, adding products and pricing, sending it, the customer reviewing it in their portal, and converting it to an order.
 - `source/RacknapEasy-Dashboard.html`: client's dashboard, never edited.
