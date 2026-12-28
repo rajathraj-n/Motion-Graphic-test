@@ -10,6 +10,10 @@ Brand: `#F06023`, `#211E1E`, Montserrat (headings), Archivo (body).
 ## walkthrough/ : "W1 Full product walkthrough" (about 10.5 min, six chapters, voice-over)
 - **The client calls this video "AW1".** The 10:27 full version in the original, simpler design. Saved state: commit `4e1458c`; files: `walkthrough/final/W1 Full product walkthrough (with text|no text) 720p.mp4`, `subtitles.srt`, `chapters.txt`. Do not overwrite: a premium rebuild gets a new name and new file names.
 
+- **AW1 in 4K (delivered):** 10:39, because title cards, highlights and zooms were lengthened to meet the readable-time rule. `W1 Full product walkthrough (with text|no text) 4K.mp4`, about 157 MB each: over GitHub's 100 MB file limit, so they are NOT in the repository, only sent to the client. `final/subtitles 4K.srt` and `final/chapters 4K.txt` belong to them. The 720p files keep the old 10:27 timing.
+- To rebuild the 4K: copy `source script.js capture.js timeline.py render.py voice.py audio.py readtime.py build.sh assets` and `work/voice*` to `work/aw1-4k/` (keeps the 1.5x plates that other designs use), then there `FAST=1 node capture.js 3; python3 timeline.py; python3 readtime.py; python3 audio.py; python3 render.py 2160 both; SKIP_CAPTURE=1 bash build.sh 2160 4K` (about 40 min).
+- `readtime.py`: measures the readable time of every card, caption, highlight and zoom.
+
 Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboard, vendors, products, marketplace, quote-to-cash, customer panel. Sent by sales after a first meeting.
 - `source/RacknapEasy-Dashboard.html`: client's dashboard, never edited.
 - `script.js`: narration, captions and app actions. **Edit wording here.**
@@ -54,6 +58,9 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `stage.py` (Blender/Cycles): dark stage, orange grid, one emblem per chapter, `python3 stage.py $PWD/work/st3 1280 12 2 <set:frame> ...` for sets 0 1 4 5, frames 0-90 step 3, split over two processes (about 20 min). `bg.py`: in-between frames, camera travel, lens blur, glow. `voice45.py`, `audio45.py`: voice and mix. `scene.html`: screens and text, driven by `render(t)`. `build.sh 720 720p`: both versions. Checks: `read.js` (reading time), `chk.py 1|0` (frame jumps).
 - Uses AW1's `work/plates` and A1's `premium/work/ui`, so build those captures first.
 - "Your margin" and "Monthly total" are drawn for the video; they follow the quote's own numbers. The shop front is made for the video too.
+
+## AW1 2.5D, 60 s 4K version (in progress)
+- The folder below now holds the 60 s timing (`warp.json`), for 4K. The delivered 45 s review is commit `76bdaf0`. Order: `kit.py` with `OUT=$PWD/work/k4 RSTEP=.2` (platforms `K=2 S=20`, icons `K=1.5 S=32`, `ring:0..199` `K=1.8 S=10`), `prep.py 4K`, `SC=3` and `SC=6 node capture4k.js`, `audio60.py`, `build.sh 2160 4K 2`.
 
 ## walkthrough/aw1-iso/ : "AW1 2.5D", the 2.5D SaaS design of AW1 (45 s review, awaiting the client's choice between AW1 Premium and AW1 2.5D)
 - Videos: `walkthrough/final/AW1 2.5D walkthrough review (with text|no text) 720p.mp4`. Do not overwrite; AW1 and AW1 Premium are unchanged.
