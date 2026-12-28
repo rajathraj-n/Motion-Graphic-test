@@ -271,12 +271,15 @@ def main():
     p.add_argument("--intro", type=float, default=3.0)
     p.add_argument("--outro", type=float, help="default: 6 s + 2 frames")
     p.add_argument("--cuts", type=float, nargs="*", default=[], help="feature-card change times")
+    p.add_argument("--style", choices=["cinematic", "energetic"], default="cinematic")
     p.add_argument("--lufs", type=float, default=-16)
     p.add_argument("--name", default="music"); p.add_argument("--out", default="out")
     a = p.parse_args(); outro = a.outro or 6 + 2/a.fps
     if a.total < a.intro + outro + 4: p.error("video too short for both logo cards plus a middle")
     os.makedirs(a.out, exist_ok=True); path = f"{a.out}/{a.name}_full_mix.wav"
-    x, info, grid = score(a.total, a.intro, outro, a.cuts)
+    if a.style == "energetic": from energetic import score as compose
+    else: compose = score
+    x, info, grid = compose(a.total, a.intro, outro, a.cuts)
     x = x / np.abs(x).max() * .8
     for _ in range(3):                                # loudness, with a soft ceiling
         write(path, x); x = x * 10**((a.lufs - lufs(path)[0])/20)
