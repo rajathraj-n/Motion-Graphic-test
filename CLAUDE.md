@@ -10,3 +10,4 @@ Two versions with identical timing: **with text** and **no text** (no chapter ca
 - `source/RacknapEasy-Dashboard.html`: client's dashboard, never edited. `script.js`: narration, captions, app actions. **Edit wording here.**
 - Build: `bash build.sh 720 720p <kokoro dir>` (or `2160 4K`), then `python3 readtime.py`. Kokoro model files: github.com/thewh1teagle/kokoro-onnx, release `model-files-v1.0`, linked as `kokoro.onnx` and `voices.bin`.
 - Made for the video (`DATA` in `capture.js`): Harborline Dental's history two months after sign-up (2 subscriptions, 3 orders, 4 invoices). The screens themselves are the app's own.
+- Status: 720p approved by the client; 4K delivered in both versions (`customer-accounts/final/`).
