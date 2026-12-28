@@ -78,7 +78,8 @@ const TIDY=()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySel
  await x('('+DATA+')()');await x('('+VIEWS+')()');await x("navigate('subscriptions')");
  await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important;scroll-behavior:auto!important}#modal details{margin-top:16px}::-webkit-scrollbar{width:0;height:0}#main:focus,h1:focus{outline:none!important}'});
  let last=null,count=0;const seen={};
- const shot=async()=>{await x('('+TIDY+')()');const buf=await p.screenshot({type:'jpeg',quality:94});const h=crypto.createHash('md5').update(buf).digest('hex');if(!seen[h]){seen[h]='p'+String(++count).padStart(4,'0');fs.writeFileSync(path.join(OUT,seen[h]+'.jpg'),buf)}return last=seen[h]};
+ const shot=async()=>{await x('('+TIDY+')()');let buf,h,o;do{o=h;buf=await p.screenshot({type:'jpeg',quality:94});h=crypto.createHash('md5').update(buf).digest('hex');if(h!==o)await p.waitForTimeout(40)}while(h!==o); // two equal pictures in a row: at 4K sharpness the browser can still be painting
+  if(!seen[h]){seen[h]='p'+String(++count).padStart(4,'0');fs.writeFileSync(path.join(OUT,seen[h]+'.jpg'),buf)}return last=seen[h]};
  const loc=async sel=>{const l=p.locator(sel);const n=await l.count();for(let i=0;i<n;i++)if(await l.nth(i).isVisible())return l.nth(i);throw Error('not visible: '+sel)};
  const box=async sel=>{const r=await (await loc(sel)).boundingBox();return [r.x,r.y,r.width,r.height].map(v=>Math.round(v*10)/10)};
  const vis=r=>{const a=Math.max(0,r[0]),t=Math.max(0,r[1]),c=Math.min(W,r[0]+r[2]),d=Math.min(H,r[1]+r[3]);return [a,t,Math.max(1,c-a),Math.max(1,d-t)]};
