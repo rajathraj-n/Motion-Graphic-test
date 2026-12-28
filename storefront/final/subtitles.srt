@@ -1,0 +1,415 @@
+1
+00:00:04,700 --> 00:00:05,445
+Welcome.
+
+2
+00:00:05,845 --> 00:00:09,974
+In this video, we'll build a
+marketplace storefront in Racknap Easy,
+
+3
+00:00:09,974 --> 00:00:13,193
+from the menu at the top,
+to a finished product page.
+
+4
+00:00:13,593 --> 00:00:17,663
+We'll set up the navigation, design
+a page by dragging blocks into
+
+5
+00:00:17,663 --> 00:00:21,487
+place, publish it, and then visit
+it the way a customer would.
+
+6
+00:00:22,207 --> 00:00:25,023
+Open settings, then CMS management.
+
+7
+00:00:25,423 --> 00:00:30,877
+This is every page on your storefront:
+product pages, policies, and contact details.
+
+8
+00:00:31,597 --> 00:00:34,471
+Each page has a name, a
+web address, and a type.
+
+9
+00:00:34,871 --> 00:00:37,599
+The status tells you whether
+customers can see it.
+
+10
+00:00:37,999 --> 00:00:39,607
+Published pages are live.
+
+11
+00:00:40,007 --> 00:00:41,999
+Drafts stay private until you're ready.
+
+12
+00:00:42,719 --> 00:00:45,471
+As your list grows, go
+back to all pages, and
+
+13
+00:00:45,471 --> 00:00:48,222
+type part of a name to
+find the one you need.
+
+14
+00:00:53,492 --> 00:00:56,146
+First, a look at the
+storefront as it is today.
+
+15
+00:00:56,546 --> 00:01:00,652
+The header menu runs across the top,
+and the footer links sit at the bottom.
+
+16
+00:01:01,372 --> 00:01:04,906
+Back in the CMS, open header and navigation.
+
+17
+00:01:05,306 --> 00:01:07,849
+Any page you've created can go in the menu.
+
+18
+00:01:08,249 --> 00:01:10,831
+We'll take Veeam out, add Wasabi, and save.
+
+19
+00:01:12,853 --> 00:01:17,576
+Check the storefront again, and Wasabi is
+in the menu, where customers can find it.
+
+20
+00:01:18,296 --> 00:01:19,909
+The footer works the same way.
+
+21
+00:01:20,309 --> 00:01:22,645
+Open it, and three pages are ticked:
+
+22
+00:01:22,645 --> 00:01:25,824
+privacy policy, terms of
+service, and contact us.
+
+23
+00:01:26,224 --> 00:01:30,573
+But customers only see the first one,
+because the other two are still drafts.
+
+24
+00:01:31,293 --> 00:01:32,599
+So let's publish them.
+
+25
+00:01:32,999 --> 00:01:36,306
+Open the menu beside terms of
+service, and choose publish.
+
+26
+00:01:36,706 --> 00:01:38,617
+Then do the same for contact us.
+
+27
+00:01:39,017 --> 00:01:40,084
+Both are live.
+
+28
+00:01:43,417 --> 00:01:44,989
+Now for a new product page.
+
+29
+00:01:46,617 --> 00:01:47,742
+Choose add page.
+
+30
+00:01:49,250 --> 00:01:52,482
+We'll call it Microsoft
+365 for Business, and
+
+31
+00:01:52,482 --> 00:01:55,499
+give it a web address that's easy to read.
+
+32
+00:01:56,243 --> 00:01:58,235
+Set the page type to landing page.
+
+33
+00:01:58,635 --> 00:02:02,342
+Leave the status as draft, so
+nobody sees it until it's finished.
+
+34
+00:02:02,742 --> 00:02:05,075
+Then save, and the page builder opens.
+
+35
+00:02:06,845 --> 00:02:08,386
+This is the page builder.
+
+36
+00:02:09,745 --> 00:02:11,196
+On the left are your blocks.
+
+37
+00:02:11,596 --> 00:02:14,647
+In the middle is your page,
+the way customers will see it.
+
+38
+00:02:15,047 --> 00:02:16,765
+And on the right are the settings.
+
+39
+00:02:17,485 --> 00:02:20,322
+Pick up the hero banner,
+and drop it on the page.
+
+40
+00:02:21,243 --> 00:02:23,394
+Next, drag in plans and pricing.
+
+41
+00:02:24,143 --> 00:02:27,585
+Then the feature grid, to show
+why customers should buy from you.
+
+42
+00:02:28,305 --> 00:02:29,569
+Want a different order?
+
+43
+00:02:29,969 --> 00:02:33,553
+Take the feature grid by its
+handle, and move it above the plans.
+
+44
+00:02:33,953 --> 00:02:36,249
+Everything else moves down to make room.
+
+45
+00:02:36,969 --> 00:02:38,476
+Every block can be edited.
+
+46
+00:02:38,876 --> 00:02:41,175
+Click the banner, and
+write your own headline.
+
+47
+00:02:43,007 --> 00:02:45,868
+Pick a background color,
+and change the button text.
+
+48
+00:02:46,268 --> 00:02:48,038
+The page updates as you type.
+
+49
+00:02:48,758 --> 00:02:49,795
+Now the plans.
+
+50
+00:02:50,997 --> 00:02:53,464
+These come from your
+catalog, with the prices
+
+51
+00:02:53,464 --> 00:02:56,150
+you've already set, so
+there's nothing to retype.
+
+52
+00:02:56,550 --> 00:03:00,570
+Let's add Copilot, and mark Business
+Premium as the most popular.
+
+53
+00:03:01,290 --> 00:03:06,835
+Customers usually have a few questions,
+so add an FAQ block below the plans.
+
+54
+00:03:07,343 --> 00:03:11,606
+And finish with a call to action, for
+anyone who'd rather talk to you first.
+
+55
+00:03:12,326 --> 00:03:14,078
+You don't have to finish in one go.
+
+56
+00:03:14,478 --> 00:03:16,485
+Save the draft, and leave the builder.
+
+57
+00:03:16,885 --> 00:03:19,793
+The page is in your list,
+still marked as a draft.
+
+58
+00:03:20,193 --> 00:03:22,421
+Open it, and carry on where you left off.
+
+59
+00:03:23,141 --> 00:03:25,599
+Before it goes live,
+check it on other screens.
+
+60
+00:03:25,999 --> 00:03:28,073
+Here it is on a tablet, and on a phone.
+
+61
+00:03:28,473 --> 00:03:31,573
+The blocks stack up, so
+everything's still easy to read.
+
+62
+00:03:31,973 --> 00:03:33,429
+Then back to desktop.
+
+63
+00:03:38,649 --> 00:03:40,555
+When you're happy with it, choose publish.
+
+64
+00:03:40,955 --> 00:03:43,392
+Check the web address, and keep the link to
+
+65
+00:03:43,392 --> 00:03:46,168
+the header menu ticked,
+so customers can find it.
+
+66
+00:03:46,568 --> 00:03:48,730
+Publish now, and the page is live.
+
+67
+00:03:49,450 --> 00:03:55,466
+Back in the page list, Microsoft 365
+for Business is marked as published.
+
+68
+00:03:55,866 --> 00:03:58,487
+To change it later, open the menu beside it.
+
+69
+00:03:58,887 --> 00:04:02,468
+You can edit it, preview it,
+or take it offline at any time.
+
+70
+00:04:03,188 --> 00:04:05,469
+Taking a page down is just as quick.
+
+71
+00:04:05,869 --> 00:04:10,681
+Veeam isn't in our menu anymore, so
+open its menu, and choose unpublish.
+
+72
+00:04:11,081 --> 00:04:12,478
+It goes back to draft.
+
+73
+00:04:12,878 --> 00:04:16,718
+Customers can't see it, but the page
+is still here if you need it again.
+
+74
+00:04:21,688 --> 00:04:23,497
+Now let's visit as a customer.
+
+75
+00:04:23,897 --> 00:04:25,979
+This is Maya, from Hudson Trading.
+
+76
+00:04:26,379 --> 00:04:29,976
+The new page is in her menu, and
+the footer has all three links.
+
+77
+00:04:30,696 --> 00:04:32,117
+She opens the new page.
+
+78
+00:04:32,517 --> 00:04:34,856
+There's our headline,
+and the color we picked.
+
+79
+00:04:35,256 --> 00:04:38,115
+She clicks the button, and
+scrolls down to the plans.
+
+80
+00:04:38,835 --> 00:04:41,757
+Business Premium stands
+out, just as we marked it.
+
+81
+00:04:42,157 --> 00:04:45,550
+She has a question first,
+so she reads the FAQ.
+
+82
+00:04:45,950 --> 00:04:47,767
+One click, and there's the answer.
+
+83
+00:04:48,487 --> 00:04:51,936
+Then she goes back to the plans,
+and chooses Business Premium.
+
+84
+00:04:52,336 --> 00:04:56,629
+She sets ten licenses, and sees the
+monthly total before she orders.
+
+85
+00:04:57,029 --> 00:04:59,238
+One more click, and the order is placed.
+
+86
+00:04:59,958 --> 00:05:03,305
+Back in your workspace, open
+orders, and there it is: two
+
+87
+00:05:03,305 --> 00:05:07,650
+hundred and twenty dollars from Hudson
+Trading, waiting for your approval.
+
+88
+00:05:08,370 --> 00:05:09,703
+So that's your storefront.
+
+89
+00:05:10,103 --> 00:05:12,912
+You set up the menu, built
+a page, published it,
+
+90
+00:05:12,912 --> 00:05:16,775
+and saw it through your customer's
+eyes, without writing any code.
+
+91
+00:05:17,175 --> 00:05:21,847
+To try it yourself, open CMS
+management, and add your first page.
+
+92
+00:05:22,247 --> 00:05:23,495
+Thanks for watching.
