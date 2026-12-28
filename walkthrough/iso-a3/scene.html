@@ -1,0 +1,101 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Arch;src:url(../assets/fonts/Archivo.ttf);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#2a2322;font-family:Arch}
+#map{position:absolute;left:0;top:0;transform-origin:0 0}#map img{position:absolute;display:block}
+.f{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+#vig{background:radial-gradient(ellipse 72% 78% at 50% 46%,transparent 40%,rgba(20,13,11,.72))}
+#dim{background:#1c1514}#wash{background:linear-gradient(transparent 70%,rgba(22,15,13,.9) 92%)}
+.e{position:absolute;transform-origin:50% 50%}.p{overflow:hidden;background-repeat:no-repeat}.sh{background:rgba(24,12,8,.55)}
+.hole{position:absolute;background:#eef0f4;box-shadow:inset 2px 3px 10px rgba(40,40,60,.2)}
+.focus{position:absolute;border:4px solid #f06023;border-radius:10px;box-shadow:0 0 0 7px rgba(240,96,35,.2)}
+.chip{color:#fff;background:linear-gradient(160deg,#3a312e,#241f1e);border-radius:26px;box-shadow:inset 0 1.5px 0 rgba(255,235,220,.3),inset 0 0 0 1px rgba(255,225,205,.12),0 30px 60px rgba(15,6,3,.5)}
+.chip .l{position:absolute;left:40px;top:34px;font:450 29px Arch;color:#dccfc8}.chip .n{position:absolute;left:36px;top:76px;font:600 82px Mont;letter-spacing:-.04em;white-space:nowrap}
+.t{white-space:nowrap;color:#fff}.t b{display:block;font-family:Mont;font-weight:600;line-height:1.04;letter-spacing:-.035em}.t i{display:block;font-style:normal;font-weight:450;line-height:1.25}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .06em .2em;margin:-.05em -.06em -.2em}.m span{display:inline-block}
+.h{position:absolute;left:104px;bottom:74px}.h b{font-size:62px}.h i{font-size:30px;color:#e6d9d2;margin-top:12px}
+#nav{position:absolute;right:104px;bottom:78px;color:#fff;font:500 27px Arch;display:flex;align-items:center;gap:24px}
+</style><body><div id=map></div><div id=vig class=f></div><div id=dim class=f></div><svg id=sv class=f viewBox="0 0 1920 1080"></svg><div id=ui class=f></div><div id=fg class=f></div><div id=wash class=f></div><div id=tx class=f></div>
+<script>
+const KX=160,Q=new URLSearchParams(location.search),TEXT=Q.get('text')!=='0',$=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,u)=>a+(b-a)*u;
+const io=u=>u<.5?4*u**3:1-(-2*u+2)**3/2,io5=u=>u<.5?16*u**5:1-(-2*u+2)**5/2,out=u=>1-(1-u)**4,back=u=>1+2.2*(u-1)**3+1.2*(u-1)**2,soft=u=>u*u*(3-2*u),lin=u=>u,seg=(t,a,d,e=out)=>e(cl((t-a)/d));
+const K=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const u=(k[i][2]||io)((t-k[i-1][0])/(k[i][0]-k[i-1][0])),a=k[i-1][1],b=k[i][1];return Array.isArray(a)?a.map((v,j)=>lerp(v,b[j],u)):lerp(a,b,u)}return k.at(-1)[1]};
+const A=.70711,B=.40825,C=.8165,wx=(x,y)=>A*(x+y),wy=(x,y,z)=>-(B*(y-x)+C*z);  // world -> map units, y down
+let R,PEB;const E={},cache=new Map(),pend=[],ui=$('#ui');
+const img=(el,src)=>{if(el._s===src)return;el._s=src;let i=cache.get(src);if(!i){i=new Image;i.src=src;cache.set(src,i);i._d=i.decode().catch(()=>{})}pend.push(i._d);if(el.tagName==='IMG')el.src=src;else el.style.backgroundImage=`url(${src})`};
+const U=s=>`../premium/work/ui/${s}.jpg`,vis=(e,o)=>{e.style.opacity=o;e.style.display=o<=.003?'none':''};
+let cam=[0,0,1];const scr=(x,y,z=0)=>[960+(wx(x,y)-cam[0])*KX*cam[2],540+(wy(x,y,z)-cam[1])*KX*cam[2]];
+// matrices: lying on the ground, standing along the route, facing the viewer. q = element pixels per map unit
+const LIE=q=>{const s=KX*cam[2]/q;return[A*s,B*s,-A*s,B*s]},STAND=q=>{const s=KX*cam[2]/q;return[A*s,-B*s,0,C*s]};
+const put=(e,m,x,y)=>e.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) matrix(${m.map(v=>v.toFixed(5)).join(',')},0,0)`;
+const mix=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
+const el=(cls,par=ui)=>{const e=document.createElement('div');e.className='e '+cls;e.style.left=0;e.style.top=0;par.append(e);return e};
+const D=2; // element pixels per app pixel
+const piece=(s,r,rad)=>{const e=el('p');Object.assign(e.style,{width:r[2]*D+'px',height:r[3]*D+'px',borderRadius:rad*D+'px',backgroundSize:`${1440*D}px ${810*D}px`,backgroundPosition:`${-r[0]*D}px ${-r[1]*D}px`});img(e,U(s));e.r=r;return e};
+// solid edge under a lying card (n steps straight down on screen), or a soft shadow when it faces us
+const edge=(e,m,th,u,col='#cfc3ba',c2='#a8988d')=>{const k=th*(1-u)/((m[1]+m[3])||1),o=[];if(k>.4)for(let i=1;i<=8;i++)o.push(`${(k*i/8).toFixed(1)}px ${(k*i/8).toFixed(1)}px 0 ${i<5?col:c2}`);const s=u;o.push(`0 ${40*s*D/2}px ${90*s*D/2+1}px rgba(14,5,2,${.55*s})`);return o.join(',')};
+const words=(s,tag,st)=>`<${tag} style="${st}">`+s.split(' ').map(w=>`<span class=m><span>${w}</span></span>`).join(' ')+`</${tag}>`,texts=[];
+const flatText=(a,b,h,s)=>{const e=document.createElement('div');e.className='t h';e.innerHTML=words(h,'b','')+words(s,'i','');$('#tx').append(e);texts.push([a,b,e,[...e.querySelectorAll('.m span')]])};
+const lieText=(a,b,x,y,z,h,size,s,s2,c2)=>{const e=el('t',$('#tx'));e.innerHTML=words(h,'b',`font-size:${size*200}px`)+words(s,'i',`font-size:${s2*200}px;color:${c2};margin-top:${.06*200}px`);texts.push([a,b,e,[...e.querySelectorAll('.m span')],[x,y,z]])};
+const poly=(p,f)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${f}" stroke="${f}" stroke-width=".7"/>`;
+const prism=(x,y,z,w,d,h,c)=>poly([scr(x-w/2,y-d/2,z),scr(x+w/2,y-d/2,z),scr(x+w/2,y-d/2,z+h),scr(x-w/2,y-d/2,z+h)],c[1])+poly([scr(x+w/2,y-d/2,z),scr(x+w/2,y+d/2,z),scr(x+w/2,y+d/2,z+h),scr(x+w/2,y-d/2,z+h)],c[2])+poly([scr(x-w/2,y-d/2,z+h),scr(x+w/2,y-d/2,z+h),scr(x+w/2,y+d/2,z+h),scr(x-w/2,y+d/2,z+h)],c[0]);
+const ORG=['#ff7a3f','#d94f17','#f06023'],CRM=['#fff8f1','#cdbcae','#e8dbd0'];
+const WIN={w:8,x:14,y:0,z:.62},pw=8/1440;
+const DOC=[['mqa',[350,40.5,740,440]],['order',0],['sub',[350,75.4,740,404]],['inv',0]],DX=42,DY=[28,35,42,49];
+async function init(){R=await(await fetch('../premium/work/ui/rects.json')).json();PEB=await(await fetch('pebble.json')).json();DOC[1][1]=R.order.c;DOC[3][1]=R.inv.c;for(const f of['600 60px Mont','450 30px Arch','500 30px Arch'])await document.fonts.load(f);
+ const add=(src,x,y,w)=>{const i=new Image;Object.assign(i.style,{left:x*KX+'px',top:y*KX+'px',width:w*KX+'px'});$('#map').append(i);img(i,src);return i};add('work/wide.jpg',-8,-21,80);E.hi=[...Array(8)].map((_,i)=>add(`work/hi${i}.jpg`,-8+i*10,-10,i<7?10+1/120:10));
+ E.ws=el('sh');E.ws.style.cssText+='width:2880px;height:1620px;border-radius:40px;filter:blur(40px)';E.win=piece('d00',[0,0,1440,810],14);
+ E.kp=[0,1,2,3].map(i=>{const r=R.d40['k'+i],h=document.createElement('div');h.className='hole';Object.assign(h.style,{left:r[0]*D+'px',top:r[1]*D+'px',width:r[2]*D+'px',height:r[3]*D+'px',borderRadius:12*D+'px'});E.win.append(h);const s=el('sh');s.style.cssText+=`width:${r[2]*D}px;height:${r[3]*D}px;border-radius:24px;filter:blur(16px)`;return{r,h,s}});E.kp.forEach((k,i)=>k.e=piece('d00',k.r,12));
+ E.hero=piece('d40',R.d40.k2,13);
+ E.rows=[0,1,2,3,4].map(i=>{const r=R.att['r'+i];return piece('att',[r[0],r[1]+1.5,r[2],r[3]-3],9)});
+ E.quote=piece('q0',R.qd5.card,14);const qr=R.qd5.card;[E.f1,E.f2]=[R.qd5.qty,R.qd5.disc].map(b=>{const f=document.createElement('div');f.className='focus';Object.assign(f.style,{left:(b[0]-qr[0])*D-6+'px',top:(b[1]-qr[1])*D-6+'px',width:b[2]*D+12+'px',height:b[3]*D+12+'px'});E.quote.append(f);return f});
+ E.c1=el('chip');E.c1.style.cssText+='width:430px;height:196px';E.c1.innerHTML='<div class=l>Your margin</div><div class=n id=gm></div>';E.c2=el('chip');E.c2.style.cssText+='width:500px;height:196px';E.c2.innerHTML='<div class=l>Monthly total for Lakeshore</div><div class=n id=gt></div>';
+ E.docs=DOC.map(([s,r])=>piece(s,r,15));const q=R.inv2.t;E.tot=piece('inv2',[q[0]-18,q[1]-8,q[2]+36,q[3]+18],10);
+ if(TEXT){lieText(4.35,7.5,-.6,-1.02,.41,'Racknap Easy',.98,'One workspace for everything you sell',.33,'#f0ddd2');lieText(18.75,20.1,28,12.45,.41,'Quote to cash',1.0,'One deal, from first quote to invoice',.36,'#fff');
+  flatText(8.9,13.2,'Your whole business in one view','Revenue, customers, renewals and margin');flatText(13.7,15.35,'Three renewals due this month','See what is coming before it lapses');flatText(16.2,18.1,'Everything stuck, in one list','Each line opens the record that needs fixing');flatText(21.5,28.3,'See your margin before you send','Cost and margin stay private to your team');
+  ['The quote','becomes an order','then a subscription','and an invoice'].forEach((n,i)=>flatText([28.95,30.65,31.85,32.95][i],[30.25,31.5,32.6,33.6][i],n,['Accepted by Lakeshore Realty','Approved and provisioned','Active, and renewing in a year','Ready to be paid'][i]));flatText(34.2,37,'Nothing is typed twice','The same $570.00 from quote to invoice');
+  // small route map as progress
+  const pts=[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2],[3,3.5]].map(([x,y])=>[A*(x+y)*27,-B*(y-x)*27+16]);$('#tx').insertAdjacentHTML('beforeend',`<div id=nav><span id=nn></span><svg width=126 height=40 style="overflow:visible"><polyline points="${pts.map(p=>p.join()).join(' ')}" fill=none stroke="rgba(255,255,255,.3)" stroke-width=4 stroke-linejoin=round stroke-linecap=round /><polyline id=np points="${pts.map(p=>p.join()).join(' ')}" pathLength=100 fill=none stroke="#f06023" stroke-width=5 stroke-linejoin=round stroke-linecap=round /></svg></div>`)}else $('#wash').remove();
+ await Promise.all(pend)}
+const S=(x,y,z,k)=>[wx(x,y),wy(x,y,z),k];
+const CAM=[[3.2,S(-.6,1.0,1.3,.86)],[7.35,S(-.6,1.0,1.1,1.0),lin],[8.95,S(14,0,.2,.98),io],[11.7,S(14,.2,.7,1.13),soft],[13.2,S(14,0,.4,1.02),soft],[15.35,S(14,0,.4,1.05),lin],[16.75,S(14,14,.6,1.0),io],[18.15,S(14,14,.6,1.05),lin],[19.35,S(28,14.6,1.1,.92),io],[20.2,S(28,14.6,1.1,.96),lin],[21.7,S(28,28,1.8,1.0),io],[28.3,S(28,28,2.05,1.05),lin],[29.6,S(42,28,.6,1.02),io],[30.25,S(42,28.2,.6,1.03),lin],[31.2,S(42,35,.6,1.03),io],[31.5,S(42,35.1,.6,1.03),lin],[32.35,S(42,42,.6,1.03),io],[32.6,S(42,42.1,.6,1.03),lin],[33.4,S(42,49,.6,1.03),io],[33.75,S(42,49,.6,1.03),lin],[35.6,[32.2,-.6,.158],io],[37,[32.2,-.6,.163],lin]];
+// smooth the joins between moves
+const camAt=t=>{let s=[0,0,0],n=0;for(let i=-4;i<=4;i++){const w=Math.exp(-i*i/7),c=K(t+i/30,CAM);s[0]+=c[0]*w;s[1]+=c[1]*w;s[2]+=Math.log(c[2])*w;n+=w}return[s[0]/n,s[1]/n,Math.exp(s[2]/n)]};
+window.render=async t=>{pend.length=0;cam=camAt(t);const z=cam[2],PX=KX*z;
+ $('#map').style.transform=`translate(${960-cam[0]*PX}px,${540-cam[1]*PX}px) scale(${z})`;E.hi.forEach((h,i)=>{const x0=960+(-8+i*10-cam[0])*PX;h.style.display=z<.33||x0>1920||x0+10*PX<0?'none':'';h.style.opacity=cl((z-.33)/.12)});
+ let sv='';const near=(x,y,r=11)=>Math.abs(wx(x,y)-cam[0])*z<r*1.2&&z>.12;
+ // parcel that travels the route ahead of the camera
+ const path=[[-9,0],[14,0],[14,14],[28,14],[28,28],[42,28],[42,49]],len=path.slice(1).map((p,i)=>Math.abs(p[0]-path[i][0])+Math.abs(p[1]-path[i][1])),at=d=>{for(let i=0;i<len.length;i++){if(d<=len[i])return path[i].map((v,j)=>lerp(v,path[i+1][j],d/len[i]));d-=len[i]}return path.at(-1)};
+ const pd=K(t,[[5.6,13.6],[7.3,18.6],[8.7,31.5],[15.2,31.5],[16.5,46],[18.1,46],[19.1,58.5],[20.1,58.5],[21.4,72.5]]);
+ const ps=back(Math.min(...[9,23,37,51,65].map(c=>cl((Math.abs(pd-c)-4.4)/.8))));if(t<21.5&&ps>.02){const [x,y]=at(pd);sv+=prism(x,y,.14,.62*ps,.62*ps,.5*ps,CRM)+prism(x,y,.14,.18*ps,.63*ps,.505*ps,ORG)}
+ let dim=0;
+ // 1 dashboard: lies on its stop, layers lift, then the whole screen turns to face the viewer
+ const on1=(t>7.3&&t<16.6||t>34)&&near(14,0,12);const turn=seg(t,11.95,1.15,io5)*(1-seg(t,15.15,.95,io5)),hero=seg(t,13.25,.95,out)*(1-seg(t,14.9,.55,io));
+ {const q=1440*D/8,fr='d'+String(Math.round(cl((t-8.4)/1.45)*40)).padStart(2,'0'),FS=1330/(1440*D),fc=[960,430],M=mix(LIE(q),[FS,0,0,FS],turn),base=seg(t,8.7,.9,out)*.34*(1-seg(t,15.2,.9,io)),p0=scr(14,0,.605+base),pc=mix(p0,fc,turn);
+ vis(E.win,on1?1:0);vis(E.ws,on1?(1-turn)*.8*cl(base*4):0);if(on1){img(E.win,U(fr));put(E.win,M,...pc);E.win.style.boxShadow=edge(E.win,M,15*z,turn);E.win.style.filter=hero>.01?`brightness(${1-.42*hero}) blur(${4*hero*D/2}px)`:'none';const g=scr(14.05,-.05,.6);put(E.ws,LIE(q),...g);dim=Math.max(dim,.5*turn)}
+ E.kp.forEach((k,i)=>{if(!on1){vis(k.e,0);vis(k.s,0);vis(E.hero,0);return}const l=seg(t,[9.55,10.3,10.95,11.7][i],.85,back)*(1-seg(t,13.0,.6,io)),lx=(k.r[0]+k.r[2]/2-720)*D,ly=(k.r[1]+k.r[3]/2-405)*D,h=.72*l+Math.sin(t*1.8+i)*.03*l,ox=M[0]*lx+M[2]*ly,oy=M[1]*lx+M[3]*ly,px=pc[0]+ox,py=pc[1]+oy;img(k.e,U(fr));
+  const G=1+.07*l,m=M.map(v=>v*G);put(k.e,m,px+(i-1.5)*13*l*turn,py-lerp(h*C*PX,20*l,turn));k.e.style.boxShadow=edge(k.e,M,11*z*cl(l),cl(turn*l));const o=l>.004&&!(i===2&&t>13.24&&t<15.5);vis(k.e,o?1:0);k.h.style.visibility=o||(i===2&&hero>.003)?'visible':'hidden';k.e.style.filter=hero>.01?`brightness(${1-.42*hero})`:'none';put(k.s,M,px+18*l,py+10*l);vis(k.s,.38*cl(l)*(1-.6*turn));
+  if(l>.02&&turn<.98)for(const [a,b] of[[-1,1],[1,1],[1,-1]]){const cx=px+(m[0]*a*k.r[2]+m[2]*b*k.r[3])*.93,cy=py+(m[1]*a*k.r[2]+m[3]*b*k.r[3])*.93;E.gl.push([cx,cy-lerp(h*C*PX,0,turn),cy,(1-turn)*cl(l)])}
+  if(i===2){const s0=M[0]/1,hx=lerp(px,960,hero),hy=lerp(py,430+Math.sin(t*1.5)*4,hero);put(E.hero,mix(M,[1.5,0,0,1.5],hero),hx,hy);E.hero.style.boxShadow=edge(E.hero,M,0,cl(hero*1.2));vis(E.hero,hero>.003&&on1?1:0)}})}
+ // 3 the list: rows lie on the steps, then unfold to face the viewer
+ const on3=(t>15.2&&t<19.2||t>34)&&near(14,14);E.rows.forEach((e,i)=>{vis(e,on3?1:0);if(!on3)return;const q=e.r[2]*D/8.45,u=seg(t,16.75+i*.07,.85,io5)*(1-seg(t,18.05+i*.03,.6,io5)),ss=1500/(e.r[2]*D),st=4-i,h0=.60+1.30-i*.28+.006,p=scr(14,14+1.95-i*.98,h0),hl=i===0?seg(t,17.35,.5)*(1-seg(t,17.95,.3)):0,M=mix(LIE(q),[ss*(1+.035*hl),0,0,ss*(1+.035*hl)],u);const y=lerp(p[1],196+i*112,u)-Math.sin(Math.PI*u)*60;put(e,M,lerp(p[0],960,u),y);e.style.boxShadow=(hl>.01?`0 0 0 ${5*hl*D/1.4}px #f06023,`:'')+edge(e,M,0,u);e.style.zIndex=u>0?9-i:1;dim=Math.max(dim,.5*u)});
+ // 4 quote
+ const on4=(t>20.3&&t<29.6||t>34)&&near(28,28),tq=seg(t,21.55,1.0,io5)*(1-seg(t,28.05,.8,io5));vis(E.quote,on4?1:0);vis(E.c1,0);vis(E.c2,0);
+ if(on4){const e=E.quote,q=e.r[2]*D/7.9,fs=1560/(e.r[2]*D),p=scr(28,28.75,.615),M=mix(LIE(q),[fs,0,0,fs],tq),qu=cl((t-22.35)/.5),dd=cl((t-24.25)/.75),disc=Math.round(dd*5),s=t<22.35?'q0':qu<.5?'qq2':disc?'qd'+disc:'qq20',n=t<22.35?1:qu<.5?2:20;img(e,U(s));put(e,M,lerp(p[0],960,tq),lerp(p[1],208,tq)-Math.sin(Math.PI*tq)*50);e.style.boxShadow=edge(e,M,14*z,tq);
+  E.f1.style.opacity=cl((t-22.5)/.15)*(1-cl((t-23.9)/.3))+cl((t-22.15)/.2)*(t<22.5?1:0);E.f2.style.opacity=cl((t-23.95)/.25)*(1-cl((t-26)/.4));dim=Math.max(dim,.30*tq);
+  // a licence as a block: cost below, margin on top; the margin shrinks as the discount goes in
+  const g=seg(t,22.2,.8,out)*(1-seg(t,27.95,.5,io)),pr=30*(1-soft(dd)*.05),mg=pr-24,H=1.75/30,bx=28-2.5,by=28-1.45;E.lab=[];
+  if(g>.01){const hc=24*H*g,hm=mg*H*seg(t,22.5,.8,io)*(1-seg(t,27.9,.4,io))*2.2;sv+=prism(bx,by,.6,2.2,2.2,.12*g,['#4a403c','#2c2523','#3a312e'])+prism(bx,by,.72,1.55,1.55,hc*.72,CRM)+(hm>0?`<g opacity="${seg(t,22.5,.35,soft)*(1-seg(t,28.05,.25,soft))}">`+prism(bx,by,.72+hc*.72+.05,1.55,1.55,hm,ORG)+'</g>':'');E.tag=[scr(bx+.78,by+.78,.72+hc*.72+.05+hm/2),scr(bx+.78,by+.78,.72+hc*.36)]}else E.tag=null;
+  const a1=seg(t,22.7,.7),a2=seg(t,22.9,.7),ex=1-seg(t,27.95,.45,io),pu=seg(t,26.1,.35,soft)*(1-seg(t,26.9,.7,soft));$('#gm').textContent=((30*(1-disc/100)-24)/(30*(1-disc/100))*100).toFixed(1)+'%';$('#gt').textContent='$'+(30*n*(1-disc/100)).toFixed(2);
+  vis(E.c1,cl(a1*1.5)*ex);vis(E.c2,cl(a2*1.5)*ex);put(E.c1,[1+.05*pu,0,0,1+.05*pu],1100,620+(1-a1)*70);put(E.c2,[1,0,0,1],1590,620+(1-a2)*70);E.c1.style.boxShadow=`inset 0 0 0 ${1+3*pu}px rgba(255,122,63,${.15+.85*pu}),0 30px 60px rgba(15,6,3,.5)`;
+  if(E.tag&&ex>.02&&a1>.05){const o=cl(a1)*ex;sv+=`<g opacity="${o}"><path d="M${E.tag[0].join(' ')}L880 620" stroke="#ff7a3f" stroke-width=3 fill=none stroke-dasharray="2 9" stroke-linecap=round /><circle cx=${E.tag[0][0]} cy=${E.tag[0][1]} r=7 fill="#fff"/></g>`}}else E.tag=null;
+ // 5 four records along the route
+ E.docs.forEach((e,i)=>{const on=t>28.2&&near(DX,DY[i],16)&&z>.1;vis(e,on?1:0);if(!on)return;e.style.visibility='';const T0=[28.85,30.5,31.7,32.75][i],T1=[30.2,31.45,32.55,33.75][i],up=seg(t,T0-.75,1.0,io)*(i<3?1-seg(t,T1+.1,.75,io)+seg(t,34.55+i*.16,.8,out):1),q=e.r[2]*D/(4.5+2.1*seg(t,34.1,1.5,io)),h=e.r[3]*D/q,u=seg(t,T0,.75,io5)*(1-seg(t,T1,.7,io5)),fw=Math.min(980,560*e.r[2]/e.r[3]),fs=fw/(e.r[2]*D),St=STAND(q),p=scr(DX-.1,DY[i],.64+h/2*up),M=mix([St[0],St[1],0,St[3]*Math.max(.02,up)],[fs,0,0,fs],u);e.style.opacity=soft(cl((up-.06)/.4));put(e,M,lerp(p[0],960,u),lerp(p[1],420,u));const k=z*9*(1-u)/Math.max(.05,M[0]);e.style.boxShadow=(k>.3?[1,2,3,4].map(j=>`${(-k*j/4).toFixed(1)}px 0 0 #bfb1a6`).join()+',':'')+`0 ${50*u}px ${100*u+1}px rgba(14,5,2,${.55*u})`;e.style.zIndex=u>.01?6:4-i;dim=Math.max(dim,.42*u);
+  if(i===3){const w=seg(t,33.0,.7)*u;put(E.tot,[.8,0,0,.8],1500,712+(1-w)*50);E.tot.style.zIndex=7;E.tot.style.boxShadow='0 24px 60px rgba(14,5,2,.5)';vis(E.tot,cl(w*1.6-.2))}});if(t<32.9||t>34.6)vis(E.tot,0);
+ // guide lines for the lifted cards
+ E.gl.forEach(([x,y0,y1,o])=>sv+=`<path d="M${x} ${y0}V${y1}" stroke="#ff7a3f" stroke-width=2.5 stroke-dasharray="1 8" stroke-linecap=round opacity="${o}"/>`);E.gl.length=0;$('#sv').innerHTML=sv;
+ $('#dim').style.opacity=dim;const wide=cl((.5-z)/.3);
+ texts.forEach(([a,b,e,w,pos])=>{const on=t>=a-.02&&t<=b+.35;e.style.display=on?'':'none';if(!on)return;e.style.opacity=1-seg(t,b,.35,soft);w.forEach((x,i)=>x.style.transform=`translateY(${(1-seg(t,a+i*.05,.8))*122}%)`);if(pos){const p=scr(...pos);put(e,LIE(200),...p)}});
+ if(TEXT){const n=(cl((t-8.7)/.5)*(1-cl((t-18.1)/.35))+cl((t-21.2)/.5));$('#nav').style.opacity=n;$('#nn').textContent=t>19.5?'Quote to cash':'Dashboard';$('#np').style.strokeDasharray=`${100*K(t,[[7.4,0],[9,17],[15.3,18.2,lin],[16.8,34],[18.1,35,lin],[19.3,50],[20.2,50],[21.7,66],[28.2,67,lin],[29.6,82],[33.4,100,lin]])/100} 100`;$('#wash').style.opacity=Math.max(n*.9,wide)}
+ await Promise.all(pend.concat([...document.querySelectorAll('#map img')].filter(i=>i.style.display!=='none').map(i=>i.decode().catch(()=>{}))))};
+E.gl=[];
+</script>

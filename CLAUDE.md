@@ -29,3 +29,10 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `layout.json`: where every screen stands. `path.py`: camera path. `gallery.py`: the 3D set (Blender/Cycles; about 7 s per view, 226 views). `between.py`: exact in-between frames from depth. `scene.html`: screens and text placed in the room, driven by `render(t)`. `build.sh 720 720p`: both versions.
 - Commands before `build.sh`: `python3 path.py`; `python3 gallery.py work/key 1280 12 2 0 2` and `... 1 2` side by side; `DEPTH=1 python3 gallery.py work/z 1280 1 2 0 1`; `DEPTH=1 python3 gallery.py work/zz 1920 1 2 all`; `python3 between.py`.
 - "Your margin" and "Monthly total" on the dark blocks are drawn for the video; they follow the quote's own numbers.
+
+## walkthrough/iso-a3/ : "Version A3", 2.5D isometric map (40 s preview, awaiting the client's choice between A1, A2 and A3)
+- Videos: `walkthrough/final/W1 Walkthrough preview A3 (with text|no text) 720p.mp4`. Do not overwrite; the next design is A4.
+- Same timing, voice, music and product screens as A1 (`premium/work/ui`, `premium/work/mix.wav`), so build A1's captures and mix first.
+- `world.py`: the isometric world (Blender/Cycles, fixed angle). `render_world.sh`: draws it once as one large map. `scene.html`: camera pans over the map; screens lie, stand or turn to face the viewer, driven by `render(t)`. `build.sh 720 720p`: both versions (about 2 min).
+- For 4K, render the map at twice the pixels per unit first.
+- The price block, "Your margin" and "Monthly total" are drawn for the video; the numbers follow the quote, the block's height is not to scale.
