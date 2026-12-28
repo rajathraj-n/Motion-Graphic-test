@@ -36,3 +36,11 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - `world.py`: the isometric world (Blender/Cycles, fixed angle). `render_world.sh`: draws it once as one large map. `scene.html`: camera pans over the map; screens lie, stand or turn to face the viewer, driven by `render(t)`. `build.sh 720 720p`: both versions (about 2 min).
 - For 4K, render the map at twice the pixels per unit first.
 - The price block, "Your margin" and "Monthly total" are drawn for the video; the numbers follow the quote, the block's height is not to scale.
+
+## walkthrough/premium-a1plus/ : "Version A1 Plus", the improved A1 (40 s preview, awaiting the client's choice)
+- Videos: `walkthrough/final/W1 Premium walkthrough preview A1 Plus (with text|no text) 720p.mp4`. A1 itself is unchanged. Do not overwrite either.
+- Same timing, voice, music and product screens as A1 (`premium/work/ui`, `premium/work/mix.wav`), so build A1's captures and mix first.
+- `hall.py` (Blender/Cycles): copper rings, fluted walls, polished floor; about 60 s per key view with two running side by side. `between.py`: exact in-between views, lens blur, glow and light level per frame. `scene.html`: screens and text, driven by `render(t)`. `build.sh 720 720p`: both versions (about 5 min).
+- Commands before `build.sh`: `python3 hall.py $PWD/work/key 1280 14 36 0 2 2` and `... 1 2 2` side by side; `DEPTH=1 python3 hall.py $PWD/work/z 1280 1 144 <0-3> 4 1`; `python3 between.py`.
+- The background is rendered at 1280 wide: enough for 720p, render larger for 4K (`W,H` in `between.py`).
+- "Your margin" and "Monthly total" are drawn for the video; they follow the quote's own numbers.
