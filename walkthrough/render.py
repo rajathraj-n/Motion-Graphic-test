@@ -149,7 +149,7 @@ class R:
                 s.logo.append(f)
         f=s.logo[min(len(s.logo)-1,max(0,int(i)))];return cv2.resize(f,(s.W,s.H),interpolation=cv2.INTER_AREA if s.H<1080 else cv2.INTER_LANCZOS4)
     def frame(s,t,modes=('text',)):
-        E=P['end']+2.6;res=[]
+        E=P['end']+P['endc'];res=[]
         if t<3.4:f=s.logoframe(t*FPS);return [f]*len(modes)
         if t>=E+.6:f=s.logoframe((t-E)*FPS);return [f]*len(modes)
         bg=s.bg(t);v,tw=s.tilt(t);win=s.window(t)
@@ -189,7 +189,7 @@ class R:
             st=P['chapters'][ci][0];en=P['chapters'][ci+1][0] if ci+1<len(P['chapters']) else P['end'];x=s.x0+s.cw-787*k;yy=y+24*k;al=(1-v)
             s.blend(f,s.text(('s',ci),lambda:s.mksteps(ci)),x,yy,al);w=122*k*min(1,max(0,(t-st)/(en-st)));x1=x+ci*133*k
             if w>=1:r=f[int(yy):int(yy+4*k)+1,int(x1):int(x1+w)];r[:]=(r*(1-al)+np.float32((35,96,240))*al).astype(np.uint8)
-        for a,d,c in P['cards']+[[P['end']+.35,2.9,-1]]:
+        for a,d,c in P['cards']+[[P['end']+.35,P['endc']+.3,-1]]:
             if a<=t<a+d:
                 u=out((t-a-(.5 if c==0 else .3))/.5)*(1-out((t-a-d+.95)/.4) if c>=0 else 1)
                 if u>0:s.blend(f,s.text(('k',c),lambda:s.mkcard(c)),s.W/2-750*k,s.H/2-150*k+(1-out((t-a-.3)/.6))*22*k,u)

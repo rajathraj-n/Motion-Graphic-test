@@ -13,7 +13,7 @@ for t,f,d,_ in P['vo']:
 sf.write(D+'/work/vo.wav',voice,SR)
 subprocess.run(['ffmpeg','-y','-v','error','-i',D+'/work/vo.wav','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,loudnorm=I=-16.5:TP=-2:LRA=7,aresample=48000',D+'/work/vo2.wav'],check=True);v=load(D+'/work/vo2.wav')[:N];v=np.pad(v,((0,N-len(v)),(0,0)))
 # music: intro -> whole 32-bar grooves -> the original ending, which hits as the end logo appears
-m=load(D+'/assets/music.wav');BAR=240/112;G0,G1=13.0,13.0+32*BAR;ENDHIT=88.1;E=P['end']+2.6;x=.03
+m=load(D+'/assets/music.wav');BAR=240/112;G0,G1=13.0,13.0+32*BAR;ENDHIT=88.1;E=P['end']+P['endc'];x=.03
 o=E-(ENDHIT-G1);mus=np.zeros((N,2),np.float32)
 def part(a,b,at):
     p=m[int((a-x)*SR):int((b+x)*SR)].copy() if a>x else m[:int((b+x)*SR)].copy();n=int(2*x*SR);r=np.linspace(0,1,n)[:,None]
