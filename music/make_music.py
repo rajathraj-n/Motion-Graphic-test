@@ -271,7 +271,7 @@ def main():
     p.add_argument("--intro", type=float, default=3.0)
     p.add_argument("--outro", type=float, help="default: 6 s + 2 frames")
     p.add_argument("--cuts", type=float, nargs="*", default=[], help="feature-card change times")
-    p.add_argument("--style", choices=["cinematic", "energetic", "anthem"], default="cinematic")
+    p.add_argument("--style", choices=["cinematic", "energetic", "anthem", "inspire"], default="cinematic")
     p.add_argument("--lufs", type=float, default=-16)
     p.add_argument("--name", default="music"); p.add_argument("--out", default="out")
     a = p.parse_args(); outro = a.outro or 6 + 2/a.fps
@@ -279,6 +279,7 @@ def main():
     os.makedirs(a.out, exist_ok=True); path = f"{a.out}/{a.name}_full_mix.wav"
     if a.style == "energetic": from energetic import score as compose
     elif a.style == "anthem": from anthem import score as compose
+    elif a.style == "inspire": from inspire import score as compose
     else: compose = score
     x, info, grid = compose(a.total, a.intro, outro, a.cuts)
     x = x / np.abs(x).max() * .8
