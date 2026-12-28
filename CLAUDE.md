@@ -4,6 +4,7 @@
 Every video is delivered as two versions with identical timing, screens and camera: **with text** (chapter cards, captions, step bar) and **no text** (the same without those overlays).
 Both start and end with `assets/racknap-logo-animation.mp4` (0.6 s dissolves), carry the D2 background music, and use the dark `#211E1E` background with orange grid and glows.
 Preview at 720p first; 4K only after approval. File names: `<Title> (with text) <res>.mp4`, `<Title> (no text) <res>.mp4`.
+**Readable time (client's rule, every video):** all text and every screen must stay long enough to read. Fully visible and still for at least 0.3 s per word, never under 2.5 s; enlarged screen details at least 2.5 s. Measure it before delivery (`walkthrough/aw1-premium/read.js`); if it does not fit, show less, not faster.
 Brand: `#F06023`, `#211E1E`, Montserrat (headings), Archivo (body).
 
 ## walkthrough/ : "W1 Full product walkthrough" (about 10.5 min, six chapters, voice-over)
@@ -46,3 +47,10 @@ Brief: chaptered 10-15 minute walkthrough in the presenter's demo order: dashboa
 - Commands before `build.sh`: `python3 hall.py $PWD/work/key 1280 14 36 0 2 2` and `... 1 2 2` side by side; `DEPTH=1 python3 hall.py $PWD/work/z 1280 1 144 <0-3> 4 1`; `python3 between.py`.
 - The background is rendered at 1280 wide: enough for 720p, render larger for 4K (`W,H` in `between.py`).
 - "Your margin" and "Monthly total" are drawn for the video; they follow the quote's own numbers.
+
+## walkthrough/aw1-premium/ : "AW1 Premium", the premium rebuild of AW1 (45 s review, awaiting approval; then the full video)
+- Videos: `walkthrough/final/AW1 Premium walkthrough review (with text|no text) 720p.mp4`. AW1 itself is unchanged. Do not overwrite either.
+- The review shows chapters 1, 4 and 5 only, to keep a readable pace. `stage.py` already holds emblems for all six chapters.
+- `stage.py` (Blender/Cycles): dark stage, orange grid, one emblem per chapter, `python3 stage.py $PWD/work/st3 1280 12 2 <set:frame> ...` for sets 0 1 4 5, frames 0-90 step 3, split over two processes (about 20 min). `bg.py`: in-between frames, camera travel, lens blur, glow. `voice45.py`, `audio45.py`: voice and mix. `scene.html`: screens and text, driven by `render(t)`. `build.sh 720 720p`: both versions. Checks: `read.js` (reading time), `chk.py 1|0` (frame jumps).
+- Uses AW1's `work/plates` and A1's `premium/work/ui`, so build those captures first.
+- "Your margin" and "Monthly total" are drawn for the video; they follow the quote's own numbers. The shop front is made for the video too.
