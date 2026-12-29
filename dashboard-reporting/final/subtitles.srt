@@ -1,0 +1,415 @@
+1
+00:00:04,700 --> 00:00:07,595
+This is dashboard and
+reporting in Racknap Easy.
+
+2
+00:00:09,750 --> 00:00:12,739
+We'll set up the dashboard
+the way you like to read it,
+
+3
+00:00:12,739 --> 00:00:16,381
+add a metric of your own, and then
+go through the built-in reports.
+
+4
+00:00:17,101 --> 00:00:20,992
+Four metrics run across the
+top: recurring revenue coming
+
+5
+00:00:20,992 --> 00:00:25,429
+up for renewal, active customers,
+renewals due, and gross margin.
+
+6
+00:00:26,149 --> 00:00:28,373
+You can open the number behind each one.
+
+7
+00:00:28,773 --> 00:00:32,378
+Select renewals due, and you see
+the three subscriptions it counts.
+
+8
+00:00:32,778 --> 00:00:34,529
+Each one links to the full record.
+
+9
+00:00:36,299 --> 00:00:38,449
+Every metric has its own date range.
+
+10
+00:00:40,099 --> 00:00:43,811
+Open the calendar on renewals
+due, choose December, and apply.
+
+11
+00:00:47,103 --> 00:00:51,313
+The count goes from three to five, so
+you can plan next month's work today.
+
+12
+00:00:52,033 --> 00:00:55,980
+To move everything together, use
+the calendar at the top of the page.
+
+13
+00:00:56,380 --> 00:00:58,069
+Choose November, and apply.
+
+14
+00:01:01,541 --> 00:01:04,912
+Now every metric and every
+block covers the same month.
+
+15
+00:01:05,632 --> 00:01:07,900
+You can still give one block a longer view.
+
+16
+00:01:08,300 --> 00:01:12,721
+On revenue performance, set the start
+date to January first, and apply.
+
+17
+00:01:14,877 --> 00:01:18,626
+There's the trend for the year so
+far, next to this month's numbers.
+
+18
+00:01:20,396 --> 00:01:22,211
+Next, choose which blocks appear.
+
+19
+00:01:23,596 --> 00:01:26,289
+Under settings, open dashboard management.
+
+20
+00:01:27,222 --> 00:01:30,127
+You can switch revenue,
+upcoming renewals, the
+
+21
+00:01:30,127 --> 00:01:33,096
+attention queue, and
+recent activity on or off.
+
+22
+00:01:33,816 --> 00:01:35,735
+Say you don't need recent activity.
+
+23
+00:01:36,135 --> 00:01:38,433
+Clear the box, and save your preferences.
+
+24
+00:01:38,833 --> 00:01:41,662
+Back on the dashboard,
+recent activity is gone.
+
+25
+00:01:42,062 --> 00:01:44,301
+To bring it back, just tick the box again.
+
+26
+00:01:45,021 --> 00:01:48,548
+The dashboard also follows the
+organization you're working in.
+
+27
+00:01:48,948 --> 00:01:52,568
+Open the organization switcher
+at the top of the page, pick
+
+28
+00:01:52,568 --> 00:01:56,433
+Great Lakes Cloud, and the numbers
+now cover that partner only.
+
+29
+00:01:56,833 --> 00:01:59,323
+Switch back to all
+organizations when you're done.
+
+30
+00:02:02,828 --> 00:02:05,949
+If a number you need isn't on
+the dashboard, you can add it.
+
+31
+00:02:07,178 --> 00:02:09,529
+Open reports, then visualizations.
+
+32
+00:02:09,929 --> 00:02:13,100
+This is where you create your
+own metrics, charts, and tables.
+
+33
+00:02:13,820 --> 00:02:15,617
+Select create visualization.
+
+34
+00:02:16,017 --> 00:02:16,917
+Give it a name.
+
+35
+00:02:17,317 --> 00:02:19,313
+This one will be orders to approve.
+
+36
+00:02:19,713 --> 00:02:22,438
+Choose orders as the dataset, and continue.
+
+37
+00:02:23,158 --> 00:02:26,189
+Group the records by status,
+and filter to pending,
+
+38
+00:02:26,189 --> 00:02:29,160
+so it only counts orders
+that are waiting for you.
+
+39
+00:02:29,560 --> 00:02:30,350
+Continue.
+
+40
+00:02:31,070 --> 00:02:32,585
+Now decide how it looks.
+
+41
+00:02:32,985 --> 00:02:35,145
+It can be a bar chart, a table, or
+
+42
+00:02:35,145 --> 00:02:38,638
+a single metric, and the
+preview changes as you choose.
+
+43
+00:02:39,038 --> 00:02:40,813
+One clear number works best here.
+
+44
+00:02:41,213 --> 00:02:42,003
+Continue.
+
+45
+00:02:42,723 --> 00:02:44,328
+Last, choose who sees it.
+
+46
+00:02:44,728 --> 00:02:47,660
+That can be your internal
+team, finance only,
+
+47
+00:02:47,660 --> 00:02:50,592
+or customers, who only
+see their own records.
+
+48
+00:02:50,992 --> 00:02:53,560
+Check the summary, and
+publish to the dashboard.
+
+49
+00:02:55,922 --> 00:02:59,821
+Back on the dashboard, here's your
+new metric: three orders to approve.
+
+50
+00:03:00,221 --> 00:03:02,757
+It has its own calendar,
+just like the others.
+
+51
+00:03:04,527 --> 00:03:07,041
+For the detail, go to the reports menu.
+
+52
+00:03:07,727 --> 00:03:09,554
+There are reports for accounts,
+
+53
+00:03:09,554 --> 00:03:12,914
+billing, subscriptions, and
+support, plus reconciliation.
+
+54
+00:03:13,314 --> 00:03:14,461
+Start with accounts.
+
+55
+00:03:14,861 --> 00:03:18,551
+It lists every customer, their
+main contact, and their status.
+
+56
+00:03:18,951 --> 00:03:22,738
+Filter to invited, and you see who
+still has to finish setting up.
+
+57
+00:03:23,458 --> 00:03:27,511
+The subscription report shows
+licenses, renewal dates, and status.
+
+58
+00:03:27,911 --> 00:03:32,007
+Sort by licenses, and select it
+again to put the largest first.
+
+59
+00:03:32,407 --> 00:03:35,022
+Those are the renewals to
+start talking about early.
+
+60
+00:03:35,742 --> 00:03:37,760
+Under billing, there are two reports.
+
+61
+00:03:38,160 --> 00:03:40,571
+Open the daily profitability analysis.
+
+62
+00:03:40,971 --> 00:03:43,850
+It has a lot of columns, so
+choose the ones you need.
+
+63
+00:03:44,250 --> 00:03:47,805
+Clear the paid date, the order
+number, the receipt number, and
+
+64
+00:03:47,805 --> 00:03:51,646
+the credit note details that you
+don't need today, and select done.
+
+65
+00:03:52,366 --> 00:03:57,493
+Now it fits on one screen: net sales,
+cost, and gross profit for each invoice.
+
+66
+00:03:57,893 --> 00:04:03,137
+Sort by gross profit, largest first, and
+Cascade Cloud Services is at the top.
+
+67
+00:04:03,857 --> 00:04:07,241
+Go back to billing reports,
+and open the orders report.
+
+68
+00:04:07,641 --> 00:04:11,914
+It shows each order's total, its
+status, and how fulfillment is going.
+
+69
+00:04:12,314 --> 00:04:16,678
+Filter to pending, and there are the same
+three orders your new metric counted.
+
+70
+00:04:17,398 --> 00:04:22,132
+Support reports list each request, the
+company it came from, and where it stands.
+
+71
+00:04:22,852 --> 00:04:26,897
+And the reconciliation report compares
+your vendor's records with yours.
+
+72
+00:04:27,297 --> 00:04:31,489
+Open it, choose the vendor, and upload
+the subscription file they sent you.
+
+73
+00:04:31,889 --> 00:04:36,061
+It's a simple CSV file, with
+one line for each subscription.
+
+74
+00:04:36,461 --> 00:04:38,229
+Then run the reconciliation.
+
+75
+00:04:38,949 --> 00:04:42,344
+Most subscriptions match,
+but Northstar Digital has two
+
+76
+00:04:42,344 --> 00:04:45,368
+more licenses at the vendor
+than in Racknap Easy.
+
+77
+00:04:45,768 --> 00:04:47,897
+Now you can correct it before you bill.
+
+78
+00:04:49,667 --> 00:04:51,607
+You can take any of these lists with you.
+
+79
+00:04:52,867 --> 00:04:55,326
+In the subscription report, select export.
+
+80
+00:04:56,607 --> 00:04:59,533
+Choose all matching results,
+the current page, or
+
+81
+00:04:59,533 --> 00:05:02,698
+only the rows you've selected,
+and download the file.
+
+82
+00:05:03,098 --> 00:05:05,658
+It opens in Excel, or any spreadsheet.
+
+83
+00:05:06,378 --> 00:05:08,130
+The dashboard works the same way.
+
+84
+00:05:08,530 --> 00:05:11,703
+Go back to the overview, and
+select the download button.
+
+85
+00:05:12,103 --> 00:05:15,345
+It saves the four key metrics,
+with the dates they cover.
+
+86
+00:05:16,065 --> 00:05:17,876
+So that's dashboard and reporting.
+
+87
+00:05:18,276 --> 00:05:21,187
+You set the dates, chose
+the blocks, added a metric
+
+88
+00:05:21,187 --> 00:05:23,984
+of your own, and found
+the detail in the reports.
+
+89
+00:05:24,384 --> 00:05:26,681
+Your dashboard now shows
+what matters to you.
+
+90
+00:05:27,081 --> 00:05:28,329
+Thanks for watching.
