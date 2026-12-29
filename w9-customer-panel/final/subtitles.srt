@@ -1,0 +1,334 @@
+1
+00:00:04,700 --> 00:00:06,433
+Welcome to your customer panel.
+
+2
+00:00:06,833 --> 00:00:10,366
+It's where you manage the cloud
+services you buy from your provider.
+
+3
+00:00:10,766 --> 00:00:13,162
+In the next few minutes, we'll walk through
+
+4
+00:00:13,162 --> 00:00:17,286
+your dashboard, subscriptions, orders,
+invoices, payments, and quotations.
+
+5
+00:00:17,686 --> 00:00:20,312
+We're using a sample
+company, Lakeshore Realty,
+
+6
+00:00:20,312 --> 00:00:22,435
+so your own numbers will be different.
+
+7
+00:00:23,155 --> 00:00:27,467
+Your dashboard opens with four numbers:
+what you spend each month, how many
+
+8
+00:00:27,467 --> 00:00:32,239
+subscriptions are active, which renewals
+are coming up, and what you owe right now.
+
+9
+00:00:32,959 --> 00:00:36,408
+Below that is your spend by
+month, so there are no surprises.
+
+10
+00:00:36,808 --> 00:00:39,461
+And next to it, the date
+each subscription renews.
+
+11
+00:00:40,181 --> 00:00:43,395
+Then comes the list to check
+first: needs your attention.
+
+12
+00:00:43,795 --> 00:00:46,404
+Today there's an invoice to pay, a renewal
+
+13
+00:00:46,404 --> 00:00:49,448
+to review, and a quotation
+waiting for an answer.
+
+14
+00:00:49,848 --> 00:00:51,309
+We'll take care of all three.
+
+15
+00:00:53,079 --> 00:00:55,142
+Everything is in the menu on the left.
+
+16
+00:00:56,879 --> 00:01:00,271
+Under subscriptions, you'll
+find every product you pay for.
+
+17
+00:01:00,671 --> 00:01:03,427
+For each one, you can see
+the number of licenses,
+
+18
+00:01:03,427 --> 00:01:06,634
+how it's billed, when it
+renews, and whether it's active.
+
+19
+00:01:07,354 --> 00:01:09,150
+Open one to see the details.
+
+20
+00:01:09,550 --> 00:01:13,988
+This is Microsoft 365 Business
+Premium: twenty licenses, on a
+
+21
+00:01:13,988 --> 00:01:18,862
+twelve month commitment, at four
+hundred and forty dollars a month.
+
+22
+00:01:19,582 --> 00:01:22,419
+It renews soon, and let's
+say your team is growing.
+
+23
+00:01:22,819 --> 00:01:27,051
+Choose review renewal change, and enter
+the number of licenses you'll need.
+
+24
+00:01:27,451 --> 00:01:30,544
+Check what will change,
+including the new monthly price.
+
+25
+00:01:30,944 --> 00:01:32,041
+Then schedule it.
+
+26
+00:01:34,514 --> 00:01:36,054
+That's the first item done.
+
+27
+00:01:36,454 --> 00:01:37,878
+Nothing changes today.
+
+28
+00:01:38,278 --> 00:01:41,553
+You'll move to twenty-five
+licenses on the renewal date.
+
+29
+00:01:43,323 --> 00:01:46,388
+When you buy something new,
+you can follow it under orders.
+
+30
+00:01:47,073 --> 00:01:50,823
+Every order has its own line, with
+the total and the current status.
+
+31
+00:01:51,223 --> 00:01:54,490
+This one is provisioned,
+which means it's ready to use.
+
+32
+00:01:54,890 --> 00:01:56,621
+And this one is still being set up.
+
+33
+00:01:57,341 --> 00:02:01,421
+Open the order, and you'll see when it
+was placed, and how far along it is.
+
+34
+00:02:01,821 --> 00:02:05,612
+Further down are the licenses, the
+price of each one, and the total.
+
+35
+00:02:06,012 --> 00:02:07,789
+So you don't have to call and ask.
+
+36
+00:02:09,559 --> 00:02:11,494
+Your invoices work the same way.
+
+37
+00:02:12,759 --> 00:02:14,578
+Each one has its own line, with the
+
+38
+00:02:14,578 --> 00:02:17,124
+amount, the due date, and
+whether it's been paid.
+
+39
+00:02:17,524 --> 00:02:19,555
+This is the one from your to-do list.
+
+40
+00:02:19,955 --> 00:02:21,770
+It's due on November twenty-fifth.
+
+41
+00:02:22,490 --> 00:02:24,355
+Open it to see the full invoice.
+
+42
+00:02:24,755 --> 00:02:26,825
+The number and the dates are at the top.
+
+43
+00:02:27,225 --> 00:02:30,053
+Then every item is
+listed: twenty licenses at
+
+44
+00:02:30,053 --> 00:02:33,823
+twenty-two dollars each, which
+makes four hundred and forty.
+
+45
+00:02:34,543 --> 00:02:38,166
+And if your accounts team
+needs a copy, you can print it,
+
+46
+00:02:38,166 --> 00:02:41,280
+or save it as a PDF, from
+the bottom of the page.
+
+47
+00:02:43,050 --> 00:02:44,889
+You can pay that invoice right here.
+
+48
+00:02:46,550 --> 00:02:47,659
+Select pay now.
+
+49
+00:02:49,203 --> 00:02:53,528
+Your saved card is already filled in,
+so just check the amount, and confirm.
+
+50
+00:02:54,433 --> 00:02:56,732
+The invoice is marked as paid right away.
+
+51
+00:02:57,132 --> 00:02:58,670
+That's the second item done.
+
+52
+00:02:59,390 --> 00:03:02,602
+Every payment you make is
+kept under payments, with its
+
+53
+00:03:02,602 --> 00:03:05,872
+receipt number, the invoice
+it belongs to, and the date.
+
+54
+00:03:06,272 --> 00:03:08,177
+The one we just made is at the top.
+
+55
+00:03:10,372 --> 00:03:11,879
+That leaves the quotation.
+
+56
+00:03:13,822 --> 00:03:16,610
+When your provider sends you
+a price, it arrives here.
+
+57
+00:03:17,010 --> 00:03:22,607
+This one is for Microsoft 365 Copilot,
+and it's waiting for your answer.
+
+58
+00:03:23,327 --> 00:03:26,152
+Open it, and you can see
+exactly what's on offer.
+
+59
+00:03:26,552 --> 00:03:30,243
+Ten licenses, at thirty dollars
+each, with five percent off.
+
+60
+00:03:30,643 --> 00:03:33,542
+That's two hundred and
+eighty-five dollars a month,
+
+61
+00:03:33,542 --> 00:03:36,270
+and the offer is valid
+until November thirtieth.
+
+62
+00:03:36,990 --> 00:03:38,165
+Ready to decide?
+
+63
+00:03:38,565 --> 00:03:41,197
+If something isn't right,
+you can decline it here.
+
+64
+00:03:41,597 --> 00:03:43,750
+We're happy with this one, so we'll accept.
+
+65
+00:03:44,470 --> 00:03:48,319
+The quotation is now accepted, and
+your provider takes it from there.
+
+66
+00:03:48,719 --> 00:03:51,123
+Once they've confirmed it, it shows up under
+
+67
+00:03:51,123 --> 00:03:53,691
+orders, where you can
+follow it like any other.
+
+68
+00:03:54,411 --> 00:03:58,265
+Back on the dashboard, there's nothing
+left to pay, and your list is clear.
+
+69
+00:03:58,665 --> 00:04:01,822
+If you ever need a hand,
+support is in the same menu.
+
+70
+00:04:02,222 --> 00:04:03,736
+So that's your customer panel.
+
+71
+00:04:04,136 --> 00:04:05,997
+Sign in and take a look around.
+
+72
+00:04:06,397 --> 00:04:09,773
+And if you have any questions,
+your provider is happy to help.
+
+73
+00:04:10,173 --> 00:04:11,421
+Thanks for watching.

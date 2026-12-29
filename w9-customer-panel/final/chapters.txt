@@ -1,0 +1,6 @@
+0:00 Dashboard
+0:52 Subscriptions
+1:42 Orders
+2:08 Invoices
+2:42 Payments
+3:09 Quotations
