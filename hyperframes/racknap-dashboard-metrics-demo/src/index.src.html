@@ -525,10 +525,7 @@ html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-
   <div id="hero6">
     <div class="h1"><span class="w">Metrics</span> <span class="w">made</span><br><span class="w eff" id="eff"><span>e</span><span>f</span><span>f</span><span>o</span><span>r</span><span>t</span><span>l</span><span>e</span><span>s</span><span>s</span><span>.</span></span></div>
   </div>
-  <div id="endline"><span class="w">Metrics</span> <span class="w">made</span> <span class="w o">effortless.</span></div>
 
-  <div id="endglow"></div>
-  <div id="endcard"><div class="logo"><img class="on-dark" src="assets/racknap-easy-logo-white.png" alt="RackNap Easy"><img class="on-light" src="assets/racknap-easy-logo.png" alt=""><div class="gleam"><div id="sweep"></div></div></div></div>
 
   <div id="fx">
     <div id="hglow"></div>
@@ -556,7 +553,6 @@ html[data-theme="light"] #endcard .gleam{-webkit-mask-image:url("assets/racknap-
 <audio id="a-click8" class="clip" data-start="27.6" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
 <audio id="a-click9" class="clip" data-start="31.4" data-duration="0.09" data-track-index="14" data-volume="0.8" src="assets/audio/ui-click.wav"></audio>
 <audio id="a-chime" class="clip" data-start="31.5" data-duration="1.8" data-track-index="16" data-volume="0.62" src="assets/audio/publish-chime.wav"></audio>
-<audio id="a-logo" class="clip" data-start="38.92" data-duration="2.0" data-track-index="17" data-volume="0.7" data-fade-out="0.3" src="assets/audio/sonic-logo.wav"></audio>
 </div>
 
 <script>
@@ -660,8 +656,8 @@ const placeAnchors = () => ANCH.forEach(([h, el]) => {
 });
 
 /* render-tree windows: layers exist only while they are used */
-const WINDOWS = [['#doc', 0, 3.0], ['#hero1', 0, 2.9], ['#app', 2.8, 34.95],
-  ['#hero6', 35.05, 39.1], ['#endcard', 38.87, DUR], ['#endglow', 38.87, DUR], ['#endline', 39.0, DUR]];
+const WINDOWS = [['#doc', 0, 3.1], ['#hero1', 0, 2.9], ['#app', 2.8, 35.2],
+  ['#hero6', 35.05, 39.1]];
 WINDOWS.forEach(([sel, a, b]) => { gsap.set(sel, { display: 'none' }); tl.set(sel, { display: 'block' }, a); if (b < DUR) tl.set(sel, { display: 'none' }, b); });
 tl.set('#doc', { display: 'block' }, 34.95); tl.set('#doc', { display: 'none' }, 39.2);
 gsap.set('#doc, #hero1', { display: 'block' });
@@ -699,14 +695,13 @@ tl.to('#chip-kpi, #chip-status, #chip-roles', { z: 0, opacity: 0, duration: 0.32
 tl.to('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0, duration: 0.36, ease: 'power2.in' }, 2.3);
 tl.to('#doc', { x: 0, y: 0, z: 0, rotationY: -4, rotationX: 4, duration: 0.55, ease: 'power3.inOut' }, 2.32);
 tl.to('#cam', { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power2.inOut' }, 2.5);
-tl.to('#doc .paper-in, #doc .gloss', { opacity: 0, duration: 0.24, ease: 'power1.in' }, 2.6);
+tl.to('#doc .gloss', { opacity: 0, duration: 0.24, ease: 'power1.in' }, 2.6);
 tl.to('#doc .paper', { boxShadow: '0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)', duration: 0.24 }, 2.6);
 // the window appears between two identical white frames, then the cover fades: no dark dip
-tl.set('#app .win-bg, #ui-clip, #app .win-cover', { opacity: 1 }, 2.87);
-tl.set('#doc', { opacity: 0 }, 2.87);
+tl.set('#app .win-bg, #ui-clip', { opacity: 1 }, 2.84);   // the real window sits under the sheet, content visible
+tl.to('#doc', { opacity: 0, duration: 0.18, ease: 'power1.inOut' }, 2.87);   // sheet dissolves into it: no blank card
 tl.fromTo('#app', { clipPath: 'inset(90px 610px 90px 610px round 22px)' }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: 0.62, ease: 'power2.inOut', immediateRender: false }, 2.87);
 tl.set('#app', { clipPath: 'none' }, 3.495);
-tl.to('#app .win-cover', { opacity: 0, duration: 0.38, ease: 'power1.inOut' }, 3.06);
 tl.fromTo('#app .win-shadow, #app .win-glow', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out', immediateRender: false }, 3.46);
 tl.to('#app', { rotationY: -2.5, rotationX: 3, duration: 2.2, ease: 'sine.inOut' }, 3.25);
 tl.fromTo('#app .win-gloss', { x: -600 }, { x: 600, duration: 1.2, ease: 'power2.inOut' }, 3.2);
@@ -754,11 +749,11 @@ cam(F(1076, 360, 1.32), 22.5, 0.9);
 cam(F(1076, 380, 1.35), 23.4, 3.0, 'sine.inOut');
 
 /* ============ SCENE 06 · 26.5–30.4 · act on what needs attention ============ */
-cam(F(800, 830, 1.5), 26.4, 0.95);
+cam(F(800, 830, 1.5), 26.15, 1.25, 'power2.inOut');
 tl.to('#app', { rotationY: -1.8, rotationX: 2.5, duration: 1.4, ease: 'sine.inOut' }, 26.4);
 
 /* ============ SCENE 07 · 30.4–34.7 · export the period summary ============ */
-cam(F(1260, 330, 1.42), 30.35, 0.9);
+cam(F(1260, 330, 1.42), 30.1, 1.2, 'power2.inOut');
 tl.to('#btn-export', { scale: 0.92, duration: 0.08 }, 31.4); tl.to('#btn-export', { scale: 1, duration: 0.25, ease: 'back.out(2)' }, 31.48);
 tl.to('#toast', { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 31.5);
 tl.to('#toast', { opacity: 0, y: -8, duration: 0.25, ease: 'power2.in' }, 33.7);
@@ -780,16 +775,18 @@ cap('#cap5', 26.9, 30.2, '#cap5-hl');
 cap('#cap6', 30.9, 34.3, '#cap6-hl');
 
 /* ============ SCENE 08 · 34.7–43.0 · finished dashboard floats, logo ============ */
-tl.to('#app', { z: -700, opacity: 0, duration: 0.32, ease: 'power2.in' }, 34.6);   // fully gone at 34.92, the sheet starts at 35.01: no double exposure
+tl.to('#app .win-shadow, #app .win-glow', { opacity: 0, duration: 0.3, ease: 'power1.in' }, 34.3);
+tl.to('#app', { rotationY: -4, rotationX: 4, duration: 0.6, ease: 'power2.inOut' }, 34.45);
+tl.fromTo('#app', { clipPath: 'inset(0px 0px 0px 0px round 22px)' }, { clipPath: 'inset(90px 610px 90px 610px round 22px)', duration: 0.6, ease: 'power2.inOut', immediateRender: false }, 34.45);   // window folds back to sheet size
 tl.to('#cam', { x: 0, y: 0, scale: 1, rotationY: 0, duration: 0.9, ease: 'power3.inOut' }, 34.6);
 tl.to('#cam', { rotationY: 4, z: 40, duration: 5.6, ease: 'sine.inOut' }, 35.45);
 tl.set('#pg-a', { opacity: 0 }, 34.95); tl.set('#pg-b', { opacity: 1 }, 34.95);
 tl.set('#doc .paper-in, #doc .gloss', { opacity: 1 }, 34.95);
 tl.set('#doc .paper', { boxShadow: '0 40px 90px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.25)' }, 34.95);
-tl.set('#doc', { x: 420, y: -20, z: -520, rotationY: -16, rotationX: 7, opacity: 0 }, 34.95);
+tl.set('#doc', { x: 0, y: 0, z: 0, rotationY: -4, rotationX: 4, opacity: 0 }, 34.95);
 tl.set('#doc .back1, #doc .back2', { z: 0, x: 0, y: 0, opacity: 0 }, 34.95);
-tl.to('#doc', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 35.01);
-tl.to('#doc', { z: 0, rotationY: -7, rotationX: 5, duration: 0.9, ease: 'expo.out' }, 35.13);
+tl.to('#doc', { opacity: 1, duration: 0.16, ease: 'power1.inOut' }, 34.99);   // sheet dissolves over the folded window (white on white)
+tl.to('#doc', { x: 420, y: -20, rotationY: -7, rotationX: 5, duration: 0.9, ease: 'expo.out' }, 35.16);
 tl.to('#doc .back1', { opacity: 0.55, z: -60, x: 26, y: 20, duration: 0.8, ease: 'power3.out' }, 35.25);
 tl.to('#doc .back2', { opacity: 0.3, z: -120, x: 52, y: 40, duration: 0.8, ease: 'power3.out' }, 35.35);
 tl.fromTo('#chip-csv', { opacity: 0, z: 0 }, { opacity: 1, z: 120, duration: 0.7, ease: 'power3.out', immediateRender: false }, 35.27);
@@ -803,11 +800,6 @@ tl.to('#eff', { textShadow: '0 0 26px rgba(240,96,35,0.35)', duration: 0.4 }, 35
 tl.to('#doc', { rotationY: -4, y: -12, duration: 2.8, ease: 'sine.inOut' }, 35.9);   // held ~3.6 s so the line can be read
 tl.to('#doc', { opacity: 0, z: -260, x: 470, duration: 0.4, ease: 'power2.inOut' }, 38.75);
 tl.to('#hero6 .h1 .w', { opacity: 0, y: -24, duration: 0.36, stagger: 0.05, ease: 'power2.in' }, 38.67);
-tl.to('#endglow', { opacity: 1, duration: 0.6 }, 38.89);
-tl.fromTo('#endcard', { opacity: 0, y: 26, scale: 0.94, filter: 'blur(8px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out' }, 38.92);
-tl.fromTo('#endline .w', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', immediateRender: false }, 39.05);
-tl.fromTo('#sweep', { x: 0 }, { x: 1120, duration: 0.75, ease: 'power2.inOut' }, 39.37);
-tl.to('#endcard', { scale: 1.03, duration: 3.6, ease: 'sine.out' }, 39.47);
 tl.set({}, {}, DUR);   // exact 43.000 s
 
 /* ============================================================
