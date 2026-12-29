@@ -623,6 +623,7 @@ tl.to('#cam', { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power2.inOut' }, 2.5
 tl.to('#doc .gloss', { opacity: 0, duration: 0.24, ease: 'power1.in' }, 2.6);
 tl.to('#doc .paper', { boxShadow: '0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)', duration: 0.24 }, 2.6);
 // the window appears between two identical white frames, then the cover fades: no dark dip
+tl.set('#app', { clipPath: 'inset(90px 610px 90px 610px round 22px)' }, 2.8);   // clipped to sheet size before it is visible: no 1-frame flash
 tl.set('#app .win-bg, #ui-clip', { opacity: 1 }, 2.84);   // the real window sits under the sheet, content visible
 tl.to('#doc', { opacity: 0, duration: 0.18, ease: 'power1.inOut' }, 2.87);   // sheet dissolves into it: no blank card
 tl.fromTo('#app', { clipPath: 'inset(90px 610px 90px 610px round 22px)' }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: 0.62, ease: 'power2.inOut', immediateRender: false }, 2.87);
