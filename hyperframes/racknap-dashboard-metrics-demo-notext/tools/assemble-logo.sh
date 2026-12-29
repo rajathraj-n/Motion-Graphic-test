@@ -12,4 +12,4 @@ ffmpeg -v error -y -i "$LOGO" -i "$FILM" -i "$LOGO" -filter_complex "\
 [0:v]$V[l0];[1:v]trim=0:$LEN,setpts=PTS-STARTPTS,$V[f];[2:v]$V[l1];\
 [l0][f]xfade=transition=fade:duration=$D:offset=$O1[x];[x][l1]xfade=transition=fade:duration=$D:offset=$O2[v];\
 [0:a]$A[a0];[1:a]atrim=0:$LEN,asetpts=PTS-STARTPTS,$A[af];[2:a]$A[a1];[a0][af]acrossfade=d=$D[ax];[ax][a1]acrossfade=d=$D[a]" \
-  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -movflags +faststart "$OUT"
+  -map "[v]" -map "[a]" -c:v libx264 ${VB:+-b:v $VB -maxrate $VB -bufsize $VB} ${VB:--crf 18} -preset medium -c:a aac -b:a 192k -movflags +faststart "$OUT"

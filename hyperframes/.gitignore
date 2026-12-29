@@ -30,3 +30,6 @@ racknap-dashboard-metrics-demo-notext/.hyperframes/
 racknap-dashboard-metrics-demo-notext/renders/work-*/
 racknap-dashboard-metrics-demo-notext/renders/.*hf-transaction*/
 racknap-dashboard-metrics-demo-notext/renders/log-*.txt
+!racknap-dashboard-metrics-demo/renders/racknap-dashboard-metrics-demo-logo-with-text-4k.mp4
+racknap-dashboard-metrics-demo-notext/renders/*.mp4
+!racknap-dashboard-metrics-demo-notext/renders/racknap-dashboard-metrics-demo-logo-no-text-4k.mp4
