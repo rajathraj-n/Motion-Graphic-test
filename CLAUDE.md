@@ -5,7 +5,7 @@ Two versions with identical timing: **with text** and **no text** (no chapter ca
 **Readable time (client's rule, every video):** text fully visible and still for at least 0.3 s per word, never under 2.5 s; enlarged details at least 2.5 s. Check with `readtime.py` before delivery.
 
 ## integrations/ : "W11 Integrations & vendor connections" (4:08, six chapters, voice-over)
-- Brief: 3-5 minute walkthrough of how the platform connects to vendors and other systems. The client still has to confirm whether it belongs in customer-facing video.
+- Brief: 3-5 minute walkthrough of how the platform connects to vendors and other systems. The client confirmed it is customer-facing (sales follow-up, business level, no back-end detail).
 - Built on the AW1 template (branch `claude/eloquent-lovelace-oal0p2`, `walkthrough/`; code taken from its W7 port). AW1 itself is unchanged.
 - `source/RacknapEasy-Dashboard.html`: client's dashboard, never edited. `script.js`: narration, captions, app actions. **Edit wording here.**
 - Build: `bash build.sh 720 720p <kokoro dir>` (or `2160 4K`), then `python3 readtime.py` and `python3 script_doc.py`; `python3 script_docx.py` makes the scene-by-scene Word script (update `SCREEN` in it when app actions change). Kokoro model files: github.com/thewh1teagle/kokoro-onnx, release `model-files-v1.0`, linked as `kokoro.onnx` and `voices.bin`.
